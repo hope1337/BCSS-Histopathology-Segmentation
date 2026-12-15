@@ -1,0 +1,10 @@
+__pycache__/
+*.pyc
+frontend/node_modules/
+backend/data/preview/
+*.log
+.edge-profile*/
+
+# Repo root ignores every data/ directory; keep the small demo metadata JSON tracked.
+!backend/data/
+!backend/data/*.json

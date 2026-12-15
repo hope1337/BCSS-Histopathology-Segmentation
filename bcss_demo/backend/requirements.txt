@@ -1,0 +1,9 @@
+fastapi
+uvicorn[standard]
+pillow
+numpy
+torch
+torchvision
+transformers
+segmentation-models-pytorch
+timm
