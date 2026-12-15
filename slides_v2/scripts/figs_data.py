@@ -169,8 +169,8 @@ def s07() -> None:
     ax = axes[1]
     ax.bar([0], [100 * p], width=0.55, color="#7F7F7F", label="recomputed (strict rule)")
     ax.errorbar([0], [100 * p], yerr=[[100 * (p - lo)], [100 * (hi - p)]], fmt="none", ecolor="black", capsize=5, lw=2)
-    ax.axhspan(7, 9, color="#E76F51", alpha=0.25, label="B report claim 7–9%")
-    ax.text(0, 9.3, "B report: 7–9%", ha="center", va="bottom", fontsize=14, color="#B23A1E")
+    ax.axhspan(7, 9, color="#E76F51", alpha=0.25, label="B report claim 7-9%")
+    ax.text(0, 9.3, "B report: 7-9%", ha="center", va="bottom", fontsize=14, color="#B23A1E")
     ax.text(0, 100 * p + 1.4, f"{100*p:.1f}%", ha="center", va="bottom", fontsize=14)
     ax.text(0.02, 0.98, f"(b) stroma→0 tiles (n={n_pairs})", transform=ax.transAxes, fontsize=14,
             va="top", ha="left")

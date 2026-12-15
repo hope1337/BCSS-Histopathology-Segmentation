@@ -70,7 +70,7 @@ def s13_bar() -> None:
         ax.text(vals[oi] + 0.25, i, f"{vals[oi]:.2f}", va="center", ha="left", fontsize=14)
     ax.set_yticks(y); ax.set_yticklabels([labels[i] for i in order], fontsize=14)
     ax.set_xlim(0, 86)
-    ax.set_xlabel("Test mIoU (%) — official 6-hospital hold-out (single seed)", fontsize=14)
+    ax.set_xlabel("Test mIoU (%), official 6-hospital hold-out, single seed", fontsize=14)
     handles = [Patch(facecolor=colmap[256], label="256 px"), Patch(facecolor=colmap[512], label="512 px"),
                Patch(facecolor=colmap["ens"], label="ensemble")]
     ax.legend(handles=handles, fontsize=14, frameon=False, loc="upper center", bbox_to_anchor=(0.5, -0.14), ncol=3)
@@ -144,7 +144,7 @@ def s14_bars() -> None:
         ax.text(hi + 0.006, y, f"{v:.3f}", va="center", ha="left", fontsize=14)
     ax.set_yticks(range(len(data))); ax.set_yticklabels([d[0] for d in reversed(data)], fontsize=14)
     ax.set_xlim(0, 0.36)
-    ax.set_xlabel("CORE mIoU — S1 cross-site CV (95% CI)", fontsize=14)
+    ax.set_xlabel("CORE mIoU, S1 cross-site CV (95% CI)", fontsize=14)
     handles = [Patch(facecolor=colours["full FT"], label="full fine-tune"),
                Patch(facecolor=colours["frozen"], label="frozen encoder"),
                Patch(facecolor="white", edgecolor="#555555", hatch="//", label="ablation")]
@@ -162,14 +162,14 @@ def s14_forest() -> None:
     pw = pd.read_csv(A / "outputs/v2/stats/pairwise_holm.csv")
     v1 = pd.read_csv(TAB / "v1_paired_bootstrap.csv")
     c8 = v1[(v1.label.str.startswith("C8")) & (v1.metric == "CORE mIoU")].iloc[0]
-    short = {"C1": "C1 Ad−UNet", "C2": "C2 Ad−SegForm", "C3": "C3 Ad−Dec",
-             "C4": "C4 Ad−ViT-IN", "C5": "C5 SegF−UNet", "C6": "C6 aug ON−OFF",
-             "C7": "C7 def−weighted"}
+    short = {"C1": "C1 Ad-UNet", "C2": "C2 Ad-SegForm", "C3": "C3 Ad-Dec",
+             "C4": "C4 Ad-ViT-IN", "C5": "C5 SegF-UNet", "C6": "C6 aug ON-OFF",
+             "C7": "C7 def-weighted"}
     rows = []
     for _, r in pw.iterrows():
         key = r.comparison[:2]
         rows.append((short[key], float(r.delta_a_minus_b), float(r.ci_lo), float(r.ci_hi), bool(r.significant_holm), "confirm"))
-    rows.append(("C8* T1.2−SegF", float(c8.point), float(c8.ci_lo), float(c8.ci_hi), False, "exploratory"))
+    rows.append(("C8* T1.2-SegF", float(c8.point), float(c8.ci_lo), float(c8.ci_hi), False, "exploratory"))
     fig, ax = plt.subplots(figsize=(5.2, 4.6))
     for i, (lab, d, lo, hi, sig, kind) in enumerate(rows):
         y = len(rows) - 1 - i
@@ -179,7 +179,7 @@ def s14_forest() -> None:
     ax.axvline(0, color="#333333", lw=1.2)
     ax.set_yticks(range(len(rows))); ax.set_yticklabels([r[0] for r in reversed(rows)], fontsize=14)
     ax.set_xlim(-0.145, 0.22)
-    ax.set_xlabel("Δ CORE mIoU (A − B), 95% CI", fontsize=14)
+    ax.set_xlabel("Δ CORE mIoU (A - B), 95% CI", fontsize=14)
     ax.tick_params(axis="x", labelsize=14)
     h = [plt.Line2D([], [], marker="o", ls="-", color="#D62728", label="Holm-sig."),
          plt.Line2D([], [], marker="o", ls="-", color="#7F7F7F", label="not sig."),
@@ -221,14 +221,13 @@ def s15_harmonised() -> None:
     ax.axhline(sep_y, color="#555555", lw=1.2, ls="--")
     ax.set_yticks(ypos); ax.set_yticklabels(labels, fontsize=14)
     ax.set_xlim(0, 0.95)
-    ax.set_xlabel("mIoU on the official test in B's 5-class map", fontsize=14)
-    ax.text(0.30, max(ypos) + 0.55, "B — BCSS_256/512, 28 epochs, single seed", fontsize=14, va="bottom")
-    ax.text(0.94, 2.90, "A — BCSS_512 v2\n1–2.5k steps, 3 seeds", fontsize=14, va="top", ha="right")
-    ax.text(0.98, 0.03, "not a controlled comparison:\n1–2.5k steps vs 28 epochs", transform=ax.transAxes, ha="right",
-            va="bottom", fontsize=14)
+    ax.set_xlabel("mIoU on the official test in B's 5-class map\n"
+                  "(not a controlled comparison: 1-2.5k steps vs 28 epochs)", fontsize=14)
+    ax.text(0.30, max(ypos) + 0.55, "B: BCSS_256/512, 28 epochs, single seed", fontsize=14, va="bottom")
+    ax.text(0.95, 3.5, "A: BCSS_512 v2\n1-2.5k steps, 3 seeds", fontsize=14, va="center", ha="right")
     ax.set_ylim(sep_y - len(a_rows) - 0.6, max(ypos) + 1.2)
     ax.grid(axis="x", alpha=0.3)
-    fig.subplots_adjust(left=0.12, right=0.99, top=0.98, bottom=0.16)
+    fig.subplots_adjust(left=0.12, right=0.99, top=0.98, bottom=0.22)
     files = V.save(fig, "s15/s15_harmonised")
     INFO["s15_harmonised"] = {"files": files, "B": {l: round(v * 100, 2) for l, v in b_rows},
                               "A": {arm_lab[k]: [round(float(a.loc[k, "m"]) * 100, 2), round(float(a.loc[k, "sd"]) * 100, 2)]

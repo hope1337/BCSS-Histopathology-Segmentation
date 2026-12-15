@@ -76,14 +76,14 @@ Compiled by `slides_v2/scripts/make_docs.py`; every value is read from the artef
 - UNet-R34: 0.0945 [0.0834, 0.1059]
 
 ### s14_A_forest
-- C1 Ad−UNet: +0.0852 [+0.0714, +0.0976] (Holm-sig=True)
-- C2 Ad−SegForm: -0.1009 [-0.1166, -0.0858] (Holm-sig=True)
-- C3 Ad−Dec: -0.0023 [-0.0104, +0.0056] (Holm-sig=False)
-- C4 Ad−ViT-IN: +0.0500 [+0.0388, +0.0607] (Holm-sig=True)
-- C5 SegF−UNet: +0.1861 [+0.1695, +0.2029] (Holm-sig=True)
-- C6 aug ON−OFF: -0.1044 [-0.1161, -0.0929] (Holm-sig=True)
-- C7 def−weighted: +0.0353 [+0.0262, +0.0443] (Holm-sig=True)
-- C8* T1.2−SegF: +0.0038 [-0.0079, +0.0141] (Holm-sig=False)
+- C1 Ad-UNet: +0.0852 [+0.0714, +0.0976] (Holm-sig=True)
+- C2 Ad-SegForm: -0.1009 [-0.1166, -0.0858] (Holm-sig=True)
+- C3 Ad-Dec: -0.0023 [-0.0104, +0.0056] (Holm-sig=False)
+- C4 Ad-ViT-IN: +0.0500 [+0.0388, +0.0607] (Holm-sig=True)
+- C5 SegF-UNet: +0.1861 [+0.1695, +0.2029] (Holm-sig=True)
+- C6 aug ON-OFF: -0.1044 [-0.1161, -0.0929] (Holm-sig=True)
+- C7 def-weighted: +0.0353 [+0.0262, +0.0443] (Holm-sig=True)
+- C8* T1.2-SegF: +0.0038 [-0.0079, +0.0141] (Holm-sig=False)
 
 ### s15_harmonised
 - B (single seed): Ens C 70.04, Exp 9 69.09, Exp 11 69.02, Exp 8 68.76, Exp 6 67.81, Exp 1 65.53

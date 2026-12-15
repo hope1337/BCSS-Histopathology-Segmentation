@@ -117,7 +117,7 @@
   ],
   "pairs": [
    {
-    "label": "C1 Ad\u2212UNet",
+    "label": "C1 Ad-UNet",
     "delta": 0.0852,
     "lo": 0.0714,
     "hi": 0.0976,
@@ -125,7 +125,7 @@
     "kind": "confirm"
    },
    {
-    "label": "C2 Ad\u2212SegForm",
+    "label": "C2 Ad-SegForm",
     "delta": -0.1009,
     "lo": -0.1166,
     "hi": -0.0858,
@@ -133,7 +133,7 @@
     "kind": "confirm"
    },
    {
-    "label": "C3 Ad\u2212Dec",
+    "label": "C3 Ad-Dec",
     "delta": -0.0023,
     "lo": -0.0104,
     "hi": 0.0056,
@@ -141,7 +141,7 @@
     "kind": "confirm"
    },
    {
-    "label": "C4 Ad\u2212ViT-IN",
+    "label": "C4 Ad-ViT-IN",
     "delta": 0.05,
     "lo": 0.0388,
     "hi": 0.0607,
@@ -149,7 +149,7 @@
     "kind": "confirm"
    },
    {
-    "label": "C5 SegF\u2212UNet",
+    "label": "C5 SegF-UNet",
     "delta": 0.1861,
     "lo": 0.1695,
     "hi": 0.2029,
@@ -157,7 +157,7 @@
     "kind": "confirm"
    },
    {
-    "label": "C6 aug ON\u2212OFF",
+    "label": "C6 aug ON-OFF",
     "delta": -0.1044,
     "lo": -0.1161,
     "hi": -0.0929,
@@ -165,7 +165,7 @@
     "kind": "confirm"
    },
    {
-    "label": "C7 def\u2212weighted",
+    "label": "C7 def-weighted",
     "delta": 0.0353,
     "lo": 0.0262,
     "hi": 0.0443,
@@ -173,7 +173,7 @@
     "kind": "confirm"
    },
    {
-    "label": "C8* T1.2\u2212SegF",
+    "label": "C8* T1.2-SegF",
     "delta": 0.0038,
     "lo": -0.0079,
     "hi": 0.0141,
