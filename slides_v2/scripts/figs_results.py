@@ -144,7 +144,7 @@ def s14_bars() -> None:
         ax.text(hi + 0.006, y, f"{v:.3f}", va="center", ha="left", fontsize=14)
     ax.set_yticks(range(len(data))); ax.set_yticklabels([d[0] for d in reversed(data)], fontsize=14)
     ax.set_xlim(0, 0.36)
-    ax.set_xlabel("CORE mIoU (S1 cross-site CV, 95% case-bootstrap CI)", fontsize=14)
+    ax.set_xlabel("CORE mIoU — S1 cross-site CV (95% CI)", fontsize=14)
     handles = [Patch(facecolor=colours["full FT"], label="full fine-tune"),
                Patch(facecolor=colours["frozen"], label="frozen encoder"),
                Patch(facecolor="white", edgecolor="#555555", hatch="//", label="ablation")]
