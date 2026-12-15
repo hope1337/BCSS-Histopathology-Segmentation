@@ -1,0 +1,17 @@
+base: e0a_unet_r34.yaml
+name: a7_overfit64_unet
+data:
+  label_space: full21
+  num_workers: 0
+  aug:
+    hflip: 0.0
+    vflip: 0.0
+    rot90: 0.0
+    color: 0.0
+train:
+  epochs: 60
+  patience: 1000
+  warmup_epochs: 0
+  batch_size: 4
+  grad_accum: 1
+  seeds: [0]

@@ -1,0 +1,62 @@
+{
+ "core_names": [
+  "tumor",
+  "stroma",
+  "lymphocytic_infiltrate",
+  "necrosis_or_debris",
+  "glandular_secretions",
+  "blood",
+  "fat",
+  "plasma_cells",
+  "other_immune_infiltrate",
+  "normal_acinus_or_duct",
+  "undetermined",
+  "blood_vessel"
+ ],
+ "core_indices": [
+  0,
+  1,
+  2,
+  3,
+  4,
+  5,
+  7,
+  8,
+  9,
+  11,
+  13,
+  16
+ ],
+ "min_cases": 8,
+ "min_sites": 4,
+ "n_classes": 20,
+ "classes": [
+  "tumor",
+  "stroma",
+  "lymphocytic_infiltrate",
+  "necrosis_or_debris",
+  "glandular_secretions",
+  "blood",
+  "metaplasia_NOS",
+  "fat",
+  "plasma_cells",
+  "other_immune_infiltrate",
+  "mucoid_material",
+  "normal_acinus_or_duct",
+  "lymphatics",
+  "undetermined",
+  "nerve",
+  "skin_adnexa",
+  "blood_vessel",
+  "angioinvasion",
+  "dcis",
+  "other"
+ ],
+ "l5_names": [
+  "tumor",
+  "stroma",
+  "lymphocytic_infiltrate",
+  "necrosis_or_debris",
+  "other"
+ ]
+}

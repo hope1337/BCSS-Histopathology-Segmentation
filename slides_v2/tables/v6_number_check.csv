@@ -1,0 +1,5 @@
+what,report,source
+no numeric mismatch,,
+"FIXED in BCSS_Combined_Study_Report.md: '29.09% CORE on test_final' -> '30.44% ± 1.13 official split, seeds 29.16-31.30%' (V2)",29.09%,S2 mean 30.44 ± 1.13
+"FIXED in BCSS_Combined_Study_Report.md: Lovasz citation 'Netz & Nowak' -> 'Berman, Triki & Blaschko, CVPR 2018' (V9)",Netz & Nowak,Berman et al. 2018
+"FIXED in BCSS_Combined_Study_Report.md: '0.25 MPP, 40x' marked as [CITE: Amgad 2019], not measured (V8)","0.25 MPP, 40x",prose only; files carry MPP-0

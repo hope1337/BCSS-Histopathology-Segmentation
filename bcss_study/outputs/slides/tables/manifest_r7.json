@@ -1,0 +1,30 @@
+[
+ {
+  "figure": "R7a qualitative_random",
+  "files": [
+   "outputs\\slides\\figures\\R7a_qualitative_random.png",
+   "outputs\\slides\\figures\\R7a_qualitative_random.svg",
+   "outputs/slides/preds/selection.json"
+  ],
+  "source": "S1 OOF patches; predicted masks from T0.1_*_S1f<fold>_s0/final.pt saved under outputs/slides/preds/<case>/<patch>/<arm>.png; 3 random cases (seed 7)",
+  "caption": "Qualitative panel, 3 random cases (seed 7): columns Image | GT (L5 colors) | U-Net R34 | SegFormer-B2 | Phikon-Dec. The overall best arm is SegFormer-B2; column 5 is the best remaining (PFM) arm when the best arm is already column 4. Row label = case id and per-case CORE mIoU of SegFormer-B2.",
+  "key_numbers": [
+   "TCGA-AN-A0AR CORE 0.482 (site AN, fold 3); TCGA-C8-A26X CORE 0.549 (site C8, fold 4); TCGA-S3-AA15 CORE 0.452 (site S3, fold 2)",
+   "columns: U-Net R34 | SegFormer-B2 | Phikon-Dec; best arm = segformer_b2"
+  ]
+ },
+ {
+  "figure": "R7b qualitative_worst",
+  "files": [
+   "outputs\\slides\\figures\\R7b_qualitative_worst.png",
+   "outputs\\slides\\figures\\R7b_qualitative_worst.svg",
+   "outputs/slides/preds/selection.json"
+  ],
+  "source": "Same as R7a for the 3 worst cases of the best arm (lowest per-case CORE mIoU on pooled S1 OOF; the case's worst patch is shown)",
+  "caption": "Qualitative panel, 3 worst cases of the best arm (SegFormer-B2): columns Image | GT (L5 colors) | U-Net R34 | SegFormer-B2 | Phikon-Dec. Row label = case id and per-case CORE mIoU; one patch per case (its lowest-IoU patch).",
+  "key_numbers": [
+   "TCGA-A8-A07O CORE 0.120 (site A8, fold 3); TCGA-AR-A0TU CORE 0.127 (site AR, fold 0); TCGA-AR-A5QQ CORE 0.152 (site AR, fold 0)",
+   "saved masks: outputs/slides/preds/<case>/<patch>/{unet_r34,segformer_b2,pfm_dec}.png"
+  ]
+ }
+]

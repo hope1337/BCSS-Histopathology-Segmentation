@@ -1,0 +1,4 @@
+reference,core_miou,all20_miou,l5_miou,note
+constant predictor (all = tumor),0.0338352697705496,0.02136964406561027,0.08120464744931903,metric floor
+CORE classes present in pooled S1 GT,1.0,,,"12/12: ['tumor', 'stroma', 'lymphocytic_infiltrate', 'necrosis_or_debris', 'glandular_secretions', 'blood', 'fat', 'plasma_cells', 'other_immune_infiltrate', 'normal_acinus_or_duct', 'undetermined', 'blood_vessel']"
+perfect on the 12 CORE classes,1.0,,,metric ceiling (CORE was defined so every class is learnable)

@@ -1,0 +1,9 @@
+code,name,train_cases,train_pixels,test_gt_pixels,test_predicted_pixels,top_confusion
+5,glandular_secretions,10,394656,383046,0,"gt 5 -> pred [(1, 182483), (2, 70762), (4, 54208)]"
+8,metaplasia_NOS,0,0,1306981,0,"gt 8 -> pred [(2, 740111), (1, 560332), (7, 6460)]"
+11,other_immune_infiltrate,9,3600834,27746,153259,"gt 11 -> pred [(2, 11987), (10, 6032), (3, 5740)]"
+12,mucoid_material,1,98,61205,0,"gt 12 -> pred [(1, 34034), (4, 17782), (2, 5411)]"
+14,lymphatics,2,182372,33213,0,"gt 14 -> pred [(4, 10602), (2, 8841), (6, 8477)]"
+15,undetermined,10,1575993,9225,0,"gt 15 -> pred [(2, 7680), (3, 991), (18, 319)]"
+16,nerve,0,0,22510,0,"gt 16 -> pred [(2, 22510)]"
+19,angioinvasion,2,480454,20199,0,"gt 19 -> pred [(1, 11157), (2, 8855), (18, 116)]"

@@ -1,0 +1,9 @@
+base: _base.yaml
+name: e4_vitb_imagenet_cnn
+model:
+  arch: pfm
+  backbone: google/vit-base-patch16-224-in21k
+  cnn_adapter: true     # same architecture as E2, ImageNet ViT-B control
+train:
+  lr_head: 1.0e-3
+  seeds: [0]

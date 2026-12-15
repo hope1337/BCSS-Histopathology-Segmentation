@@ -1,0 +1,13 @@
+tier,arm,aug,loss,class,iou,support_px
+T0.1,segformer_b2,on,ce_dice,tumor,0.7552714943956835,725759123.0
+T0.1,segformer_b2,on,ce_dice,stroma,0.6535746086581138,656156955.0
+T0.1,segformer_b2,on,ce_dice,lymphocytic_infiltrate,0.5324715073193939,194669343.0
+T0.1,segformer_b2,on,ce_dice,necrosis_or_debris,0.5522379318327991,121471535.0
+T0.1,segformer_b2,on,ce_dice,glandular_secretions,0.0,777702.0
+T0.1,segformer_b2,on,ce_dice,blood,0.12619688059279666,4467643.0
+T0.1,segformer_b2,on,ce_dice,fat,0.6522053865972375,29557952.0
+T0.1,segformer_b2,on,ce_dice,plasma_cells,0.04652801256737906,32684381.0
+T0.1,segformer_b2,on,ce_dice,other_immune_infiltrate,0.0,3925542.0
+T0.1,segformer_b2,on,ce_dice,normal_acinus_or_duct,0.0008030093220459964,1651514.0
+T0.1,segformer_b2,on,ce_dice,undetermined,0.0,1585218.0
+T0.1,segformer_b2,on,ce_dice,blood_vessel,0.054177348716658365,10388628.0

@@ -1,0 +1,106 @@
+[
+ {
+  "figure": "R1 main_results",
+  "files": [
+   "outputs\\slides\\figures\\R1_main_results.png",
+   "outputs\\slides\\figures\\R1_main_results.svg",
+   "outputs/slides/tables/main_results.csv"
+  ],
+  "source": "outputs/v2/runs/T0.1_*_S1f*_s0/{metrics.json,test_confusions.npz} + patch_meta.csv; params from src/v2/models.py build; final T0.1 schedule (all arms x 5 folds complete)",
+  "caption": "Cross-site 5-fold CV (S1) on the final T0.1 schedule: CORE mIoU with 95% case-bootstrap CI, CORE mDice, L5 mIoU, worst-site mIoU and model size for all 5 arms. Best arm is SegFormer-B2 (full FT) (0.281); the 1000/1500/2500-step T0.1 schedule leaves the frozen arms well below their v1 16-epoch level (see sanity checks).",
+  "key_numbers": [
+   "SegFormer-B2 (full FT) best: CORE mIoU 0.281 [0.263, 0.297]",
+   "worst arm U-Net ResNet34 (full FT): 0.095 [0.083, 0.106]",
+   "5 arms; params 27.4M total / 27.4M trainable; official S2 pending"
+  ]
+ },
+ {
+  "figure": "R2 forest_plot",
+  "files": [
+   "outputs\\slides\\figures\\R2_forest_plot.png",
+   "outputs\\slides\\figures\\R2_forest_plot.svg",
+   "outputs/slides/tables/pairwise_holm.csv"
+  ],
+  "source": "paired case bootstrap (B=5000, seed 12345) on pooled S1 out-of-fold confusion matrices; Holm over the computed confirmatory pairs",
+  "caption": "Paired differences in CORE mIoU between arms (A - B) with 95% paired-bootstrap CIs; red = Holm-significant (p_holm<0.05 and CI excludes 0). 4 of 5 computed pairs exclude zero; C6/C7 pending.",
+  "pairs": "C1: PFM-Adapter vs UNet-R34: +0.085 [+0.071,+0.098] p_holm=0.001 sig=True | C2: PFM-Adapter vs SegFormer-B2: -0.101 [-0.117,-0.086] p_holm=0.001 sig=True | C3: PFM-Adapter vs PFM-Dec: -0.002 [-0.010,+0.006] p_holm=0.566 sig=False | C4: PFM-Adapter vs ViT-IN-Adapter: +0.050 [+0.039,+0.061] p_holm=0.001 sig=True | C5: SegFormer-B2 vs UNet-R34: +0.186 [+0.169,+0.203] p_holm=0.001 sig=True",
+  "key_numbers": [
+   "C1 +0.085 [+0.071, +0.098] p_holm=0.001; C2 -0.101 [-0.117, -0.086] p_holm=0.001; C3 -0.002 [-0.010, +0.006] p_holm=0.57; C4 +0.050 [+0.039, +0.061] p_holm=0.001; C5 +0.186 [+0.169, +0.203] p_holm=0.001",
+   "significant pairs: 4 of 5",
+   "pending: C6, C7"
+  ]
+ },
+ {
+  "figure": "R3 per_class_iou",
+  "files": [
+   "outputs\\slides\\figures\\R3_per_class_iou.png",
+   "outputs\\slides\\figures\\R3_per_class_iou.svg",
+   "outputs/slides/tables/per_class_iou.csv"
+  ],
+  "source": "pooled S1 out-of-fold confusion matrices + case bootstrap (B=5000, seed 12345)",
+  "caption": "Per-class IoU on the 12 CORE classes for the top-3 arms and U-Net ResNet34 (error bars = 95% case-bootstrap CI). Tumour/stroma lead; rare CORE classes come with wide, overlapping intervals.",
+  "key_numbers": [
+   "tumour: segformer_b2 0.755, pfm_dec 0.546, pfm_adapter 0.625, unet_r34 0.208",
+   "stroma: segformer_b2 0.654, pfm_dec 0.535, pfm_adapter 0.566, unet_r34 0.416",
+   "arms shown: segformer_b2, pfm_dec, pfm_adapter, unet_r34"
+  ]
+ },
+ {
+  "figure": "R4 site_heatmap",
+  "files": [
+   "outputs\\slides\\figures\\R4_site_heatmap.png",
+   "outputs\\slides\\figures\\R4_site_heatmap.svg",
+   "outputs/slides/tables/site_miou_matrix.csv"
+  ],
+  "source": "S1 OOF confusion matrices summed per site; sites with <1% of valid pixels excluded (AQ, GI, HN, S3)",
+  "caption": "CORE mIoU per held-out site for each arm (viridis); red box marks the worst site per arm. Performance swings widely across institutions \u2014 site difficulty is shared across arms.",
+  "key_numbers": [
+   "sites shown: 17 of 21 (excluded: AQ, GI, HN, S3)",
+   "best arm worst site: segformer_b2 A8 = 0.184",
+   "range across sites (best arm): 0.184-0.582"
+  ]
+ },
+ {
+  "figure": "R8 confusion_L5",
+  "files": [
+   "outputs\\slides\\figures\\R8_confusion_L5.png",
+   "outputs\\slides\\figures\\R8_confusion_L5.svg",
+   "outputs/slides/tables/confusion_L5_best_arm.csv"
+  ],
+  "source": "20-class OOF confusion matrix of best arm (segformer_b2), count-merged to the 5 L5 groups (src/v2/metrics.merge)",
+  "caption": "Row-normalised L5 confusion matrix of the best arm (SegFormer-B2 (full FT)): each row sums to 100% of the ground-truth pixels of that L5 group. Diagonal = recall; off-diagonal shows tumour/stroma/other confusion.",
+  "key_numbers": [
+   "L5 mIoU of SegFormer-B2 (full FT): 0.558",
+   "diagonal recalls: tumor 85.4%, stroma 83.0%, lymphocytic_infiltrate 70.4%, necrosis_or_debris 66.6%, other 34.5%",
+   "largest confusion: other -> stroma = 30.7%"
+  ]
+ },
+ {
+  "figure": "R9 label_space_lesson",
+  "files": [
+   "outputs\\slides\\figures\\R9_label_space_lesson.png",
+   "outputs\\slides\\figures\\R9_label_space_lesson.svg"
+  ],
+  "source": "outputs/v1/tables/merge_space_comparison.csv (values read from the table, not typed)",
+  "caption": "Label-space lesson on the same E2 checkpoint: the 21-class mIoU is capped by 5 unlearnable classes; merging to the 5 L5 groups gives 0.6404 once tumour is scored. The v1 A4 bar (red) is invalid \u2014 tumour was mapped to ignore_index, so 0.6279 is a 4-class average.",
+  "key_numbers": [
+   "21 classes (18 present): 0.2638",
+   "13 learnable classes: 0.3653",
+   "corrected 5-group merge: 0.6404 vs invalid A4 (tumour dropped): 0.6279 (E2 with A4 map 0.6217)"
+  ]
+ },
+ {
+  "figure": "R10 pilot_curves (optional)",
+  "files": [
+   "outputs\\slides\\figures\\R10_pilot_curves.png",
+   "outputs\\slides\\figures\\R10_pilot_curves.svg"
+  ],
+  "source": "outputs/v2/pilot/*.json (8 jobs: 2 arms x 2 lr x 2 losses, 500 steps, eval at steps 250/500)",
+  "caption": "Pilot learning curves used to pick per-arm lr/loss/steps (thick line = chosen): U-Net still rising at 500 steps with wce_dice + lr 2e-4, while the frozen Phikon adapter peaks at 250 steps with ce_dice + lr 5e-4 and class weighting hurts it.",
+  "key_numbers": [
+   "U-Net 2e-4 wce_dice: 0.110 -> 0.179",
+   "PFM-Adapter 5e-4 ce_dice: 0.134 -> 0.116",
+   "chosen steps: UNet 2500, SegFormer 1500, PFM arms 1000 (extrapolated from pilot)"
+  ]
+ }
+]

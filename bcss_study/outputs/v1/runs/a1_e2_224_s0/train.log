@@ -1,0 +1,19 @@
+[a1_e2_224 seed=0] params total=90.48M trainable=4.09M | n_classes=22 ignore=0 | steps/epoch=287 accum=1 | amp=torch.bfloat16 | git=0b7ada7
+epoch   0 | loss 2.4039 | val mIoU 0.2577 mDice 0.3132 pixacc 0.8079 | lr 3.34e-04 | 2.2 min
+epoch   1 | loss 1.3560 | val mIoU 0.2485 mDice 0.3054 pixacc 0.7852 | lr 6.68e-04 | 3.8 min
+epoch   2 | loss 1.1897 | val mIoU 0.2640 mDice 0.3340 pixacc 0.7880 | lr 1.00e-03 | 5.3 min
+epoch   3 | loss 1.0820 | val mIoU 0.2753 mDice 0.3464 pixacc 0.8068 | lr 9.91e-04 | 6.9 min
+epoch   4 | loss 1.0157 | val mIoU 0.2974 mDice 0.3746 pixacc 0.8128 | lr 9.66e-04 | 8.4 min
+epoch   5 | loss 0.9437 | val mIoU 0.2912 mDice 0.3643 pixacc 0.8177 | lr 9.25e-04 | 10.0 min
+epoch   6 | loss 0.8974 | val mIoU 0.2832 mDice 0.3591 pixacc 0.8006 | lr 8.70e-04 | 11.5 min
+epoch   7 | loss 0.8500 | val mIoU 0.2839 mDice 0.3618 pixacc 0.8103 | lr 8.01e-04 | 12.8 min
+epoch   8 | loss 0.8149 | val mIoU 0.3025 mDice 0.3924 pixacc 0.8052 | lr 7.23e-04 | 14.2 min
+epoch   9 | loss 0.7810 | val mIoU 0.3205 mDice 0.4174 pixacc 0.8053 | lr 6.37e-04 | 15.5 min
+epoch  10 | loss 0.7419 | val mIoU 0.2984 mDice 0.3852 pixacc 0.8010 | lr 5.46e-04 | 16.9 min
+epoch  11 | loss 0.6992 | val mIoU 0.3061 mDice 0.3946 pixacc 0.8117 | lr 4.54e-04 | 18.3 min
+epoch  12 | loss 0.6673 | val mIoU 0.3024 mDice 0.3876 pixacc 0.8109 | lr 3.63e-04 | 19.6 min
+epoch  13 | loss 0.6326 | val mIoU 0.3040 mDice 0.3953 pixacc 0.8032 | lr 2.77e-04 | 20.9 min
+epoch  14 | loss 0.6004 | val mIoU 0.3084 mDice 0.4008 pixacc 0.8057 | lr 1.99e-04 | 22.2 min
+epoch  15 | loss 0.5765 | val mIoU 0.3020 mDice 0.3917 pixacc 0.8097 | lr 1.30e-04 | 23.6 min
+early stop at epoch 15 (patience 6)
+done: best val mIoU 0.3205 @ epoch 9 | test mIoU 0.2544 mDice 0.3279 | 23.6 min | peak 3.06 GB

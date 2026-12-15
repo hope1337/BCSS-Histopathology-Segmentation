@@ -60,3 +60,27 @@ python ensemble_eval.py \
          runs/exp11_ctx512_upernet_convnext_b_lovasz runs/exp6_segformer_mit_b3 runs/exp5_unetpp_convnext_s \
   --weights 0.30 0.25 0.20 0.125 0.125 --split test --tta 1 --out-dir runs/ensC_multiscale_5models
 ```
+
+
+---
+
+## Part B — `bcss_study`: pre-registered cross-site study (v2) + v1 pilot
+
+This repository also contains the complementary study `bcss_study/`, which asks whether a frozen
+pathology foundation model (Phikon) with a decoder or CNN adapter generalises to unseen institutions
+better than a fully fine-tuned supervised segmenter (BCSS_512, 20 classes / CORE = 12 classes,
+leave-institution-out splits, 47 runs, 10.02 GPU h; pre-registered RQ1–RQ6 and Holm-corrected
+paired case bootstrap).
+
+- `bcss_study/` — source (`src/`, `scripts/`, `configs/`, `splits/`), reports (`report.md`,
+  `SUMMARY.md`, `outputs/data_report.md`, `outputs/v2/deviations.md`), tables/figures
+  (`outputs/v2/{tables,stats,figures}`, `outputs/slides/`), archived v1 results (`outputs/v1/`).
+- `BCSS_Combined_Study_Report.md` — end-to-end synthesis of both repositories (same 45-case,
+  6-hospital official test; harmonised 5-class comparison re-scoring the bcss_study checkpoints in
+  this repository's label map).
+- `slides_v2/` — 24 slide figures (PNG+SVG, 300 dpi) with `manifest_v2.md`,
+  `numbers_for_slides_v2.md`, `verification.md` and `gpu_proposal.md`.
+- Model checkpoints are not stored in git (see `.gitignore`); the handover archives
+  `bcss_study_models_ALL.zip` (all 60 reported checkpoints, 15.9 GiB) and
+  `bcss_study_models_DEMO.zip` (8 checkpoints, 1.76 GiB) are built separately and contain
+  `manifest.csv`, `demo_example.py`, `code/`, `meta/` and `sample_data/`.

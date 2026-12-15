@@ -1,0 +1,346 @@
+{
+ "s04_sample_triplet": {
+  "files": [
+   "slides_v2\\s04\\s04_sample_triplet.png",
+   "slides_v2\\s04\\s04_sample_triplet.svg"
+  ],
+  "patch": "TCGA-C8-A26X-DX1_xmin8990_ymin27544_MPP-0_4096_2560_size512.png",
+  "site": "C8",
+  "selection": "A's F1 patch (summary_a.json), re-checked under B's 5-class map",
+  "frac_of_valid": {
+   "tumor": 0.3254502892461076,
+   "stroma": 0.2157220205966806,
+   "inflammatory": 0.12220332275150096,
+   "necrosis": 0.33662436740571083,
+   "other_tissue": 0.0
+  },
+  "ignored": 0.09395599365234375
+ },
+ "s06_site_gallery": {
+  "files": [
+   "slides_v2\\s06\\s06_site_gallery.png",
+   "slides_v2\\s06\\s06_site_gallery.svg"
+  ],
+  "picks": [
+   {
+    "site": "AN",
+    "split": "train",
+    "filename": "TCGA-AN-A0XU-DX1_xmin26118_ymin18441_MPP-0_1024_5120_size512.png",
+    "ignored_frac": 0.0
+   },
+   {
+    "site": "AR",
+    "split": "train",
+    "filename": "TCGA-AR-A256-DX1_xmin41577_ymin17076_MPP-0_0_0_size512.png",
+    "ignored_frac": 0.118
+   },
+   {
+    "site": "C8",
+    "split": "train",
+    "filename": "TCGA-C8-A26X-DX1_xmin8990_ymin27544_MPP-0_512_3072_size512.png",
+    "ignored_frac": 0.049
+   },
+   {
+    "site": "EW",
+    "split": "val",
+    "filename": "TCGA-EW-A1OW-DX1_xmin36101_ymin49680_MPP-0_4608_5632_size512.png",
+    "ignored_frac": 0.0
+   },
+   {
+    "site": "GM",
+    "split": "val",
+    "filename": "TCGA-GM-A2DD-DX1_xmin47260_ymin22408_MPP-0_3072_5120_size512.png",
+    "ignored_frac": 0.0
+   },
+   {
+    "site": "LL",
+    "split": "val",
+    "filename": "TCGA-LL-A73Y-DX1_xmin68117_ymin49445_MPP-0_512_1536_size512.png",
+    "ignored_frac": 0.005
+   }
+  ]
+ },
+ "s07_audit_224": {
+  "files": [
+   "slides_v2\\s07\\s07_audit_224.png",
+   "slides_v2\\s07\\s07_audit_224.svg"
+  ],
+  "a_unique": [
+   151,
+   151,
+   151
+  ],
+  "a_overlap_test": [
+   45,
+   45,
+   45
+  ],
+  "corruption_rate": 0.0479,
+  "corruption_ci": [
+   0.0363,
+   0.0629
+  ],
+  "corruption_n": 1003,
+  "tissue_frac_our_rule": 0.7922,
+  "code0_pixels": 461704605
+ },
+ "s08_class_distribution": {
+  "files": [
+   "slides_v2/s08/s08_class_distribution.png",
+   "slides_v2/s08/s08_class_distribution.svg"
+  ],
+  "copied_from": "bcss_study/outputs/slides/figures/F3_class_distribution.{png,svg}"
+ },
+ "s09_split_map": {
+  "files": [
+   "slides_v2\\s09\\s09_split_map.png",
+   "slides_v2\\s09\\s09_split_map.svg"
+  ],
+  "sites_order": [
+   "A2",
+   "BH",
+   "E2",
+   "AR",
+   "D8",
+   "A7",
+   "EW",
+   "AO",
+   "C8",
+   "OL",
+   "GM",
+   "AC",
+   "AN",
+   "A8",
+   "LL",
+   "A1",
+   "AQ",
+   "S3",
+   "E9",
+   "GI",
+   "HN"
+  ],
+  "cases_per_site": {
+   "A2": 18,
+   "BH": 16,
+   "E2": 16,
+   "AR": 12,
+   "D8": 12,
+   "A7": 11,
+   "EW": 10,
+   "AO": 9,
+   "C8": 7,
+   "OL": 7,
+   "GM": 6,
+   "AC": 5,
+   "AN": 5,
+   "A8": 4,
+   "LL": 4,
+   "A1": 2,
+   "AQ": 2,
+   "S3": 2,
+   "E9": 1,
+   "GI": 1,
+   "HN": 1
+  },
+  "B_train": [
+   "A2",
+   "A7",
+   "AC",
+   "AO",
+   "AQ",
+   "AR",
+   "BH",
+   "D8",
+   "E9",
+   "GI",
+   "HN"
+  ],
+  "B_val": [
+   "A1",
+   "A8",
+   "AN",
+   "C8"
+  ],
+  "B_test": [
+   "E2",
+   "EW",
+   "GM",
+   "LL",
+   "OL",
+   "S3"
+  ],
+  "S1_fold_test_sites": [
+   [
+    "A7",
+    "AR",
+    "E9",
+    "GM",
+    "HN"
+   ],
+   [
+    "AC",
+    "E2",
+    "LL"
+   ],
+   [
+    "AO",
+    "D8",
+    "OL",
+    "S3"
+   ],
+   [
+    "A1",
+    "A8",
+    "AN",
+    "AQ",
+    "EW"
+   ],
+   [
+    "A2",
+    "BH",
+    "C8",
+    "GI"
+   ]
+  ]
+ },
+ "s10_hed_augmentation": {
+  "files": [
+   "slides_v2\\s10\\s10_hed_augmentation.png",
+   "slides_v2\\s10\\s10_hed_augmentation.svg"
+  ],
+  "patch": "TCGA-C8-A26X-DX1_xmin8990_ymin27544_MPP-0_4096_2560_size512.png",
+  "params": [
+   {
+    "seed": 0,
+    "alpha": [
+     1.015,
+     1.065,
+     0.994
+    ],
+    "beta": [
+     0.004,
+     -0.008,
+     0.016
+    ]
+   },
+   {
+    "seed": 1,
+    "alpha": [
+     0.975,
+     1.066,
+     0.969
+    ],
+    "beta": [
+     -0.02,
+     -0.035,
+     -0.006
+    ]
+   },
+   {
+    "seed": 2,
+    "alpha": [
+     0.981,
+     0.858,
+     0.97
+    ],
+    "beta": [
+     -0.006,
+     -0.008,
+     0.005
+    ]
+   },
+   {
+    "seed": 3,
+    "alpha": [
+     1.015,
+     1.062,
+     0.963
+    ],
+    "beta": [
+     0.001,
+     0.039,
+     -0.012
+    ]
+   }
+  ],
+  "source": "BCSS-Histopathology-Segmentation/src/transforms.py::HEDStainJitter (alpha_range 0.15, beta_range 0.05)"
+ },
+ "A_label_map": {
+  "files": [
+   "slides_v2\\appendix\\A_label_map.png",
+   "slides_v2\\appendix\\A_label_map.svg"
+  ],
+  "groups": {
+   "tumor": [
+    "tumor",
+    "angioinvasion",
+    "dcis"
+   ],
+   "stroma": [
+    "stroma"
+   ],
+   "inflammatory": [
+    "lymphocytic_infiltrate",
+    "plasma_cells",
+    "other_immune_infiltrate"
+   ],
+   "necrosis": [
+    "necrosis_or_debris"
+   ],
+   "other_tissue": [
+    "glandular_secretions",
+    "blood",
+    "metaplasia_NOS",
+    "fat",
+    "mucoid_material",
+    "normal_acinus_or_duct",
+    "lymphatics",
+    "nerve",
+    "skin_adnexa",
+    "blood_vessel",
+    "other"
+   ]
+  },
+  "ignored": [
+   "outside_roi",
+   "exclude",
+   "undetermined"
+  ]
+ },
+ "B_split_class_share": {
+  "files": [
+   "slides_v2\\appendix\\B_split_class_share.png",
+   "slides_v2\\appendix\\B_split_class_share.svg"
+  ],
+  "table": [
+   {
+    "split": "Train",
+    "tumor": 41.78,
+    "stroma": 35.55,
+    "inflammatory": 12.56,
+    "necrosis": 7.33,
+    "other_tissue": 2.79,
+    "valid_px": 1082170779
+   },
+   {
+    "split": "Val",
+    "tumor": 41.72,
+    "stroma": 35.3,
+    "inflammatory": 12.1,
+    "necrosis": 8.73,
+    "other_tissue": 2.15,
+    "valid_px": 210316250
+   },
+   {
+    "split": "Test",
+    "tumor": 38.03,
+    "stroma": 39.96,
+    "inflammatory": 14.18,
+    "necrosis": 4.83,
+    "other_tissue": 3.0,
+    "valid_px": 493187965
+   }
+  ],
+  "source": "recomputed from BCSS_512 masks with B/src/constants.py LUT_5CLS and the <5% valid-tissue tile filter (train/val) / 0% (test)"
+ }
+}

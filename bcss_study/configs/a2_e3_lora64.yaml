@@ -1,0 +1,13 @@
+base: e3_phikon_lora16.yaml
+name: a2_e3_lora64
+model:
+  lora:
+    rank: 64
+    alpha: 128
+    dropout: 0.05
+    targets: [query, key, value, dense]
+train:
+  epochs: 12
+  batch_size: 2
+  grad_accum: 8
+  seeds: [0]

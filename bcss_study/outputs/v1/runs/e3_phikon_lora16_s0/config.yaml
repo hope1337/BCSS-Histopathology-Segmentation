@@ -1,0 +1,43 @@
+data:
+  root: E:\Download Chrome\archive
+  label_space: full21
+  img_size: 512
+  num_workers: 4
+  norm: imagenet
+  aug:
+    hflip: 0.5
+    vflip: 0.5
+    rot90: 0.5
+    color: 0.1
+train:
+  epochs: 12
+  batch_size: 2
+  eval_batch_size: 8
+  grad_accum: 8
+  lr_head: 0.001
+  lr_backbone: 0.0001
+  weight_decay: 0.0001
+  warmup_epochs: 3
+  patience: 6
+  amp: bf16
+  loss: ce_dice
+  class_weights: none
+  clip_grad: 1.0
+  resume: true
+  seeds:
+  - 0
+  hf_token: null
+name: e3_phikon_lora16
+model:
+  arch: pfm
+  backbone: owkin/phikon
+  cnn_adapter: false
+  lora:
+    rank: 16
+    alpha: 32
+    dropout: 0.05
+    targets:
+    - query
+    - key
+    - value
+    - dense

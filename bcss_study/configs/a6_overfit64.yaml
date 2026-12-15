@@ -1,0 +1,18 @@
+base: e2_phikon_cnn.yaml
+name: a6_overfit64
+data:
+  label_space: full21
+  num_workers: 0        # 64 patches: workers only cost RAM (16 GB machine)
+  aug:
+    hflip: 0.0
+    vflip: 0.0
+    rot90: 0.0
+    color: 0.0
+train:
+  epochs: 30          # protocol asked 100; the curve was flat by epoch 20 (see diagnosis.md §9)
+  patience: 1000
+  warmup_epochs: 0
+  batch_size: 4
+  grad_accum: 1
+  lr_head: 1.0e-3
+  seeds: [0]

@@ -1,0 +1,18 @@
+base: _base.yaml
+name: e3_phikon_lora16
+model:
+  arch: pfm
+  backbone: owkin/phikon
+  cnn_adapter: false
+  lora:
+    rank: 16
+    alpha: 32
+    dropout: 0.05
+    targets: [query, key, value, dense]
+train:
+  lr_head: 1.0e-3
+  lr_backbone: 1.0e-4   # LoRA parameters
+  epochs: 12
+  batch_size: 2
+  grad_accum: 8
+  seeds: [0]

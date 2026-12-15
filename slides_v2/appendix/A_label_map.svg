@@ -1,0 +1,129 @@
+<?xml version="1.0" encoding="utf-8" standalone="no"?>
+<!DOCTYPE svg PUBLIC "-//W3C//DTD SVG 1.1//EN"
+  "http://www.w3.org/Graphics/SVG/1.1/DTD/svg11.dtd">
+<svg xmlns:xlink="http://www.w3.org/1999/xlink" width="871.2pt" height="244.8pt" viewBox="0 0 871.2 244.8" xmlns="http://www.w3.org/2000/svg" version="1.1">
+ <metadata>
+  <rdf:RDF xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:cc="http://creativecommons.org/ns#" xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#">
+   <cc:Work>
+    <dc:type rdf:resource="http://purl.org/dc/dcmitype/StillImage"/>
+    <dc:date>2026-12-15T16:01:31.419585</dc:date>
+    <dc:format>image/svg+xml</dc:format>
+    <dc:creator>
+     <cc:Agent>
+      <dc:title>Matplotlib v3.11.2, https://matplotlib.org/</dc:title>
+     </cc:Agent>
+    </dc:creator>
+   </cc:Work>
+  </rdf:RDF>
+ </metadata>
+ <defs>
+  <style type="text/css">*{stroke-linejoin: round; stroke-linecap: butt}</style>
+ </defs>
+ <g id="figure_1">
+  <g id="patch_1">
+   <path d="M 0 244.8 
+L 871.2 244.8 
+L 871.2 0 
+L 0 0 
+z
+" style="fill: #ffffff"/>
+  </g>
+  <g id="axes_1">
+   <g id="patch_2">
+    <path d="M 8.712 220.32 
+L 122.980277 220.32 
+L 122.980277 2.448 
+L 8.712 2.448 
+z
+" style="fill: #d62728"/>
+   </g>
+   <g id="matplotlib.axis_1"/>
+   <g id="matplotlib.axis_2"/>
+   <g id="text_1">
+    <text style="font-size: 14px; font-family: 'DejaVu Sans'; fill: #ffffff" transform="translate(44.218326 21.022246)">Tumor</text>
+    <text style="font-size: 14px; font-family: 'DejaVu Sans'; fill: #ffffff" transform="translate(38.008014 37.82498)">1 tumor</text>
+    <text style="font-size: 14px; font-family: 'DejaVu Sans'; fill: #ffffff" transform="translate(6.19192 54.628808)">19 angioinvasion</text>
+    <text style="font-size: 14px; font-family: 'DejaVu Sans'; fill: #ffffff" transform="translate(40.829889 71.432637)">20 dcis</text>
+   </g>
+  </g>
+  <g id="axes_2">
+   <g id="patch_3">
+    <path d="M 129.598696 220.32 
+L 198.159662 220.32 
+L 198.159662 2.448 
+L 129.598696 2.448 
+z
+" style="fill: #2ca02c"/>
+   </g>
+   <g id="matplotlib.axis_3"/>
+   <g id="matplotlib.axis_4"/>
+   <g id="text_2">
+    <text style="font-size: 14px; font-family: 'DejaVu Sans'" transform="translate(138.576366 21.022246)">Stroma</text>
+    <text style="font-size: 14px; font-family: 'DejaVu Sans'" transform="translate(132.695272 37.82498)">2 stroma</text>
+   </g>
+  </g>
+  <g id="axes_3">
+   <g id="patch_4">
+    <path d="M 204.77808 220.32 
+L 428.743903 220.32 
+L 428.743903 2.448 
+L 204.77808 2.448 
+z
+" style="fill: #1f77b4"/>
+   </g>
+   <g id="matplotlib.axis_5"/>
+   <g id="matplotlib.axis_6"/>
+   <g id="text_3">
+    <text style="font-size: 14px; font-family: 'DejaVu Sans'; fill: #ffffff" transform="translate(269.586461 21.02334)">Inflammatory</text>
+    <text style="font-size: 14px; font-family: 'DejaVu Sans'; fill: #ffffff" transform="translate(234.285679 37.827168)">3 lymphocytic_infiltrate</text>
+    <text style="font-size: 14px; font-family: 'DejaVu Sans'; fill: #ffffff" transform="translate(261.003804 54.630996)">10 plasma_cells</text>
+    <text style="font-size: 14px; font-family: 'DejaVu Sans'; fill: #ffffff" transform="translate(221.521617 71.434824)">11 other_immune_infiltrate</text>
+   </g>
+  </g>
+  <g id="axes_4">
+   <g id="patch_5">
+    <path d="M 435.362322 220.32 
+L 604.479372 220.32 
+L 604.479372 2.448 
+L 435.362322 2.448 
+z
+" style="fill: #ffbf00"/>
+   </g>
+   <g id="matplotlib.axis_7"/>
+   <g id="matplotlib.axis_8"/>
+   <g id="text_4">
+    <text style="font-size: 14px; font-family: 'DejaVu Sans'" transform="translate(490.283503 21.02334)">Necrosis</text>
+    <text style="font-size: 14px; font-family: 'DejaVu Sans'" transform="translate(448.581003 37.827168)">4 necrosis_or_debris</text>
+   </g>
+  </g>
+  <g id="axes_5">
+   <g id="patch_6">
+    <path d="M 611.097791 220.32 
+L 862.488 220.32 
+L 862.488 2.448 
+L 611.097791 2.448 
+z
+" style="fill: #8c8c8c"/>
+   </g>
+   <g id="matplotlib.axis_9"/>
+   <g id="matplotlib.axis_10"/>
+   <g id="text_5">
+    <text style="font-size: 14px; font-family: 'DejaVu Sans'; fill: #ffffff" transform="translate(716.91727 21.02334)">Other</text>
+    <text style="font-size: 14px; font-family: 'DejaVu Sans'; fill: #ffffff" transform="translate(657.619614 37.827168)">5 glandular_secretions</text>
+    <text style="font-size: 14px; font-family: 'DejaVu Sans'; fill: #ffffff" transform="translate(710.715708 54.630996)">6 blood</text>
+    <text style="font-size: 14px; font-family: 'DejaVu Sans'; fill: #ffffff" transform="translate(672.704614 71.434824)">8 metaplasia_NOS</text>
+    <text style="font-size: 14px; font-family: 'DejaVu Sans'; fill: #ffffff" transform="translate(720.616333 88.238652)">9 fat</text>
+    <text style="font-size: 14px; font-family: 'DejaVu Sans'; fill: #ffffff" transform="translate(667.169145 105.04248)">12 mucoid_material</text>
+    <text style="font-size: 14px; font-family: 'DejaVu Sans'; fill: #ffffff" transform="translate(645.396958 121.846308)">13 normal_acinus_or_duct</text>
+    <text style="font-size: 14px; font-family: 'DejaVu Sans'; fill: #ffffff" transform="translate(687.400239 138.650137)">14 lymphatics</text>
+    <text style="font-size: 14px; font-family: 'DejaVu Sans'; fill: #ffffff" transform="translate(705.589302 155.452871)">16 nerve</text>
+    <text style="font-size: 14px; font-family: 'DejaVu Sans'; fill: #ffffff" transform="translate(682.292427 172.256699)">17 skin_adnexa</text>
+    <text style="font-size: 14px; font-family: 'DejaVu Sans'; fill: #ffffff" transform="translate(680.766645 189.060527)">18 blood_vessel</text>
+    <text style="font-size: 14px; font-family: 'DejaVu Sans'; fill: #ffffff" transform="translate(707.01227 205.864355)">21 other</text>
+   </g>
+  </g>
+  <g id="text_6">
+   <text style="font-size: 14px; font-family: 'DejaVu Sans'; text-anchor: middle; fill: #555555" x="435.6" y="234.092719" transform="rotate(-0 435.6 234.092719)">ignored (255): 0 outside_roi, 7 exclude, 15 undetermined</text>
+  </g>
+ </g>
+</svg>

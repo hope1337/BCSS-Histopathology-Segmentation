@@ -1,0 +1,8 @@
+comparison,arm_a,arm_b,delta_a_minus_b,ci_lo,ci_hi,p_raw,ci_excludes_zero,p_holm,significant_holm
+C1: PFM-Adapter vs unet_r34,T0.1|pfm_adapter|aug=on|loss=ce_dice,T0.1|unet_r34|aug=on|loss=wce_dice,0.08522367520203049,0.07142992282053688,0.09762008031366316,0.0002,True,0.0014,True
+C2: PFM-Adapter vs segformer_b2,T0.1|pfm_adapter|aug=on|loss=ce_dice,T0.1|segformer_b2|aug=on|loss=ce_dice,-0.10086921852514447,-0.11664265143957574,-0.08575225708571285,0.0002,True,0.0014,True
+C3: PFM-Adapter vs pfm_dec,T0.1|pfm_adapter|aug=on|loss=ce_dice,T0.1|pfm_dec|aug=on|loss=ce_dice,-0.0023086111060192926,-0.010364120404292534,0.005614251908350671,0.5656,False,0.5656,False
+C4: PFM-Adapter vs vitin_adapter,T0.1|pfm_adapter|aug=on|loss=ce_dice,T0.1|vitin_adapter|aug=on|loss=ce_dice,0.04999201535828743,0.038799448988075295,0.0606711489081877,0.0002,True,0.0014,True
+C5: SegFormer-B2 vs UNet-R34,T0.1|segformer_b2|aug=on|loss=ce_dice,T0.1|unet_r34|aug=on|loss=wce_dice,0.18609289372717497,0.16947165563278976,0.2028878965430093,0.0002,True,0.0014,True
+C6: colour ON vs OFF (pfm_adapter),T0.1|pfm_adapter|aug=on|loss=ce_dice,T1.2|pfm_adapter|aug=off|loss=ce_dice,-0.10444324372892366,-0.11612651124914751,-0.09290716487703622,0.0002,True,0.0014,True
+C7: default vs alternative loss (pfm_adapter),T0.1|pfm_adapter|aug=on|loss=ce_dice,T1.3|pfm_adapter|aug=on|loss=wce_dice,0.03532977722891917,0.026172939007549995,0.044309887647247234,0.0002,True,0.0014,True

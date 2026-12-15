@@ -1,0 +1,10 @@
+{
+ "lut_valid_unique": true,
+ "lut_ignore": true,
+ "lut_no_class_255": true,
+ "merge_sums_equal": true,
+ "tumor_in_l5_full": true,
+ "ignore_not_a_class": true,
+ "toy_miou": true,
+ "no_nan_empty": true
+}

@@ -1,0 +1,32 @@
+[a6_overfit64 seed=0] params total=90.48M trainable=4.09M | n_classes=22 ignore=0 | steps/epoch=16 accum=1 | amp=torch.bfloat16 | git=e8d6d14-dirty
+epoch   0 | loss 3.5117 | val mIoU 0.1379 mDice 0.1854 pixacc 0.6049 | lr 9.97e-04 | 0.7 min
+epoch   1 | loss 2.7305 | val mIoU 0.1543 mDice 0.1976 pixacc 0.7055 | lr 9.89e-04 | 1.3 min
+epoch   2 | loss 2.1668 | val mIoU 0.1852 mDice 0.2364 pixacc 0.7450 | lr 9.76e-04 | 1.8 min
+epoch   3 | loss 2.1244 | val mIoU 0.2000 mDice 0.2480 pixacc 0.7497 | lr 9.57e-04 | 2.3 min
+epoch   4 | loss 1.8949 | val mIoU 0.2089 mDice 0.2487 pixacc 0.7651 | lr 9.33e-04 | 3.4 min
+epoch   5 | loss 1.6423 | val mIoU 0.2277 mDice 0.2837 pixacc 0.7774 | lr 9.05e-04 | 3.9 min
+epoch   6 | loss 1.7075 | val mIoU 0.2167 mDice 0.2627 pixacc 0.7669 | lr 8.72e-04 | 4.4 min
+epoch   7 | loss 1.4326 | val mIoU 0.2314 mDice 0.2943 pixacc 0.7856 | lr 8.35e-04 | 4.9 min
+epoch   8 | loss 1.4489 | val mIoU 0.3006 mDice 0.3552 pixacc 0.8525 | lr 7.94e-04 | 8.3 min
+epoch   9 | loss 1.4721 | val mIoU 0.3129 mDice 0.3648 pixacc 0.8625 | lr 7.50e-04 | 8.8 min
+epoch  10 | loss 1.2915 | val mIoU 0.3099 mDice 0.3621 pixacc 0.8600 | lr 7.03e-04 | 9.3 min
+epoch  11 | loss 1.3465 | val mIoU 0.2994 mDice 0.3522 pixacc 0.8536 | lr 6.55e-04 | 9.8 min
+epoch  12 | loss 1.2139 | val mIoU 0.2991 mDice 0.3480 pixacc 0.8579 | lr 6.04e-04 | 13.2 min
+epoch  13 | loss 1.2436 | val mIoU 0.2980 mDice 0.3500 pixacc 0.8544 | lr 5.52e-04 | 13.7 min
+epoch  14 | loss 1.2157 | val mIoU 0.3172 mDice 0.3763 pixacc 0.8651 | lr 5.00e-04 | 14.2 min
+epoch  15 | loss 1.1361 | val mIoU 0.3039 mDice 0.3519 pixacc 0.8651 | lr 4.48e-04 | 14.7 min
+epoch  16 | loss 1.1805 | val mIoU 0.3051 mDice 0.3564 pixacc 0.8638 | lr 3.96e-04 | 15.2 min
+epoch  17 | loss 1.0257 | val mIoU 0.3108 mDice 0.3669 pixacc 0.8630 | lr 3.45e-04 | 18.6 min
+epoch  18 | loss 1.0441 | val mIoU 0.3159 mDice 0.3678 pixacc 0.8735 | lr 2.97e-04 | 19.1 min
+epoch  19 | loss 0.9458 | val mIoU 0.3138 mDice 0.3676 pixacc 0.8702 | lr 2.50e-04 | 19.6 min
+epoch  20 | loss 0.9392 | val mIoU 0.3228 mDice 0.3795 pixacc 0.8750 | lr 2.06e-04 | 20.1 min
+epoch  21 | loss 0.9711 | val mIoU 0.3381 mDice 0.3967 pixacc 0.8848 | lr 1.65e-04 | 23.5 min
+epoch  22 | loss 0.9615 | val mIoU 0.3231 mDice 0.3755 pixacc 0.8811 | lr 1.28e-04 | 24.1 min
+epoch  23 | loss 0.9448 | val mIoU 0.3395 mDice 0.3985 pixacc 0.8860 | lr 9.55e-05 | 24.5 min
+epoch  24 | loss 0.9016 | val mIoU 0.3232 mDice 0.3754 pixacc 0.8808 | lr 6.70e-05 | 25.1 min
+epoch  25 | loss 0.8843 | val mIoU 0.3323 mDice 0.3904 pixacc 0.8826 | lr 4.32e-05 | 28.5 min
+epoch  26 | loss 0.9153 | val mIoU 0.3267 mDice 0.3793 pixacc 0.8831 | lr 2.45e-05 | 29.0 min
+epoch  27 | loss 0.9387 | val mIoU 0.3272 mDice 0.3815 pixacc 0.8829 | lr 1.09e-05 | 29.5 min
+epoch  28 | loss 0.8976 | val mIoU 0.3292 mDice 0.3821 pixacc 0.8849 | lr 2.74e-06 | 30.0 min
+epoch  29 | loss 0.9068 | val mIoU 0.3383 mDice 0.3992 pixacc 0.8853 | lr 0.00e+00 | 33.4 min
+done: best val mIoU 0.3395 @ epoch 23 | test mIoU 0.3372 mDice 0.4222 | 33.4 min | peak 6.21 GB

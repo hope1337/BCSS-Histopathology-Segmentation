@@ -1,0 +1,29 @@
+# Shared defaults. Experiment configs inherit via `base: _base.yaml`.
+data:
+  root: null            # resolved from --data-root / $BCSS_ROOT by scripts/run_all.py
+  label_space: full21   # full21 (22 codes, 0 ignored) | main5
+  img_size: 512
+  num_workers: 4        # 16 GB system RAM -> keep modest
+  norm: imagenet
+  aug:
+    hflip: 0.5
+    vflip: 0.5
+    rot90: 0.5
+    color: 0.1          # mild brightness/contrast/saturation jitter
+
+train:
+  epochs: 16
+  batch_size: 4
+  eval_batch_size: 8
+  grad_accum: 4         # effective batch = 16
+  lr_head: 1.0e-3
+  lr_backbone: 1.0e-4
+  weight_decay: 1.0e-4
+  warmup_epochs: 3
+  patience: 6
+  amp: bf16
+  loss: ce_dice
+  class_weights: none   # none | inv_sqrt
+  clip_grad: 1.0
+  resume: true
+  seeds: [0]

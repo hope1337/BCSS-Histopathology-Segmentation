@@ -1,0 +1,4 @@
+set,patches,cases,sites,patches_fully_ignored,pct_pixels_ignored
+train,6000,106,15,589,17.71
+val,2768,45,6,488,32.03
+pool,8768,151,21,1077,22.23

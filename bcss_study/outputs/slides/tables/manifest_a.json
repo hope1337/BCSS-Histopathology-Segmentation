@@ -1,0 +1,97 @@
+[
+ {
+  "figure": "F1 sample_triplet",
+  "files": [
+   "outputs\\slides\\figures\\F1_sample_triplet.png",
+   "outputs\\slides\\figures\\F1_sample_triplet.svg"
+  ],
+  "source": "BCSS_512/train_512 + train_mask_512; L5 map from gtruth_codes_512.tsv; patch chosen from outputs/v2/cache/per_patch_counts.npz (seed 7)",
+  "caption": "One training patch (TCGA-C8-A26X-DX1_xmin8990_ymin27544_MPP-0_4096_2560_size512.png, site C8): image, ground-truth mask in the 5 L5 colors (black = ignored), and 50% overlay.",
+  "key_numbers": [
+   "4 main classes >= 5% of valid pixels",
+   "ignored pixels = 9.4%",
+   "tumour 32.5% / stroma 21.6% / lymph 12.2% / necrosis 33.7%"
+  ]
+ },
+ {
+  "figure": "F2a site_gallery",
+  "files": [
+   "outputs\\slides\\figures\\F2a_site_gallery.png",
+   "outputs\\slides\\figures\\F2a_site_gallery.svg"
+  ],
+  "source": "BCSS_512/{train_512,val_512}; 3 train sites + 3 val(test) sites drawn with seed 7 from sites having an eligible patch (ignored <= 20%)",
+  "caption": "One random patch from each of 3 training sites (top) and 3 held-out test sites (bottom): stain intensity and colour vary strongly across hospitals.",
+  "key_numbers": [
+   "3 train sites: AN, AR, C8",
+   "3 test sites: EW, GM, LL",
+   "ignored-pixel cap used: 20% (spec 20%)"
+  ]
+ },
+ {
+  "figure": "F2b dataset_stats",
+  "files": [
+   "outputs\\slides\\figures\\F2b_dataset_stats.png",
+   "outputs\\slides\\figures\\F2b_dataset_stats.svg"
+  ],
+  "source": "outputs/v2/patch_meta.csv + outputs/v2/cache/per_patch_counts.npz",
+  "caption": "Left: patches per set before and after dropping fully-ignored patches; right: cases per site, coloured by train/test membership (21 sites, zero site overlap).",
+  "key_numbers": [
+   "train_512 6000 -> 5400 usable",
+   "val_512 2768 -> 2280 usable",
+   "21 sites, 151 cases; largest A2 = 18 cases"
+  ]
+ },
+ {
+  "figure": "F3 class_distribution",
+  "files": [
+   "outputs\\slides\\figures\\F3_class_distribution.png",
+   "outputs\\slides\\figures\\F3_class_distribution.svg"
+  ],
+  "source": "outputs/v2/cache/per_patch_counts.npz + gtruth_codes_512.tsv names; CORE from configs/core_classes.json",
+  "caption": "Long-tailed class distribution over the 151-case pool (log x): the four main L5 groups hold almost all pixels while 8 of 20 classes are not CORE; filled = the 12 frozen CORE classes, hatched = not CORE; numbers = cases containing the class.",
+  "key_numbers": [
+   "12 CORE classes of 20 usable (>= 8 cases AND >= 4 sites)",
+   "tumour 40.6% / stroma 36.7% / lymph 10.9% / necrosis 6.8%",
+   "8 non-CORE classes with 0-4 cases; 0-px classes: other"
+  ]
+ },
+ {
+  "figure": "F4a data_quality",
+  "files": [
+   "outputs\\slides\\figures\\F4a_data_quality.png",
+   "outputs\\slides\\figures\\F4a_data_quality.svg"
+  ],
+  "source": "outputs/v2/patch_meta.csv + per_patch_counts.npz (ignore = outside_roi + exclude)",
+  "caption": "Left: most cases contribute a few dozen 512-px patches (log y), but the tail reaches 324. Right: the held-out val_512 is much emptier than train \u2014 32% ignored pixels and 17.6% fully-ignored patches.",
+  "key_numbers": [
+   "patches/case 4-324 (median 45)",
+   "train: 17.7% ignored px, 10.0% fully-ignored patches",
+   "val: 32.0% ignored px, 17.6% fully-ignored patches"
+  ]
+ },
+ {
+  "figure": "F4b split_scheme",
+  "files": [
+   "outputs\\slides\\figures\\F4b_split_scheme.png",
+   "outputs\\slides\\figures\\F4b_split_scheme.svg"
+  ],
+  "source": "splits/S1.json (5 cross-site folds) + splits/S2.json (official train_512/val_512)",
+  "caption": "Cross-site CV folds (S1) and the official split hold out whole sites: each row is one training run's test sites (orange) vs training sites (blue), annotated with cases per site. No site is ever shared between train and test.",
+  "key_numbers": [
+   "fold: 31c/5s/1308p, fold: 25c/3s/1136p, fold: 30c/4s/1804p, fold: 23c/5s/1173p, fold: 42c/4s/2259p, S2: 45c/6s/2280p"
+  ]
+ },
+ {
+  "figure": "audit_224 (table only, no figure)",
+  "files": [
+   "outputs/slides/tables/audit_224.md"
+  ],
+  "source": "BCSS/{train,val,test,train_mask,val_mask}",
+  "caption": "The 224-px BCSS export is patch-level split: its train/val/test all contain the same 151 cases, so it is unusable as a held-out test and is excluded from training.",
+  "key_numbers": [
+   "patches 30760 / 5429 / 4021",
+   "unique mask values train [0, 1, 2] / val [0, 1, 2]; test has masks: False",
+   "cases per split 151/151/151, all three identical -> overlap 151; overlap with val_512 test = 45/45"
+  ]
+ }
+]

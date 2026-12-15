@@ -1,0 +1,13 @@
+check,verdict,evidence
+normalisation/owkin/phikon,OK,"model card image_mean=(0.485, 0.456, 0.406) image_std=(0.229, 0.224, 0.225) resample=2; training used mean=(0.485, 0.456, 0.406) std=(0.229, 0.224, 0.225) -> same"
+normalisation/google/vit-base-patch16-224-in21k,MISMATCH,"model card image_mean=(0.5, 0.5, 0.5) image_std=(0.5, 0.5, 0.5) resample=2; training used mean=(0.485, 0.456, 0.406) std=(0.229, 0.224, 0.225) -> DIFFERENT"
+channel order,OK,"R-only uint8 image -> dataset tensor channel0=0.78, channel1=0.00, channel2=0.00 (RGB, not BGR)"
+mask resampling,OK,"nearest keeps the code set unchanged at 224 and 448: {224: ((224, 224), []), 448: ((448, 448), [])}"
+image resampling,OK,"bilinear+antialias 512->224 gives shape (3, 224, 224), range [35.7,254.6]"
+pos-emb interp/phikon,OK,"ViTModel patch=16 tokens@512=[1, 1025, 768] (CLS + 32x32) interpolate_pos_encoding=True"
+pos-emb interp/vit_b_imagenet,OK,"ViTModel patch=16 tokens@512=[1, 1025, 768] (CLS + 32x32) interpolate_pos_encoding=True"
+label map identity across splits,OK,"same LUT applied to train/val/test; full21 keeps 0..21, main5 maps code1->0 (=ignore!), main5v2 maps code1->0 and code0->255"
+main5 bug,BUG,"main5 lut[0..7]=(0, 1, 2, 3, 4) with ignore_index=0 -> tumor (code 1) is ignored; main5v2 lut[0..7]=(0, 1, 2, 3, 4, 255) with ignore_index=255"
+augmentation geometry,OK,"for 4 samples the same dihedral transform (rot90,hflip,vflip) explains both image and mask: [('TCGA-A1-A0SP-DX1_xmin6798_ymin53719_MPP-0_0_0_size512.png', (0, 0, 1), (0, 0, 1)), ('TCGA-A1-A0SP-DX1_xmin6798_ymin53719_MPP-0_0_1024_size512.png', (0, 0, 1), (0, 0, 1)), ('TCGA-A1-A0SP-DX1_xmin6798_ymin53719_MPP-0_0_1536_size512.png', (1, 0, 0), (1, 0, 0)), ('TCGA-A1-A0SP-DX1_xmin6798_ymin53719_MPP-0_0_2048_size512.png', (3, 0, 0), (3, 0, 0))]"
+ignored pixels per split,INFO,"train_final: 6.12% pixels ignored, 0/4599 patches fully ignored; internal_val: 16.72% pixels ignored, 101/913 patches fully ignored; test_final: 30.32% pixels ignored, 488/2768 patches fully ignored"
+eval includes fully-ignored patches,ISSUE,"14/200 sampled test patches have no valid pixel; they are fed through the model but add zero counts to the confusion matrix, so the effective test set is smaller than 2768"
