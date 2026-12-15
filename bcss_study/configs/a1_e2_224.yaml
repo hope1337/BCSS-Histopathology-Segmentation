@@ -1,0 +1,15 @@
+base: _base.yaml
+name: a1_e2_224
+model:
+  arch: pfm
+  backbone: owkin/phikon
+  cnn_adapter: true
+data:
+  img_size: 224
+train:
+  batch_size: 16
+  eval_batch_size: 32
+  grad_accum: 1
+  lr_head: 1.0e-3
+  epochs: 20
+  seeds: [0]

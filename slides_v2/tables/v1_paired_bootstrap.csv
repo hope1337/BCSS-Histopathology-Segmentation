@@ -1,0 +1,11 @@
+label,metric,point,ci_lo,ci_hi,p_two_sided
+T0.1 pfm_adapter aug=on,CORE mIoU,0.1803,0.1645,0.1939,
+T0.1 pfm_adapter aug=on,B 5-class mIoU,0.4249,0.3874,0.4593,
+T0.1 segformer_b2 aug=on,CORE mIoU,0.2811,0.2629,0.2966,
+T0.1 segformer_b2 aug=on,B 5-class mIoU,0.6019,0.5635,0.6324,
+T1.2 pfm_adapter aug=off,CORE mIoU,0.2849,0.2697,0.2963,
+T1.2 pfm_adapter aug=off,B 5-class mIoU,0.6641,0.6242,0.6954,
+C8 = T1.2 augOFF - T0.1 SegFormer-B2,CORE mIoU,0.0038,-0.0079,0.0141,0.522
+C8 = T1.2 augOFF - T0.1 SegFormer-B2,B 5-class mIoU,0.0622,0.0445,0.0804,0.0002
+C6 check = T0.1 PFM-Adapter ON - T1.2 augOFF,CORE mIoU,-0.1047,-0.1161,-0.0929,0.0002
+C6 check = T0.1 PFM-Adapter ON - T1.2 augOFF,B 5-class mIoU,-0.2392,-0.2641,-0.2132,0.0002

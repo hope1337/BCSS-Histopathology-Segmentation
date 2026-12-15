@@ -1,0 +1,11 @@
+base: _base.yaml
+name: e0a_unet_r34
+model:
+  arch: unet_r34
+  encoder: resnet34
+  weights: imagenet
+train:
+  lr_head: 3.0e-4       # decoder + segmentation head (full fine-tune)
+  lr_backbone: 1.0e-4   # ImageNet encoder
+  epochs: 16
+  seeds: [0, 1, 2]

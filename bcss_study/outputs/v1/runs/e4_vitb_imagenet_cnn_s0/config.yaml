@@ -1,0 +1,34 @@
+data:
+  root: E:\Download Chrome\archive
+  label_space: full21
+  img_size: 512
+  num_workers: 4
+  norm: imagenet
+  aug:
+    hflip: 0.5
+    vflip: 0.5
+    rot90: 0.5
+    color: 0.1
+train:
+  epochs: 16
+  batch_size: 4
+  eval_batch_size: 8
+  grad_accum: 4
+  lr_head: 0.001
+  lr_backbone: 0.0001
+  weight_decay: 0.0001
+  warmup_epochs: 3
+  patience: 6
+  amp: bf16
+  loss: ce_dice
+  class_weights: none
+  clip_grad: 1.0
+  resume: true
+  seeds:
+  - 0
+  hf_token: null
+name: e4_vitb_imagenet_cnn
+model:
+  arch: pfm
+  backbone: google/vit-base-patch16-224-in21k
+  cnn_adapter: true

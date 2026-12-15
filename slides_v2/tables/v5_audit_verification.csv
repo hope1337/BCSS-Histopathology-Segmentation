@@ -1,0 +1,5 @@
+check,patches,cases,overlap_train_val,overlap_train_test,overlap_val_test,overlap_val512_test,n_val512_test_cases,test_mask_folder_exists,mask_values_sampled_400,value,n_pairs_512,n_224,n_pairs,n_with_stroma_512,n_stroma_dropped,n_stroma_diff_any,n_exact_equal_nostroma,rate,example_pair,by_set,tissue_frac_lum0.78,tissue_frac_lum0.86,tissue_frac_lum0.92
+a_audit_224,"{'train': 30760, 'val': 5429, 'test': 4021}","{'train': 151, 'val': 151, 'test': 151}",151,151,151,"{'train': 45, 'val': 45, 'test': 45}",45,False,"{'train': [0, 1, 2], 'val': [0, 1, 2]}",,,,,,,,,,,,,,
+spatial_overlap_224_in_512,,,,,,,,,,0.936,8768.0,40210.0,,,,,,,,,,,
+corrupted_stroma_tiles,,,,,,,,,,,,,1349.0,1003.0,48.0,605.0,286.0,0.0479,"{""name224"": ""TCGA-E2-A1LS-DX1_xmin39247_ymin47756_MPP-0_1120_672_size224.png"", ""name512"": ""TCGA-E2-A1LS-DX1_xmin39247_ymin47756_MPP-0_1024_512_size512.png"", ""row_rel"": 96, ""col_rel"": 160}",,,,
+code0_pixels_pool,,,,,,,,,,461704605.0,,,,,,,,,,"{""train"": 241679909, ""val"": 220024696}",0.784,0.7922,0.8608

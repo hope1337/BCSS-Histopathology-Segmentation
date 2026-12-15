@@ -1,0 +1,357 @@
+{
+ "F1": {
+  "filename": "TCGA-C8-A26X-DX1_xmin8990_ymin27544_MPP-0_4096_2560_size512.png",
+  "site": "C8",
+  "set": "train_512",
+  "thresholds_used": {
+   "min_valid_frac": 0.05,
+   "ignored_limit": 0.1
+  },
+  "class_frac_of_valid": {
+   "tumor": 0.3254502892461076,
+   "stroma": 0.2157220205966806,
+   "lymphocytic_infiltrate": 0.12220332275150096,
+   "necrosis_or_debris": 0.33662436740571083
+  },
+  "ignored_frac_of_pixels": 0.09395599365234375
+ },
+ "F2a": {
+  "ignored_threshold_used": 0.2,
+  "picks": [
+   {
+    "site": "AN",
+    "split": "train",
+    "filename": "TCGA-AN-A0XU-DX1_xmin26118_ymin18441_MPP-0_1024_5120_size512.png",
+    "ignored_frac": 0.0
+   },
+   {
+    "site": "AR",
+    "split": "train",
+    "filename": "TCGA-AR-A256-DX1_xmin41577_ymin17076_MPP-0_0_0_size512.png",
+    "ignored_frac": 0.118
+   },
+   {
+    "site": "C8",
+    "split": "train",
+    "filename": "TCGA-C8-A26X-DX1_xmin8990_ymin27544_MPP-0_512_3072_size512.png",
+    "ignored_frac": 0.049
+   },
+   {
+    "site": "EW",
+    "split": "val",
+    "filename": "TCGA-EW-A1OW-DX1_xmin36101_ymin49680_MPP-0_4608_5632_size512.png",
+    "ignored_frac": 0.0
+   },
+   {
+    "site": "GM",
+    "split": "val",
+    "filename": "TCGA-GM-A2DD-DX1_xmin47260_ymin22408_MPP-0_3072_5120_size512.png",
+    "ignored_frac": 0.0
+   },
+   {
+    "site": "LL",
+    "split": "val",
+    "filename": "TCGA-LL-A73Y-DX1_xmin68117_ymin49445_MPP-0_512_1536_size512.png",
+    "ignored_frac": 0.005
+   }
+  ]
+ },
+ "F2b": {
+  "train_all": 6000,
+  "train_usable": 5400,
+  "val_all": 2768,
+  "val_usable": 2280,
+  "sites": [
+   {
+    "site": "A2",
+    "set": "train",
+    "cases": 18
+   },
+   {
+    "site": "BH",
+    "set": "train",
+    "cases": 16
+   },
+   {
+    "site": "E2",
+    "set": "val",
+    "cases": 16
+   },
+   {
+    "site": "AR",
+    "set": "train",
+    "cases": 12
+   },
+   {
+    "site": "D8",
+    "set": "train",
+    "cases": 12
+   },
+   {
+    "site": "A7",
+    "set": "train",
+    "cases": 11
+   },
+   {
+    "site": "EW",
+    "set": "val",
+    "cases": 10
+   },
+   {
+    "site": "AO",
+    "set": "train",
+    "cases": 9
+   },
+   {
+    "site": "C8",
+    "set": "train",
+    "cases": 7
+   },
+   {
+    "site": "OL",
+    "set": "val",
+    "cases": 7
+   },
+   {
+    "site": "GM",
+    "set": "val",
+    "cases": 6
+   },
+   {
+    "site": "AC",
+    "set": "train",
+    "cases": 5
+   },
+   {
+    "site": "AN",
+    "set": "train",
+    "cases": 5
+   },
+   {
+    "site": "A8",
+    "set": "train",
+    "cases": 4
+   },
+   {
+    "site": "LL",
+    "set": "val",
+    "cases": 4
+   },
+   {
+    "site": "A1",
+    "set": "train",
+    "cases": 2
+   },
+   {
+    "site": "AQ",
+    "set": "train",
+    "cases": 2
+   },
+   {
+    "site": "S3",
+    "set": "val",
+    "cases": 2
+   },
+   {
+    "site": "E9",
+    "set": "train",
+    "cases": 1
+   },
+   {
+    "site": "GI",
+    "set": "train",
+    "cases": 1
+   },
+   {
+    "site": "HN",
+    "set": "train",
+    "cases": 1
+   }
+  ]
+ },
+ "F3": {
+  "n_usable_classes": 20,
+  "n_core": 12,
+  "min_cases_core": 8,
+  "min_sites_core": 4,
+  "top": [
+   {
+    "name": "tumor",
+    "% of valid": 40.602324,
+    "cases": 151,
+    "CORE": true
+   },
+   {
+    "name": "stroma",
+    "% of valid": 36.708456,
+    "cases": 151,
+    "CORE": true
+   },
+   {
+    "name": "lymphocytic_infiltrate",
+    "% of valid": 10.890704,
+    "cases": 122,
+    "CORE": true
+   },
+   {
+    "name": "necrosis_or_debris",
+    "% of valid": 6.79568,
+    "cases": 91,
+    "CORE": true
+   },
+   {
+    "name": "plasma_cells",
+    "% of valid": 1.828516,
+    "cases": 24,
+    "CORE": true
+   },
+   {
+    "name": "fat",
+    "% of valid": 1.653609,
+    "cases": 53,
+    "CORE": true
+   }
+  ],
+  "core_names": [
+   "tumor",
+   "stroma",
+   "lymphocytic_infiltrate",
+   "necrosis_or_debris",
+   "glandular_secretions",
+   "blood",
+   "fat",
+   "plasma_cells",
+   "other_immune_infiltrate",
+   "normal_acinus_or_duct",
+   "undetermined",
+   "blood_vessel"
+  ]
+ },
+ "F4a": {
+  "patches_per_case": {
+   "min": 4,
+   "median": 45.0,
+   "max": 324
+  },
+  "ignored": [
+   {
+    "set": "train",
+    "pct_pixels_ignored": 17.711604372660318,
+    "pct_patches_fully_ignored": 10.0,
+    "n": 6000,
+    "n_fully_ign": 600
+   },
+   {
+    "set": "val",
+    "pct_pixels_ignored": 32.03042008284199,
+    "pct_patches_fully_ignored": 17.63005780346821,
+    "n": 2768,
+    "n_fully_ign": 488
+   }
+  ]
+ },
+ "F4b": [
+  {
+   "row": "S1 fold 1",
+   "test_cases": 31,
+   "test_sites": [
+    "A7",
+    "AR",
+    "E9",
+    "GM",
+    "HN"
+   ],
+   "test_patches": 1308
+  },
+  {
+   "row": "S1 fold 2",
+   "test_cases": 25,
+   "test_sites": [
+    "AC",
+    "E2",
+    "LL"
+   ],
+   "test_patches": 1136
+  },
+  {
+   "row": "S1 fold 3",
+   "test_cases": 30,
+   "test_sites": [
+    "AO",
+    "D8",
+    "OL",
+    "S3"
+   ],
+   "test_patches": 1804
+  },
+  {
+   "row": "S1 fold 4",
+   "test_cases": 23,
+   "test_sites": [
+    "A1",
+    "A8",
+    "AN",
+    "AQ",
+    "EW"
+   ],
+   "test_patches": 1173
+  },
+  {
+   "row": "S1 fold 5",
+   "test_cases": 42,
+   "test_sites": [
+    "A2",
+    "BH",
+    "C8",
+    "GI"
+   ],
+   "test_patches": 2259
+  },
+  {
+   "row": "Official (S2)",
+   "test_cases": 45,
+   "test_sites": [
+    "E2",
+    "EW",
+    "GM",
+    "LL",
+    "OL",
+    "S3"
+   ],
+   "test_patches": 2280
+  }
+ ],
+ "audit_224": {
+  "patches": {
+   "train": 30760,
+   "val": 5429,
+   "test": 4021
+  },
+  "mask_values": {
+   "train": [
+    0,
+    1,
+    2
+   ],
+   "val": [
+    0,
+    1,
+    2
+   ]
+  },
+  "has_test_mask": false,
+  "cases": {
+   "train": 151,
+   "val": 151,
+   "test": 151
+  },
+  "overlap_train_val": 151,
+  "overlap_train_test": 151,
+  "overlap_val_test": 151,
+  "overlap_val512_test": {
+   "train": 45,
+   "val": 45,
+   "test": 45
+  }
+ }
+}

@@ -1,0 +1,9 @@
+base: _base.yaml
+name: e1_phikon_dec
+model:
+  arch: pfm
+  backbone: owkin/phikon
+  cnn_adapter: false
+train:
+  lr_head: 1.0e-3       # decoder only; encoder frozen
+  seeds: [0, 1, 2]

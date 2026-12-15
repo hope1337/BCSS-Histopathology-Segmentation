@@ -1,0 +1,4 @@
+split,n_patches,n_cases,total_pixels,ignored_pixels_code0,pct_ignored,classes_present_in_gt,patches_fully_ignored
+train_final,4599,90,1205600256,73743658,6.12,17,0
+internal_val,913,16,239337472,40009979,16.72,12,101
+test_final,2768,45,725614592,220024696,30.32,18,488

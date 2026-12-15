@@ -1,0 +1,6 @@
+base: e2_phikon_cnn.yaml
+name: a3_e2_wce_dice
+train:
+  loss: ce_dice
+  class_weights: inv_sqrt
+  seeds: [0]

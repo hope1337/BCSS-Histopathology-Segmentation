@@ -1,0 +1,34 @@
+{
+ "patches": {
+  "train": 30760,
+  "val": 5429,
+  "test": 4021
+ },
+ "cases": {
+  "train": 151,
+  "val": 151,
+  "test": 151
+ },
+ "overlap_train_val": 151,
+ "overlap_train_test": 151,
+ "overlap_val_test": 151,
+ "overlap_val512_test": {
+  "train": 45,
+  "val": 45,
+  "test": 45
+ },
+ "n_val512_test_cases": 45,
+ "test_mask_folder_exists": false,
+ "mask_values_sampled_400": {
+  "train": [
+   0,
+   1,
+   2
+  ],
+  "val": [
+   0,
+   1,
+   2
+  ]
+ }
+}

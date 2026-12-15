@@ -1,0 +1,68 @@
+{
+ "arm": "pfm_adapter",
+ "seed": 0,
+ "steps": 60,
+ "eval_every": 60,
+ "seconds_per_step": 2.0427942832310992,
+ "minutes": 2.0427942832310992,
+ "peak_gb": 6.295982837677002,
+ "monitor": [
+  {
+   "step": 60,
+   "mon_miou": 0.061373723216063214,
+   "mon_mdice": 0.09957513212788548,
+   "mon_pixacc": 0.32194499753211886
+  }
+ ],
+ "test": {
+  "miou": 0.061373723216063214,
+  "mdice": 0.09957513212788548,
+  "pixel_acc": 0.32194499753211886,
+  "n_classes": 7.0
+ },
+ "test_per_class_iou": {
+  "0": 0.11520430925751769,
+  "1": 0.2993844846443442,
+  "2": 0.015027268610580615,
+  "3": 0.0,
+  "5": 0.0,
+  "7": 0.0,
+  "16": 0.0
+ },
+ "test_per_class_support": {
+  "0": 10293773.0,
+  "1": 4422734.0,
+  "2": 327750.0,
+  "3": 34670.0,
+  "5": 3786.0,
+  "7": 42.0,
+  "16": 86128.0
+ },
+ "config": {
+  "arm": "pfm_adapter",
+  "n_classes": 20,
+  "crop": 384,
+  "aug": {
+   "hflip": 0.5,
+   "vflip": 0.5,
+   "rot90": 0.5,
+   "hed": 0.02,
+   "color": 0.1,
+   "crop": true
+  },
+  "batch_size": 4,
+  "grad_accum": 4,
+  "workers": 4,
+  "weight_decay": 0.0001,
+  "loss": "ce_dice",
+  "lr": {
+   "head": 0.001
+  },
+  "steps": 60,
+  "eval_every": 60,
+  "norm": "imagenet",
+  "model": {},
+  "resume": true,
+  "seed": 0
+ }
+}

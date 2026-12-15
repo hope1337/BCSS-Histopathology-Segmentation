@@ -1,0 +1,6 @@
+base: e2_phikon_cnn.yaml
+name: a5_e2_main5v2
+data:
+  label_space: main5v2   # tumor = class 0, outside_roi = 255 (ignored)
+train:
+  seeds: [0]

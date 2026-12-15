@@ -1,0 +1,33 @@
+data:
+  root: E:\Download Chrome\archive
+  label_space: full21
+  img_size: 512
+  num_workers: 0
+  norm: imagenet
+  aug:
+    hflip: 0.0
+    vflip: 0.0
+    rot90: 0.0
+    color: 0.0
+train:
+  epochs: 60
+  batch_size: 4
+  eval_batch_size: 8
+  grad_accum: 1
+  lr_head: 0.0003
+  lr_backbone: 0.0001
+  weight_decay: 0.0001
+  warmup_epochs: 0
+  patience: 1000
+  amp: bf16
+  loss: ce_dice
+  class_weights: none
+  clip_grad: 1.0
+  resume: false
+  seeds:
+  - 0
+name: a7_overfit64_unet
+model:
+  arch: unet_r34
+  encoder: resnet34
+  weights: imagenet

@@ -1,0 +1,23 @@
+code,name,L5 group,pixels,% of valid,patches,cases,sites,CORE,ignored
+0,outside_roi,,461704605,0.0,2561,49,14,False,True
+1,tumor,tumor,725759123,40.602324,5628,151,21,True,False
+2,stroma,stroma,656156955,36.708456,6849,151,21,True,False
+3,lymphocytic_infiltrate,lymphocytic_infiltrate,194669343,10.890704,2638,122,20,True,False
+4,necrosis_or_debris,necrosis_or_debris,121471535,6.79568,1274,91,20,True,False
+5,glandular_secretions,other,777702,0.043508,48,16,12,True,False
+6,blood,other,4467643,0.249941,433,63,19,True,False
+7,exclude,,49292246,0.0,1629,100,18,False,True
+8,metaplasia_NOS,other,1306981,0.073119,14,1,1,False,False
+9,fat,other,29557952,1.653609,718,53,17,True,False
+10,plasma_cells,other,32684381,1.828516,536,24,12,True,False
+11,other_immune_infiltrate,other,3925542,0.219613,84,13,7,True,False
+12,mucoid_material,other,61303,0.00343,10,2,2,False,False
+13,normal_acinus_or_duct,other,1651514,0.092393,81,25,11,True,False
+14,lymphatics,other,215585,0.012061,17,4,3,False,False
+15,undetermined,other,1585218,0.088684,105,12,8,True,False
+16,nerve,other,22510,0.001259,1,1,1,False,False
+17,skin_adnexa,other,1018897,0.057002,11,1,1,False,False
+18,blood_vessel,other,10388628,0.581188,679,96,20,True,False
+19,angioinvasion,other,500653,0.028009,17,3,3,False,False
+20,dcis,other,1260276,0.070506,17,1,1,False,False
+21,other,other,0,0.0,0,0,0,False,False

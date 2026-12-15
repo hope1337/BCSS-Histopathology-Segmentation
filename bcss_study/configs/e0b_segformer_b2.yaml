@@ -1,0 +1,11 @@
+base: _base.yaml
+name: e0b_segformer_b2
+model:
+  arch: segformer
+  backbone: nvidia/mit-b2
+train:
+  lr_head: 3.0e-4
+  lr_backbone: 1.0e-4
+  epochs: 16
+  batch_size: 4
+  seeds: [0]

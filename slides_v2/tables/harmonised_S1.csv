@@ -1,0 +1,8 @@
+tier,arm,aug,loss,mIoU,mDice,iou_tumor,iou_stroma,iou_inflammatory,iou_necrosis,iou_other_tissue,eval_set
+T1.2,pfm_adapter,off,ce_dice,0.6641146865911179,0.7925580356116246,0.8002,0.6844,0.6392,0.7267,0.4701,"S1 cross-site CV pooled OOF (151 cases, 7,680 patches)"
+T0.1,segformer_b2,on,ce_dice,0.6019428989185898,0.7468900008922956,0.7551,0.6539,0.5839,0.5524,0.4645,"S1 cross-site CV pooled OOF (151 cases, 7,680 patches)"
+T0.1,pfm_adapter,on,ce_dice,0.4249013389964408,0.5777490201791822,0.627,0.5665,0.1814,0.4175,0.332,"S1 cross-site CV pooled OOF (151 cases, 7,680 patches)"
+T0.1,pfm_dec,on,ce_dice,0.423091035508752,0.5754755794518871,0.5464,0.5354,0.1395,0.5215,0.3726,"S1 cross-site CV pooled OOF (151 cases, 7,680 patches)"
+T1.3,pfm_adapter,on,wce_dice,0.34790015859095197,0.48149906000780457,0.6166,0.4819,0.0926,0.41,0.1385,"S1 cross-site CV pooled OOF (151 cases, 7,680 patches)"
+T0.1,vitin_adapter,on,ce_dice,0.32213331743424667,0.45963068637119003,0.4636,0.5313,0.3593,0.0612,0.1953,"S1 cross-site CV pooled OOF (151 cases, 7,680 patches)"
+T0.1,unet_r34,on,wce_dice,0.21151566472247274,0.327380232882131,0.2082,0.4166,0.3092,0.0441,0.0795,"S1 cross-site CV pooled OOF (151 cases, 7,680 patches)"

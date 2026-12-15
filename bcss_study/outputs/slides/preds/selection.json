@@ -1,0 +1,83 @@
+{
+ "best_arm": "segformer_b2",
+ "columns": [
+  "unet_r34",
+  "segformer_b2",
+  "pfm_dec"
+ ],
+ "column_headers": [
+  "Image",
+  "Ground truth (L5)",
+  "U-Net R34",
+  "SegFormer-B2",
+  "Phikon-Dec"
+ ],
+ "seed": 7,
+ "cases": [
+  {
+   "kind": "random",
+   "case": "TCGA-AN-A0AR",
+   "fold": 3,
+   "patch": "TCGA-AN-A0AR-DX1_xmin8468_ymin21166_MPP-0_3072_0_size512.png",
+   "site": "AN",
+   "case_core_miou": 0.4818121258416331,
+   "case_l5_miou": 0.5492621813656744,
+   "patch_core_miou": 0.281692968481246
+  },
+  {
+   "kind": "random",
+   "case": "TCGA-C8-A26X",
+   "fold": 4,
+   "patch": "TCGA-C8-A26X-DX1_xmin8990_ymin27544_MPP-0_2560_3072_size512.png",
+   "site": "C8",
+   "case_core_miou": 0.5494292070622475,
+   "case_l5_miou": 0.5492235574657605,
+   "patch_core_miou": 0.26458640986274323
+  },
+  {
+   "kind": "random",
+   "case": "TCGA-S3-AA15",
+   "fold": 2,
+   "patch": "TCGA-S3-AA15-DX1_xmin55486_ymin28926_MPP-0_1536_0_size512.png",
+   "site": "S3",
+   "case_core_miou": 0.4518513113038323,
+   "case_l5_miou": 0.5536530157711531,
+   "patch_core_miou": 1.0
+  },
+  {
+   "kind": "worst",
+   "case": "TCGA-A8-A07O",
+   "fold": 3,
+   "patch": "TCGA-A8-A07O-DX1_xmin11777_ymin16227_MPP-0_512_2560_size512.png",
+   "site": "A8",
+   "case_core_miou": 0.11981332379381625,
+   "case_l5_miou": 0.14240979449418503,
+   "patch_core_miou": 0.0015585612446805627
+  },
+  {
+   "kind": "worst",
+   "case": "TCGA-AR-A0TU",
+   "fold": 0,
+   "patch": "TCGA-AR-A0TU-DX1_xmin88352_ymin23098_MPP-0_1024_2048_size512.png",
+   "site": "AR",
+   "case_core_miou": 0.12679758975142935,
+   "case_l5_miou": 0.12679758975142935,
+   "patch_core_miou": 0.033827391482337016
+  },
+  {
+   "kind": "worst",
+   "case": "TCGA-AR-A5QQ",
+   "fold": 0,
+   "patch": "TCGA-AR-A5QQ-DX1_xmin107130_ymin49863_MPP-0_0_1536_size512.png",
+   "site": "AR",
+   "case_core_miou": 0.15217509645827454,
+   "case_l5_miou": 0.23832778618256545,
+   "patch_core_miou": 0.04793078868603772
+  }
+ ],
+ "checkpoints": {
+  "unet_r34": "outputs/v2/runs/T0.1_unet_r34_S1f{fold}_s0/final.pt",
+  "segformer_b2": "outputs/v2/runs/T0.1_segformer_b2_S1f{fold}_s0/final.pt",
+  "pfm_dec": "outputs/v2/runs/T0.1_pfm_dec_S1f{fold}_s0/final.pt"
+ }
+}

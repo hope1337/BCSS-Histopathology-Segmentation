@@ -1,0 +1,522 @@
+{
+ "s13_B_models_bar": {
+  "files": [
+   "slides_v2\\s13\\s13_B_models_bar.png",
+   "slides_v2\\s13\\s13_B_models_bar.svg"
+  ],
+  "values_percent": {
+   "Exp 1": 65.53,
+   "Exp 2": 64.27,
+   "Exp 3": 65.22,
+   "Exp 3b": 64.76,
+   "Exp 4": 65.49,
+   "Exp 5": 66.92,
+   "Exp 6": 67.81,
+   "Exp 7": 67.32,
+   "Exp 8": 68.76,
+   "Exp 8b": 68.2,
+   "Exp 9": 69.09,
+   "Exp 10": 68.8,
+   "Exp 11": 69.02,
+   "Ens A": 68.75,
+   "Ens B": 69.74,
+   "Ens C": 70.04
+  }
+ },
+ "s13_B_context": {
+  "files": [
+   "slides_v2\\s13\\s13_B_context.png",
+   "slides_v2\\s13\\s13_B_context.svg"
+  ],
+  "pairs": {
+   "SegFormer B3": {
+    "256": 67.81,
+    "512": 68.76,
+    "confounded": false
+   },
+   "U-Net++ CX-S": {
+    "256": 66.92,
+    "512": 68.2,
+    "confounded": false
+   },
+   "UPerNet CX-B": {
+    "256": 67.32,
+    "512": 69.02,
+    "confounded": true
+   }
+  }
+ },
+ "s14_A_cv_bars": {
+  "files": [
+   "slides_v2\\s14\\s14_A_cv_bars.png",
+   "slides_v2\\s14\\s14_A_cv_bars.svg"
+  ],
+  "bars": [
+   {
+    "label": "PFM-Ad (aug OFF)",
+    "group": "frozen",
+    "ablation": true,
+    "core_miou": 0.2849,
+    "lo": 0.2697,
+    "hi": 0.2963
+   },
+   {
+    "label": "SegFormer-B2",
+    "group": "full FT",
+    "ablation": false,
+    "core_miou": 0.2811,
+    "lo": 0.2629,
+    "hi": 0.2966
+   },
+   {
+    "label": "PFM-Dec",
+    "group": "frozen",
+    "ablation": false,
+    "core_miou": 0.1826,
+    "lo": 0.1661,
+    "hi": 0.1962
+   },
+   {
+    "label": "PFM-Adapter",
+    "group": "frozen",
+    "ablation": false,
+    "core_miou": 0.1803,
+    "lo": 0.1645,
+    "hi": 0.1939
+   },
+   {
+    "label": "PFM-Ad (weighted)",
+    "group": "frozen",
+    "ablation": true,
+    "core_miou": 0.1444,
+    "lo": 0.1332,
+    "hi": 0.1547
+   },
+   {
+    "label": "ViT-IN-Adapter",
+    "group": "frozen",
+    "ablation": false,
+    "core_miou": 0.1298,
+    "lo": 0.118,
+    "hi": 0.1411
+   },
+   {
+    "label": "UNet-R34",
+    "group": "full FT",
+    "ablation": false,
+    "core_miou": 0.0945,
+    "lo": 0.0834,
+    "hi": 0.1059
+   }
+  ]
+ },
+ "s14_A_forest": {
+  "files": [
+   "slides_v2\\s14\\s14_A_forest.png",
+   "slides_v2\\s14\\s14_A_forest.svg"
+  ],
+  "pairs": [
+   {
+    "label": "C1 Ad\u2212UNet",
+    "delta": 0.0852,
+    "lo": 0.0714,
+    "hi": 0.0976,
+    "significant_holm": true,
+    "kind": "confirm"
+   },
+   {
+    "label": "C2 Ad\u2212SegForm",
+    "delta": -0.1009,
+    "lo": -0.1166,
+    "hi": -0.0858,
+    "significant_holm": true,
+    "kind": "confirm"
+   },
+   {
+    "label": "C3 Ad\u2212Dec",
+    "delta": -0.0023,
+    "lo": -0.0104,
+    "hi": 0.0056,
+    "significant_holm": false,
+    "kind": "confirm"
+   },
+   {
+    "label": "C4 Ad\u2212ViT-IN",
+    "delta": 0.05,
+    "lo": 0.0388,
+    "hi": 0.0607,
+    "significant_holm": true,
+    "kind": "confirm"
+   },
+   {
+    "label": "C5 SegF\u2212UNet",
+    "delta": 0.1861,
+    "lo": 0.1695,
+    "hi": 0.2029,
+    "significant_holm": true,
+    "kind": "confirm"
+   },
+   {
+    "label": "C6 aug ON\u2212OFF",
+    "delta": -0.1044,
+    "lo": -0.1161,
+    "hi": -0.0929,
+    "significant_holm": true,
+    "kind": "confirm"
+   },
+   {
+    "label": "C7 def\u2212weighted",
+    "delta": 0.0353,
+    "lo": 0.0262,
+    "hi": 0.0443,
+    "significant_holm": true,
+    "kind": "confirm"
+   },
+   {
+    "label": "C8* T1.2\u2212SegF",
+    "delta": 0.0038,
+    "lo": -0.0079,
+    "hi": 0.0141,
+    "significant_holm": false,
+    "kind": "exploratory"
+   }
+  ],
+  "note": "*C8 exploratory, not in the Holm family C1\u2013C7; intervals are unadjusted 95% percentile CIs"
+ },
+ "s15_harmonised": {
+  "files": [
+   "slides_v2\\s15\\s15_harmonised.png",
+   "slides_v2\\s15\\s15_harmonised.svg"
+  ],
+  "B": {
+   "Ens C": 70.04,
+   "Exp 9": 69.09,
+   "Exp 11": 69.02,
+   "Exp 8": 68.76,
+   "Exp 6": 67.81,
+   "Exp 1": 65.53
+  },
+  "A": {
+   "PFM-Adapter": [
+    32.8,
+    6.79
+   ],
+   "PFM-Dec": [
+    37.77,
+    4.27
+   ],
+   "SegFormer-B2": [
+    62.22,
+    2.49
+   ],
+   "UNet-R34": [
+    16.83,
+    7.55
+   ]
+  },
+  "note": "S2 rows only (official test, 45 cases); not a controlled comparison"
+ },
+ "s16_per_hospital": {
+  "files": [
+   "slides_v2\\s16\\s16_per_hospital.png",
+   "slides_v2\\s16\\s16_per_hospital.svg"
+  ],
+  "hospitals": {
+   "LL": {
+    "exp1": 44.62,
+    "ensC": 50.54
+   },
+   "S3": {
+    "exp1": 49.09,
+    "ensC": 59.32
+   },
+   "OL": {
+    "exp1": 56.93,
+    "ensC": 61.48
+   },
+   "E2": {
+    "exp1": 64.71,
+    "ensC": 67.82
+   },
+   "EW": {
+    "exp1": 66.33,
+    "ensC": 73.7
+   },
+   "GM": {
+    "exp1": 71.72,
+    "ensC": 75.65
+   }
+  }
+ },
+ "s16_confusion_EnsC": {
+  "files": [
+   "slides_v2\\s16\\s16_confusion_EnsC.png",
+   "slides_v2\\s16\\s16_confusion_EnsC.svg"
+  ],
+  "row_normalised_percent": [
+   [
+    90.5,
+    7.2,
+    0.9,
+    1.1,
+    0.3
+   ],
+   [
+    5.7,
+    83.5,
+    7.9,
+    1.5,
+    1.5
+   ],
+   [
+    1.4,
+    14.2,
+    83.8,
+    0.1,
+    0.6
+   ],
+   [
+    6.4,
+    2.8,
+    0.0,
+    90.5,
+    0.3
+   ],
+   [
+    6.8,
+    17.7,
+    1.9,
+    6.3,
+    67.3
+   ]
+  ],
+  "classes": [
+   "tumor",
+   "stroma",
+   "inflammatory",
+   "necrosis",
+   "other_tissue"
+  ]
+ },
+ "s17_qualitative_B": {
+  "files": [
+   "slides_v2\\s17\\s17_qualitative_B.png",
+   "slides_v2\\s17\\s17_qualitative_B.svg"
+  ],
+  "status": "TODO \u2014 predictions not stored",
+  "requires": "best.pt checkpoints (runs/*/best.pt, gitignored), data/BCSS_256 test tiles, ensemble_eval.py prediction export for Exp1, Exp9, Ensemble C"
+ },
+ "s17_qualitative_A_worst": {
+  "files": [
+   "slides_v2\\s17\\s17_qualitative_A_worst.png",
+   "slides_v2\\s17\\s17_qualitative_A_worst.svg"
+  ],
+  "cases": [
+   {
+    "case": "TCGA-A8-A07O",
+    "patch": "TCGA-A8-A07O-DX1_xmin11777_ymin16227_MPP-0_512_2560_size512.png",
+    "case_core_miou": 0.12
+   },
+   {
+    "case": "TCGA-AR-A0TU",
+    "patch": "TCGA-AR-A0TU-DX1_xmin88352_ymin23098_MPP-0_1024_2048_size512.png",
+    "case_core_miou": 0.127
+   },
+   {
+    "case": "TCGA-AR-A5QQ",
+    "patch": "TCGA-AR-A5QQ-DX1_xmin107130_ymin49863_MPP-0_0_1536_size512.png",
+    "case_core_miou": 0.152
+   }
+  ],
+  "headers": [
+   "Image",
+   "Ground truth (L5)",
+   "U-Net R34*",
+   "SegFormer-B2",
+   "Phikon-Dec"
+  ],
+  "note": "*U-Net R34 trained with pilot-selected weighted CE + Dice (tumour IoU 0.208)"
+ },
+ "s18_label_lesson": {
+  "files": [
+   "slides_v2/s18/s18_label_lesson.png",
+   "slides_v2/s18/s18_label_lesson.svg"
+  ],
+  "copied_from": "bcss_study/outputs/slides/figures/R9_label_space_lesson.{png,svg}"
+ },
+ "A_site_heatmap": {
+  "files": [
+   "slides_v2/appendix/A_site_heatmap.png",
+   "slides_v2/appendix/A_site_heatmap.svg"
+  ],
+  "copied_from": "bcss_study/outputs/slides/figures/R4_site_heatmap.{png,svg}"
+ },
+ "A_official_S2": {
+  "files": [
+   "slides_v2\\appendix\\A_official_S2.png",
+   "slides_v2\\appendix\\A_official_S2.svg"
+  ],
+  "per_seed_percent": {
+   "segformer_b2": [
+    31.3,
+    29.16,
+    30.86
+   ],
+   "pfm_dec": [
+    16.57,
+    18.86,
+    15.35
+   ],
+   "pfm_adapter": [
+    15.75,
+    10.28,
+    17.03
+   ],
+   "unet_r34": [
+    7.31,
+    7.46,
+    13.92
+   ]
+  }
+ },
+ "B_ablation": {
+  "files": [
+   "slides_v2\\appendix\\B_ablation.png",
+   "slides_v2\\appendix\\B_ablation.svg"
+  ],
+  "val_percent": {
+   "Exp 1": 55.73,
+   "Exp 2": 57.46,
+   "Exp 3": 58.64,
+   "Exp 3b": 59.33
+  },
+  "test_percent": {
+   "Exp 1": 65.54,
+   "Exp 2": 64.27,
+   "Exp 3": 65.22,
+   "Exp 3b": 64.76
+  }
+ },
+ "size_vs_miou": {
+  "files": [
+   "slides_v2\\appendix\\size_vs_miou.png",
+   "slides_v2\\appendix\\size_vs_miou.svg"
+  ],
+  "A": {
+   "A SegFormer-B2": {
+    "params_M": 27.362,
+    "m": 62.22
+   },
+   "A PFM-Dec": {
+    "params_M": 91.916,
+    "m": 37.77
+   },
+   "A PFM-Adapter": {
+    "params_M": 92.843,
+    "m": 32.8
+   },
+   "A UNet-R34": {
+    "params_M": 24.439,
+    "m": 16.83
+   }
+  },
+  "B": {
+   "Exp 1": {
+    "params_M": 24.44,
+    "test_miou": 65.53
+   },
+   "Exp 2": {
+    "params_M": 24.44,
+    "test_miou": 64.27
+   },
+   "Exp 3": {
+    "params_M": 24.44,
+    "test_miou": 65.22
+   },
+   "Exp 3b": {
+    "params_M": 24.44,
+    "test_miou": 64.76
+   },
+   "Exp 4": {
+    "params_M": 26.7,
+    "test_miou": 65.49
+   },
+   "Exp 5": {
+    "params_M": 55.97,
+    "test_miou": 66.92
+   },
+   "Exp 6": {
+    "params_M": 44.6,
+    "test_miou": 67.81
+   },
+   "Exp 7": {
+    "params_M": 97.7,
+    "test_miou": 67.32
+   },
+   "Exp 8": {
+    "params_M": 44.6,
+    "test_miou": 68.76
+   },
+   "Exp 8b": {
+    "params_M": 55.97,
+    "test_miou": 68.2
+   },
+   "Exp 9": {
+    "params_M": 44.6,
+    "test_miou": 69.09
+   },
+   "Exp 10": {
+    "params_M": 61.37,
+    "test_miou": 68.8
+   },
+   "Exp 11": {
+    "params_M": 97.7,
+    "test_miou": 69.02
+   }
+  }
+ },
+ "s15_harmonised_S1": {
+  "files": [
+   "slides_v2\\appendix\\s15_harmonised_S1.png",
+   "slides_v2\\appendix\\s15_harmonised_S1.svg"
+  ],
+  "rows": [
+   {
+    "label": "PFM-Ad (aug OFF)",
+    "mIoU": 0.6641
+   },
+   {
+    "label": "SegFormer-B2",
+    "mIoU": 0.6019
+   },
+   {
+    "label": "PFM-Adapter",
+    "mIoU": 0.4249
+   },
+   {
+    "label": "PFM-Dec",
+    "mIoU": 0.4231
+   },
+   {
+    "label": "PFM-Ad (weighted)",
+    "mIoU": 0.3479
+   },
+   {
+    "label": "ViT-IN-Adapter",
+    "mIoU": 0.3221
+   },
+   {
+    "label": "UNet-R34",
+    "mIoU": 0.2115
+   }
+  ],
+  "note": "S1 cross-site CV 151 cases, NOT the official test"
+ },
+ "A_pilot": {
+  "files": [
+   "slides_v2/appendix/A_pilot.png",
+   "slides_v2/appendix/A_pilot.svg"
+  ],
+  "copied_from": "bcss_study/outputs/slides/figures/R10_pilot_curves.{png,svg}"
+ }
+}

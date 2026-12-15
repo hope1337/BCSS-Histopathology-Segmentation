@@ -1,0 +1,13 @@
+variant,n_classes_in_mean,miou,mdice,note
+"E2 (21 classes, all present)",18,0.2638450092120075,0.33923845097648425,as reported in main_results
+"E2 (21 classes, restricted to 13 classes with >=5 train cases)",13,0.3653238589089334,0.469714778275132,excludes classes that cannot be learned from this split
+E2 merged with A4's (buggy) map,4,0.6217100104213755,0.7546196957187707,tumour+outside GT dropped; E2 predictions of tumour/outside counted as false negatives
+E2 merged with corrected 5-class map,5,0.6403585310600141,0.7687493708735808,tumour scored; outside_roi ignored
+"A4 trained on main5 (as executed, buggy map)",4,0.6279050860375435,0.7550647542672427,tumor ignored during training AND evaluation
+A4 per-class IoU [0] IGNORE(tumor+outside),1,0.0,,A4's own label space
+A4 per-class IoU [1] stroma,1,0.8098504412027204,,A4's own label space
+A4 per-class IoU [2] lymphocytic,1,0.5393932191266684,,A4's own label space
+A4 per-class IoU [3] necrosis,1,0.7918640990469331,,A4's own label space
+A4 per-class IoU [4] other,1,0.3705125847738519,,A4's own label space
+constant predictor (all = stroma),18,0.02165659543428323,0.031164633425426733,metric floor with the same class set
+oracle on learnable classes only,18,0.7222222222222222,,"5 of 18 scored classes have <5 train cases -> can never score >0, so 1.0 here means perfect on the rest"

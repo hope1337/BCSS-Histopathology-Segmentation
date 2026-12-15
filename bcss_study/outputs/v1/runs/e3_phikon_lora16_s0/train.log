@@ -1,0 +1,13 @@
+[e3_phikon_lora16 seed=0] params total=90.58M trainable=4.19M | n_classes=22 ignore=0 | steps/epoch=287 accum=8 | amp=torch.bfloat16 | git=0284ecc-dirty
+epoch   0 | loss 2.7571 | val mIoU 0.2535 mDice 0.3104 pixacc 0.8108 | lr 3.34e-04 | 4.4 min
+epoch   1 | loss 1.5621 | val mIoU 0.2596 mDice 0.3158 pixacc 0.8112 | lr 6.68e-04 | 9.1 min
+epoch   2 | loss 1.3181 | val mIoU 0.2312 mDice 0.2905 pixacc 0.7774 | lr 1.00e-03 | 14.1 min
+epoch   3 | loss 1.2220 | val mIoU 0.2836 mDice 0.3554 pixacc 0.8143 | lr 9.70e-04 | 19.0 min
+epoch   4 | loss 1.1291 | val mIoU 0.2689 mDice 0.3431 pixacc 0.7957 | lr 8.83e-04 | 24.1 min
+epoch   5 | loss 1.0859 | val mIoU 0.2715 mDice 0.3417 pixacc 0.7953 | lr 7.50e-04 | 29.3 min
+epoch   6 | loss 1.0406 | val mIoU 0.2795 mDice 0.3466 pixacc 0.8106 | lr 5.87e-04 | 34.3 min
+epoch   7 | loss 0.9992 | val mIoU 0.2776 mDice 0.3449 pixacc 0.8078 | lr 4.13e-04 | 39.2 min
+epoch   8 | loss 0.9542 | val mIoU 0.2740 mDice 0.3417 pixacc 0.8047 | lr 2.50e-04 | 42.8 min
+epoch   9 | loss 0.9219 | val mIoU 0.2795 mDice 0.3475 pixacc 0.8070 | lr 1.17e-04 | 46.5 min
+early stop at epoch 9 (patience 6)
+done: best val mIoU 0.2836 @ epoch 3 | test mIoU 0.2120 mDice 0.2639 | 46.6 min | peak 1.86 GB

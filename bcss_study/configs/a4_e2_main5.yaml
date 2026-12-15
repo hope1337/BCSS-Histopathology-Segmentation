@@ -1,0 +1,6 @@
+base: e2_phikon_cnn.yaml
+name: a4_e2_main5
+data:
+  label_space: main5
+train:
+  seeds: [0]
