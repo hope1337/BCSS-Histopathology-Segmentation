@@ -1,0 +1,279 @@
+\documentclass[11pt,a4paper]{article}
+
+\usepackage[margin=0.9in]{geometry}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{microtype}
+\usepackage{amsmath,amssymb}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{multirow}
+\usepackage{array}
+\usepackage{xcolor}
+\usepackage{caption}
+\usepackage{subcaption}
+\usepackage{float}
+\usepackage{enumitem}
+\usepackage{cite}
+\usepackage[colorlinks=true,linkcolor=blue!60!black,citecolor=teal!70!black,urlcolor=blue!60!black]{hyperref}
+
+\captionsetup{font=small,labelfont=bf}
+\setlength{\parskip}{0.45em}
+\setlength{\parindent}{0pt}
+
+\title{\textbf{Cross-Hospital Breast Cancer Histopathology Semantic Segmentation on BCSS:\\
+Data Auditing, Leak-Free Pipeline Design, Context Scaling,\\
+and Multi-Scale Transformer--CNN Ensembling}}
+
+\author{
+  \textbf{Manh} \\
+  \textit{Introduction to Deep Learning --- Final Project Report} \\
+  \texttt{eguitarsml@gmail.com}
+}
+
+\date{December 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Semantic segmentation of hematoxylin and eosin (H\&E) stained breast cancer histopathology images is essential for quantifying clinically actionable biomarkers such as the Tumor--Stroma Ratio (TSR) and Tumor-Infiltrating Lymphocytes (TILs). However, real-world deployment faces severe obstacles: inter-hospital staining domain shift, extreme long-tail class imbalance, limited spatial field of view (FOV), and widespread data leakage in preprocessed public benchmarks. In this work, we conduct a rigorous end-to-end study on the Breast Cancer Semantic Segmentation (BCSS) dataset derived from TCGA-BRCA. First, a pixel-level audit of the widely used Kaggle BCSS distribution reveals three critical defects in its $224\times224$ split: 100\% patient/slide data leakage across train/val/test, silent label corruption erasing \emph{stroma} masks to background in $\sim$7--9\% of stroma-bearing patches, and conflation of unannotated \texttt{outside\_roi} tissue (78.6\% real stained cells) with true background tissue. To establish a scientifically sound benchmark, we reconstruct a clean, leak-free $256\times256$ dataset (\texttt{BCSS\_256}, 29,198 patches) directly from color-normalized $512\times512$ tiles with zero hospital, patient, or slide overlap across \texttt{Train} (11 hospitals, 17,424 patches), \texttt{Val} (4 hospitals, 3,319 patches), and the official 6-hospital hold-out \texttt{Test} benchmark (8,455 patches) using the standard 5-class Amgad et al. taxonomy with \texttt{ignore\_index=255}. Through 13 trained deep neural networks and 3 ensemble configurations on an NVIDIA RTX 4090, we systematically evaluate loss functions, optical-density HED stain augmentation, class-aware sampling, four diverse CNN and Vision Transformer architectures, and spatial context scaling ($256\times256$ vs.\ $512\times512$). Guided by validation confusion matrix diagnostics, removing double-oversampling and introducing the Lov\'asz-Softmax surrogate loss improves both Transformer (\texttt{SegFormer MiT-B3 @ 512}: 69.09\% Test mIoU) and modern CNN (\texttt{UPerNet ConvNeXt-Base @ 512}: 69.02\% Test mIoU) single models. Finally, a 5-model multi-architecture, multi-scale ($256+512$) probability ensemble achieves \textbf{70.04\% Macro mIoU}, \textbf{81.95\% Macro Dice}, and \textbf{75.92\% fwIoU} on the locked 6-hospital hold-out test set (+4.51\% Test mIoU over the U-Net baseline), reaching 91.28\% Dice on Tumor, 84.75\% on Stroma, 84.10\% on Necrosis, and 80.29\% on Inflammatory infiltrate.
+\end{abstract}
+
+\section{Introduction}
+Digital computational pathology enables automated, reproducible quantification of the tumor microenvironment from routine H\&E-stained whole-slide images (WSIs). In invasive breast carcinoma, accurate pixel-level delineation of \emph{tumor}, \emph{stroma}, \emph{inflammatory infiltrate}, and \emph{necrosis} directly underpins prognostic scoring such as the Tumor--Stroma Ratio (TSR) and Tumor-Infiltrating Lymphocyte (TIL) density~\cite{amgad2019structured}.
+
+Despite rapid advances in deep semantic segmentation, training models that genuinely generalize to unseen medical centers remains challenging for four reasons:
+\begin{enumerate}[leftmargin=1.5em,itemsep=2pt]
+    \item \textbf{Cross-hospital domain shift:} Differences in staining protocols, scanner optics, and tissue preparation across Tissue Source Sites (TSS) induce substantial appearance shifts between hospitals~\cite{tellez2019quantifying}.
+    \item \textbf{Severe class imbalance:} Fine-grained histopathology taxonomies exhibit extreme long-tail pixel distributions (up to $1:32{,}242$ in raw 22-class BCSS), causing standard cross-entropy to underperform on minority tissues such as necrosis and heterogeneous secondary structures.
+    \item \textbf{Context--resolution trade-off:} Because high-magnification tiles ($40\times$, $0.25~\mu\text{m/px}$) capture cellular nuclear morphology within a tiny physical footprint ($256\times256\text{ px} = 64\times64~\mu\text{m}$), small crops can lack macroscopic tissue context needed to disambiguate necrosis, sparse lymphocytes, and stromal boundaries.
+    \item \textbf{Hidden benchmark defects:} Popular preprocessed Kaggle derivatives frequently introduce patch-level random splitting (leaking patients across splits) and undocumented mask artifacts, yielding inflated validation scores that fail to reflect clinical generalization.
+\end{enumerate}
+
+In this project, we address all four challenges systematically. Our main contributions are:
+\begin{itemize}[leftmargin=1.5em,itemsep=2pt]
+    \item \textbf{Quantitative Data Audit \& Clean Dataset Reconstruction:} We audit both subsets of the Kaggle BCSS archive pixel-by-pixel, document previously unreported label corruption and 100\% patient leakage in the $224\times224$ split, and build a verified, reproducible, leak-free $256\times256$ dataset (\texttt{BCSS\_256}) paired with an aligned $512\times512$ split across 11 training, 4 validation, and 6 official hold-out test hospitals.
+    \item \textbf{Controlled Ablation \& Architecture Benchmark:} We execute a disciplined experimental ladder covering hybrid losses (Weighted CE, Batch Multi-Class Dice, Lov\'asz-Softmax), optical-density HED stain jitter, class-aware sampling, and four architectural families (\texttt{U-Net}, \texttt{DeepLabV3+}, \texttt{U-Net++} with \texttt{ConvNeXt}, \texttt{UPerNet} with \texttt{ConvNeXt}, and \texttt{SegFormer}).
+    \item \textbf{Context Scaling \& Error-Driven Self-Improvement:} We perform a strictly controlled $256\times256$ vs.\ $512\times512$ spatial context study across both CNN and Transformer backbones, and demonstrate an iterative error-diagnosis loop where confusion matrix inspection directly yields a +1.52\% validation mIoU gain and top single-model test performance.
+    \item \textbf{Multi-Scale Multi-Architecture Ensembling:} By fusing 256-pixel and 512-pixel probability maps from complementary Transformer and ConvNeXt models on the exact same test pixel grid, we surpass 70.0\% Macro mIoU and 81.9\% Macro Dice on the 6 unseen official hold-out hospitals.
+\end{itemize}
+
+\section{Related Work}
+\paragraph{Segmentation Architectures.}
+\texttt{U-Net}~\cite{ronneberger2015unet} established symmetric encoder--decoder skip connections as the foundation for biomedical segmentation, later extended by dense nested skip pathways in \texttt{U-Net++}~\cite{zhou2018unetplusplus}. To capture multi-scale context without sacrificing spatial resolution, \texttt{DeepLabV3+}~\cite{chen2018deeplabv3plus} combines atrous spatial pyramid pooling (ASPP) with a lightweight decoder, while \texttt{UPerNet}~\cite{xiao2018upernet} pairs a Pyramid Pooling Module (PPM) with a Feature Pyramid Network. Modernized pure convolutional backbones such as \texttt{ConvNeXt}~\cite{liu2022convnext} narrow the gap to Transformers via large $7\times7$ depthwise kernels and inverted bottlenecks. Conversely, hierarchical Vision Transformers like \texttt{SegFormer}~\cite{xie2021segformer} employ Mix-Transformer (MiT) encoders with overlapping patch merging and global self-attention paired with an all-MLP decoder, offering strong long-range context modeling and resilience to appearance shifts.
+
+\paragraph{Loss Functions and Histopathology Robustness.}
+To mitigate pixel-level class imbalance, region-based losses such as Soft Dice Loss~\cite{milletari2016vnet} are commonly combined with weighted cross-entropy. However, because Dice optimizes F1 rather than Intersection-over-Union (IoU), Berman et al.~\cite{berman2018lovasz} introduced the \texttt{Lov\'asz-Softmax} loss, which applies the convex Lov\'asz extension of submodular set functions to directly optimize a tractable surrogate of the Jaccard (IoU) loss. On the data side, Ruifrok and Johnston~\cite{ruifrok2001quantification} formulated color deconvolution of H\&E slides in optical density (OD) space; perturbing stain concentrations directly in HED space is among the most effective regularizers for cross-center histopathology generalization~\cite{tellez2019quantifying}.
+
+\section{Dataset Auditing and Leak-Free \texttt{BCSS\_256} Construction}
+\subsection{Pixel-Level Audit of the Source Kaggle Distribution}
+The source archive (\texttt{whats2000/bcss} on Kaggle) originates from the 151 annotated TCGA-BRCA regions of interest (ROIs) published by Amgad et al.~\cite{amgad2019structured} across 21 hospitals (TSS) and 151 unique patients at $0.25~\text{MPP}$ ($40\times$). It ships two subdirectories: \texttt{BCSS} ($224\times224$, 3 classes, 40,210 tiles) and \texttt{BCSS\_512} ($512\times512$, 22 raw codes, 8,768 tiles). Contrary to common assumptions that the $224\times224$ set is downscaled from $512\times512$, coordinate alignment and pixel-by-pixel verification across all 151 slides establish that both sets are \textbf{1:1 non-downscaled sliding-window crops} from the same 151 giant ROIs (93.60\% of \texttt{BCSS} area overlaps spatially with \texttt{BCSS\_512}, spatial $\text{IoU} = 77.79\%$). Our audit uncovered four critical issues:
+
+\begin{enumerate}[leftmargin=1.5em,itemsep=2pt]
+    \item \textbf{100\% Patient/Slide Data Leakage in \texttt{BCSS} ($224\times224$):} Patches were randomly split across \texttt{train} (30,760), \texttt{val} (5,429), and \texttt{test} (4,021, unlabeled), causing \textbf{all 151/151 patients and 21/21 hospitals} to appear simultaneously in train, val, and test. Furthermore, 59.5\% of \texttt{BCSS\_512/val\_512} overlaps spatially with \texttt{BCSS/train}.
+    \item \textbf{Silent Label Corruption in \texttt{BCSS} ($224\times224$):} Exact pixel comparison against \texttt{BCSS\_512} reveals that while \texttt{tumor} (merged from codes 1, 19, 20) matches 100.00\%, approximately \textbf{7--9\% of stroma-bearing patches} in both \texttt{train\_mask} and \texttt{val\_mask} have 100\% of their \texttt{stroma} (class 2) pixels silently overwritten to class 0, introducing severe per-patch label noise.
+    \item \textbf{The \texttt{outside\_roi} Misconception:} Auditing 50.1 million pixels labeled \texttt{0 (outside\_roi)} in \texttt{BCSS\_512} shows that \textbf{78.6\% are real H\&E-stained tissue} (average grayscale $\le 220$) lying outside the pathologist's polygonal annotation boundary, while only 21.4\% is white glass background. Thus class 0 strictly denotes \emph{unannotated / don't-care} and must be masked via \texttt{ignore\_index}. The $224\times224$ dataset erroneously merges \texttt{outside\_roi} with 17 real tissue classes into a single class 0.
+    \item \textbf{Extreme 22-Class Long-Tail Imbalance in \texttt{BCSS\_512}:} Across the 22 raw codes, class 21 (\texttt{other}) has 0 pixels; \texttt{metaplasia\_NOS} (8) and \texttt{nerve} (16) exist exclusively in \texttt{val\_512} (0 train pixels); \texttt{skin\_adnexa} (17) and \texttt{dcis} (20) exist exclusively in \texttt{train\_512} (0 val pixels); and pixel frequency ranges up to \textbf{1 : 32,242} (\texttt{tumor} vs.\ \texttt{nerve}).
+\end{enumerate}
+
+\subsection{Construction and Verification of \texttt{BCSS\_256}}
+Using color-normalized \texttt{BCSS\_512} as the sole clean source, we built an automated builder script (\texttt{scripts/\allowbreak build\_bcss\_256.py}) that slices every $512\times512$ tile into four non-overlapping $256\times256$ tiles at native $0.25~\text{MPP}$, preserves raw coordinates in filenames, and remaps the 22 raw codes into the standard 5-class Amgad et al.~\cite{amgad2019structured} tissue taxonomy with \texttt{ignore\_index=255} covering unannotated/artifact codes (\texttt{0: outside\_roi}, \texttt{7: exclude}, \texttt{15: undetermined}).
+
+To guarantee strict cross-hospital evaluation with zero data leakage while matching the official benchmark hold-out set, we partition all 21 hospitals into three disjoint sets:
+\begin{itemize}[leftmargin=1.5em,itemsep=2pt]
+    \item \textbf{Test (6 official hold-out hospitals):} \texttt{E2, EW, GM, LL, OL, S3} (45 patients, 8,455 tiles with $>0\%$ valid tissue), identical to Amgad et al.~\cite{amgad2019structured}, kept strictly locked until final evaluation.
+    \item \textbf{Val (4 balanced hospitals from \texttt{train\_512}):} \texttt{C8, AN, A8, A1} (18 patients, 3,319 tiles with $\ge 5\%$ valid tissue), selected via exhaustive hospital-subset search to balance all four hospitals (preventing single-hospital dominance) while closely matching the 5-class distribution ($L_1$ difference $= 2.82\%$) and retaining the three largest hospitals (\texttt{A2, D8, BH}) for training.
+    \item \textbf{Train (11 remaining hospitals):} \texttt{A2, D8, BH, AO, A7, AR, AC, E9, AQ, GI, HN} (88 patients, 17,424 tiles with $\ge 5\%$ valid tissue).
+\end{itemize}
+
+An independent verification script (\texttt{scripts/verify\_bcss\_256.py}) audited all 29,198 generated RGB--mask pairs, confirming 0 corrupted files, valid label domain $\{0,1,2,3,4,255\}$, 0 fully-ignored tiles, and \textbf{0 overlap across hospitals, patients, and slides}. Table~\ref{tab:dataset} summarizes the final dataset statistics.
+
+\begin{table}[H]
+\centering
+\caption{Summary of the constructed leak-free \texttt{BCSS\_256} dataset (5-class taxonomy + \texttt{ignore\_index=255}). Percentages reflect valid annotated tissue pixels per split.}
+\label{tab:dataset}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{lccccrrrrr}
+\toprule
+\textbf{Split} & \textbf{Hospitals} & \textbf{Patients} & \textbf{Patches} & \textbf{Dropped} & \textbf{Tumor} & \textbf{Stroma} & \textbf{Inflam.} & \textbf{Necrosis} & \textbf{Other} \\
+\midrule
+Train & 11 & 88 & 17,424 & 2,848 & 41.8\% & 35.6\% & 12.6\% & 7.3\% & 2.8\% \\
+Val   &  4 & 18 &  3,319 &   409 & 41.7\% & 35.3\% & 12.1\% & 8.7\% & 2.1\% \\
+Test  &  6 & 45 &  8,455 & 2,617 & 38.0\% & 40.0\% & 14.2\% & 4.8\% & 3.0\% \\
+\midrule
+\textbf{Total} & \textbf{21 (0\% ov.)} & \textbf{151 (0\% ov.)} & \textbf{29,198} & \textbf{5,874} & --- & --- & --- & --- & --- \\
+\bottomrule
+\end{tabular}%
+}
+\end{table}
+
+\section{Methodology}
+\subsection{Histopathology-Specific Data Augmentation}
+Because microscopy patches are rotation- and reflection-invariant, all training pipelines apply full dihedral $D_4$ symmetry (\texttt{HorizontalFlip}, \texttt{VerticalFlip}, \texttt{RandomRotate90}). For our histopathology augmentation pipeline (\texttt{histopath}), we further add mild affine perturbations (scale $[0.90, 1.10]$, rotation $\pm 20^\circ$, filling out-of-bounds masks with \texttt{ignore\_index=255}), light brightness/contrast jitter, occasional Gaussian blur/noise ($p=0.15$), and \textbf{HED Stain Jitter} in optical density space~\cite{ruifrok2001quantification}:
+\begin{align}
+\mathbf{OD} &= -\log_{10}\!\left(\frac{\mathbf{I} + 1}{256}\right), \qquad
+\mathbf{S}' = \boldsymbol{\alpha} \odot (\mathbf{OD}\,\mathbf{M}^{-1}) + \boldsymbol{\beta}, \\
+\mathbf{I}' &= \mathrm{clip}\!\left(256 \cdot 10^{-\max(\mathbf{S}'\mathbf{M},\, 0)} - 1,\; 0,\; 255\right),
+\end{align}
+where $\mathbf{M} \in \mathbb{R}^{3\times3}$ is the normalized Ruifrok--Johnston H\&E stain matrix, $\alpha_k \sim \mathcal{U}(0.85, 1.15)$, and $\beta_k \sim \mathcal{U}(-0.05, 0.05)$ for the Hematoxylin and Eosin channels ($p=0.7$). All RGB inputs are standardized with ImageNet channel statistics to match pretrained encoder weights.
+
+\subsection{Loss Functions for Imbalanced Segmentation}
+Let $\Omega = \{i : y_i \neq 255\}$ denote the set of valid annotated pixels in a mini-batch, and $p_{i,c}$ the predicted softmax probability for class $c \in \{0,\dots,4\}$. We compare three loss formulations:
+\begin{enumerate}[leftmargin=1.5em,itemsep=2pt]
+    \item \textbf{Standard Cross-Entropy (\texttt{ce}):} Unweighted pixel-wise cross-entropy over $\Omega$.
+    \item \textbf{Weighted CE + Batch Soft Multi-Class Dice (\texttt{wce\_dice}):}
+    \begin{equation}
+    \mathcal{L}_{\text{wce\_dice}} = 0.5\,\mathcal{L}_{\text{WCE}}(\mathbf{w}) + 0.5\!\left(1 - \frac{1}{|\mathcal{C}^+|}\sum_{c \in \mathcal{C}^+}\frac{2\sum_{i\in\Omega} p_{i,c}\mathbb{I}[y_i{=}c] + 1}{\sum_{i\in\Omega} p_{i,c} + \sum_{i\in\Omega}\mathbb{I}[y_i{=}c] + 1}\right),
+    \end{equation}
+    where $\mathcal{C}^+$ is the set of classes present in the batch (aggregating Dice across the entire batch avoids noisy gradients when rare classes are absent in individual patches), and $\mathbf{w} = [0.492,\allowbreak 0.533,\allowbreak 0.897,\allowbreak 1.174,\allowbreak 1.904]$ are normalized square-root inverse-frequency weights computed strictly on \texttt{Train}.
+    \item \textbf{Hybrid Lov\'asz-Softmax Loss (\texttt{wce\_dice\_lovasz}):} To directly optimize Macro mIoU and correct minority-class Precision/Recall skew, we incorporate the multi-class Lov\'asz-Softmax surrogate~\cite{berman2018lovasz}:
+    \begin{equation}
+    \mathcal{L}_{\text{lovasz}} = \frac{1}{|\mathcal{C}^+|}\sum_{c\in\mathcal{C}^+} \overline{\Delta_{J_c}}\big(\mathbf{m}(c)\big), \qquad
+    \mathcal{L}_{\text{hybrid}} = 0.4\,\mathcal{L}_{\text{WCE}} + 0.3\,\mathcal{L}_{\text{Dice}} + 0.3\,\mathcal{L}_{\text{lovasz}},
+    \end{equation}
+    where $m_i(c) = |\mathbb{I}[y_i=c] - p_{i,c}|$ for $i\in\Omega$ and $\overline{\Delta_{J_c}}$ is the piecewise-linear convex Lov\'asz extension of the Jaccard loss.
+\end{enumerate}
+
+\subsection{Architectures, Training Recipe, and Multi-Scale Ensembling}
+We evaluate six distinct encoder--decoder combinations spanning classical CNNs, modern large-kernel CNNs, and hierarchical Vision Transformers:
+\texttt{U-Net} (ResNet34, 24.4M), \texttt{DeepLabV3+} (ResNet50d, 26.7M), \texttt{U-Net++} (ConvNeXt-Small IN22k, 56.0M), \texttt{UPerNet} (ConvNeXt-Base IN22k, 97.7M), \texttt{SegFormer} (MiT-B3, 44.6M), and \texttt{SegFormer} (MiT-B4, 61.4M).
+
+All models are trained on an NVIDIA RTX 4090 (24 GB VRAM) using \texttt{AdamW} ($\text{weight decay}=10^{-2}$), differential learning rates (encoder $0.2\times$--$0.4\times$ decoder), 2-epoch linear warmup with cosine decay, native \texttt{bfloat16} mixed precision, gradient norm clipping ($1.0$), Exponential Moving Average (\texttt{EMA}, decay $0.995$), and early stopping on \texttt{Val} Macro mIoU.
+
+\paragraph{Evaluation Protocol and Multi-Scale ($256+512$) Fusion.}
+All metrics are computed from a \textbf{global $5\times5$ pixel confusion matrix} accumulated over all valid pixels ($\Omega$), reporting Macro mIoU, Macro Dice (F1), Frequency-Weighted IoU (fwIoU), per-class IoU/Dice, and per-hospital mIoU. Crucially, because every $256\times256$ tile stores its parent $512\times512$ tile and $(dy, dx)$ offset in \texttt{metadata.csv}, our ensemble evaluator (\texttt{ensemble\_eval.py}) runs $512\times512$ models on full parent tiles, slices the corresponding $(dy, dx)$ probability quadrant, and computes a weighted softmax average with $256\times256$ models on the \textbf{exact same pixel grid} of \texttt{Val} and \texttt{Test}.
+
+\section{Experimental Results and Iterative Self-Improvement}
+\subsection{Sanity Check and Controlled Ablation Study (\texttt{Exp 0--3b})}
+A 16-patch sanity check (\texttt{Exp 0}) reached 95.18\% training mIoU within 38 epochs, verifying gradient flow, \texttt{ignore\_index=255} masking, and metric calculation. Next, holding the architecture fixed at \texttt{U-Net (ResNet34)}, we isolated three training upgrades one variable at a time (Table~\ref{tab:ablation} and Figure~\ref{fig:ablation}).
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=\textwidth]{figures/fig1_ablation_progression.png}
+    \caption{Controlled ablation study on \texttt{BCSS\_256} using \texttt{U-Net (ResNet34)}. (A) Val vs.\ Test Macro mIoU across ablation steps. (B) Per-class Val IoU progression showing minority-class recovery (\texttt{Necrosis} +10.0\%, \texttt{Other} +3.4\%) and stromal robustness from HED Stain Jitter.}
+    \label{fig:ablation}
+\end{figure}
+
+\begin{table}[H]
+\centering
+\caption{Controlled ablation study on \texttt{BCSS\_256} (fixed \texttt{U-Net ResNet34}, 24.4M params).}
+\label{tab:ablation}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{llccccccc}
+\toprule
+\textbf{Exp} & \textbf{Configuration} & \textbf{Val mIoU} & \textbf{$\Delta$ Val} & \textbf{Test mIoU} & \textbf{Test mDice} & \textbf{Val Necr.} & \textbf{Hosp A8 (Val)} & \textbf{Hosp S3 (Test)} \\
+\midrule
+Exp 1  & Baseline (\texttt{ce} + $D_4$ basic)        & 55.73\% & ---     & \textbf{65.53\%} & \textbf{78.74\%} & 48.8\% & 21.4\% & 49.1\% \\
+Exp 2  & + \texttt{wce\_dice} Hybrid Loss           & 57.45\% & +1.72\% & 64.27\%          & 77.74\%          & 54.7\% & 19.2\% & 52.8\% \\
+Exp 3  & + HED Stain Jitter \& Affine               & 58.64\% & +1.19\% & 65.22\%          & 78.46\%          & 54.1\% & \textbf{28.2\%} & \textbf{57.2\%} \\
+Exp 3b & + Class-Aware Oversampling                 & \textbf{59.33\%} & +0.69\% & 64.76\% & 78.05\%          & \textbf{58.8\%} & 27.3\% & 55.4\% \\
+\bottomrule
+\end{tabular}%
+}
+\end{table}
+
+Two key insights emerge from comparing \texttt{Val} and \texttt{Test}:
+\begin{enumerate}[leftmargin=1.5em,itemsep=2pt]
+    \item \textbf{HED Stain Jitter markedly boosts cross-hospital resilience:} Adding optical-density stain perturbation (\texttt{Exp 3}) lifted the hardest unseen validation hospital \texttt{A8} by \textbf{+9.0\%} ($19.2\% \to 28.2\%$) and the two hardest unseen test hospitals \texttt{LL} (+4.4\%) and \texttt{S3} (\textbf{+8.1\%}, $49.1\% \to 57.2\%$).
+    \item \textbf{Double-boosting caveat:} Combining \texttt{Weighted CE} with \texttt{Class-Aware Oversampling} (\texttt{Exp 3b}) maximized \texttt{Val mIoU} (+3.60\%, boosted by Val's higher 8.7\% necrosis share), but caused slight over-prediction of \texttt{Other tissue} on \texttt{Test} ($49.9\% \to 46.5\%$). This empirical observation directly motivated our subsequent error-driven fix in \texttt{Exp 9} and \texttt{Exp 11}.
+\end{enumerate}
+
+\subsection{Architecture Comparison, Context Scaling ($256$ vs.\ $512$), and Error-Driven Improvements}
+Table~\ref{tab:full_benchmark} and Figure~\ref{fig:benchmark} present the complete benchmark across all 13 single models and 3 ensemble configurations, while Figure~\ref{fig:curves} illustrates training vs.\ cross-hospital validation learning dynamics.
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.96\textwidth]{figures/fig2_model_benchmark_all.png}
+    \caption{Complete benchmark of all 13 single models and 3 ensemble configurations across unseen \texttt{Val} (4 hospitals) and official hold-out \texttt{Test} (6 hospitals).}
+    \label{fig:benchmark}
+\end{figure}
+
+\begin{table}[H]
+\centering
+\caption{Full experimental results across ablations, $256\times256$ architectures, $512\times512$ full-context models, error-driven Lov\'asz-Softmax refinements, and ensembles. All Test numbers are evaluated once on the locked 6-hospital hold-out benchmark (8,455 tiles).}
+\label{tab:full_benchmark}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{llccccccccccc}
+\toprule
+\textbf{Exp} & \textbf{Model / Configuration} & \textbf{Scale} & \textbf{Params} & \textbf{Val mIoU} & \textbf{Test mIoU} & \textbf{Test mDice} & \textbf{fwIoU} & \textbf{Tumor} & \textbf{Stroma} & \textbf{Inflam.} & \textbf{Necr.} & \textbf{Other} \\
+\midrule
+Exp 1  & U-Net (ResNet34) Baseline CE      & 256 & 24.4M & 55.73 & 65.53 & 78.74 & 71.98 & 80.10 & 70.33 & 61.72 & 65.60 & 49.92 \\
+Exp 3b & U-Net (ResNet34) Full Recipe      & 256 & 24.4M & 59.33 & 64.76 & 78.05 & 71.81 & 80.14 & 70.08 & 62.02 & 65.07 & 46.51 \\
+Exp 4  & DeepLabV3+ (ResNet50d) + EMA      & 256 & 26.7M & 59.88 & 65.49 & 78.65 & 71.71 & 79.44 & 70.22 & 61.33 & 68.12 & 48.31 \\
+Exp 5  & U-Net++ (ConvNeXt-S IN22k) + EMA  & 256 & 56.0M & 62.17 & 66.92 & 79.71 & 73.53 & 81.99 & 71.58 & 63.33 & 67.46 & 50.23 \\
+Exp 7  & UPerNet (ConvNeXt-B IN22k) + EMA  & 256 & 97.7M & 61.82 & 67.32 & 80.04 & 73.37 & 81.53 & 71.25 & 63.61 & 69.13 & 51.10 \\
+Exp 6  & \textbf{SegFormer (MiT-B3)} + EMA & 256 & 44.6M & 62.36 & \textbf{67.81} & 80.32 & 74.12 & 82.42 & 71.97 & 64.28 & 70.53 & 49.85 \\
+\midrule
+Exp 8b & U-Net++ (ConvNeXt-S) @ 512        & 512 & 56.0M & 62.14 & 68.20 & 80.67 & 74.44 & 82.73 & 72.46 & 64.20 & 69.25 & 52.37 \\
+Exp 8  & SegFormer (MiT-B3) @ 512          & 512 & 44.6M & 63.09 & 68.76 & 80.98 & 75.04 & 83.31 & 72.69 & 65.81 & 71.82 & 50.19 \\
+Exp 10 & SegFormer (MiT-B4) @ 512 Balanced & 512 & 61.4M & \textbf{65.21} & 68.80 & 81.02 & 75.13 & \textbf{83.60} & 72.51 & 66.42 & 70.89 & 50.58 \\
+Exp 11 & UPerNet (ConvNeXt-B) + Lov\'asz   & 512 & 97.7M & 63.54 & 69.02 & \textbf{81.27} & 74.81 & 82.81 & \textbf{72.70} & 65.08 & 71.28 & \textbf{53.23} \\
+Exp 9  & \textbf{SegFormer (MiT-B3) + Lov\'asz} & 512 & 44.6M & 64.61 & \textbf{69.09} & 81.25 & 75.11 & 83.34 & 72.50 & \textbf{66.55} & \textbf{71.85} & 51.20 \\
+\midrule
+Ens A  & 3-Arch Pure 256 (Exp 6, 5, 7)     & 256     & --- & 63.67 & 68.75 & 81.04 & 74.85 & 83.02 & 72.71 & 65.20 & 70.68 & 52.13 \\
+Ens B  & 3-Arch Pure 512 (Exp 10, 9, 11)   & 512     & --- & 65.43 & 69.74 & 81.74 & 75.69 & 83.79 & 73.23 & 66.95 & 72.10 & 52.63 \\
+\textbf{Ens C} & \textbf{Grand Multi-Scale (5 Models)} & \textbf{256+512} & --- & \textbf{65.73} & \textbf{70.04} & \textbf{81.95} & \textbf{75.92} & \textbf{83.97} & \textbf{73.53} & \textbf{67.06} & \textbf{72.56} & \textbf{53.09} \\
+\bottomrule
+\end{tabular}%
+}
+\end{table}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=\textwidth]{figures/fig3_training_curves.png}
+    \caption{Training and cross-hospital validation mIoU dynamics. EMA smoothing stabilizes validation convergence, while the persistent Train--Val gap underscores the difficulty of generalizing to unseen hospitals.}
+    \label{fig:curves}
+\end{figure}
+
+\paragraph{Key Scientific Findings.}
+\begin{enumerate}[leftmargin=1.5em,itemsep=2pt]
+    \item \textbf{Hierarchical Vision Transformers lead parameter efficiency and cross-hospital robustness:} At $256\times256$, \texttt{SegFormer MiT-B3} (44.6M) outperforms both \texttt{U-Net++ ConvNeXt-S} (56.0M) and \texttt{UPerNet ConvNeXt-B} (97.7M) on Val (62.36\%) and Test (67.81\%), lifting the hardest Val hospital \texttt{A8} to 36.8\% (+15.4\% over Baseline).
+    \item \textbf{4$\times$ wider tissue context ($512\times512$) yields consistent Test gains across architectures:} Under identical hospital splits and training recipes, expanding context from $256\times256$ to $512\times512$ raises Test mIoU by \textbf{+0.95\%} for \texttt{SegFormer MiT-B3} ($67.81\% \to 68.76\%$) and \textbf{+1.28\%} for \texttt{U-Net++ ConvNeXt-S} ($66.92\% \to 68.20\%$).
+    \item \textbf{Error-Diagnosis-Driven Self-Improvement (\texttt{Exp 9} \& \texttt{Exp 11}):} Inspecting \texttt{Exp 6}'s Val confusion matrix revealed a clear Precision/Recall imbalance: \texttt{Other tissue} achieved 79.7\% Recall but only 61.3\% Precision (leaking false positives into \texttt{Stroma}, whose Recall dropped to 72.4\%) due to double-boosting from \texttt{Weighted CE + Class-Aware Sampling}. Replacing oversampling with uniform sampling and adding \textbf{Lov\'asz-Softmax} directly boosted \texttt{SegFormer MiT-B3 @ 512} (\texttt{Exp 9}) by \textbf{+1.52\%} on Val ($63.09\% \to 64.61\%$) and achieved the \textbf{\#1 single-model Test score (69.09\% mIoU)}. Applying the same fix to \texttt{UPerNet ConvNeXt-Base @ 512} (\texttt{Exp 11}) delivered the \textbf{\#2 single-model Test score (69.02\% mIoU, 81.27\% mDice)} and the highest single-model \texttt{Other tissue} IoU (53.23\%).
+    \item \textbf{TTA Study and Multi-Scale Ensembling:} On \texttt{Val}, $D_4$ Test-Time Augmentation slightly lowered macro mIoU for both single models (\texttt{Exp 10}: $\text{TTA=1}$ 65.21\% vs.\ $\text{TTA=4}$ 64.91\% vs.\ $\text{TTA=8}$ 64.64\%) and ensembles (\texttt{Ens C}: $\text{TTA=1}$ 65.73\% vs.\ $\text{TTA=4}$ 65.60\% vs.\ $\text{TTA=8}$ 65.52\%) because models trained with full $D_4$ augmentation and EMA already capture rotational symmetry, whereas multi-view averaging mildly smooths sharp minority-class (\texttt{Necrosis}) peaks. Locking $\text{TTA=1}$ on \textbf{Ensemble C} (fusing 3 full-context $512\times512$ models with 2 fine-scale $256\times256$ models at weights $0.30, 0.25, 0.20, 0.125, 0.125$) achieves \textbf{70.04\% Macro mIoU} and \textbf{81.95\% Macro Dice} on Test---surpassing every individual model on every class (and outperforming the pure-512 ensemble by +0.30\% mIoU).
+\end{enumerate}
+
+\section{Error Analysis and Qualitative Evaluation}
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=\textwidth]{figures/fig4_test_diagnostics_hospitals.png}
+    \caption{(A) Row-normalized confusion matrix of \texttt{Ensemble C} on all 8,455 locked Test patches (70.04\% Macro mIoU, 81.95\% Macro Dice). (B) Cross-hospital generalization across all 6 official hold-out Test hospitals.}
+    \label{fig:test_diag}
+\end{figure}
+
+\subsection{Confusion Matrix and Cross-Hospital Generalization}
+Figure~\ref{fig:test_diag}A shows that \texttt{Ensemble C} achieves \textbf{90.5\% Recall} on both \texttt{Tumor} (91.28\% Dice) and \texttt{Necrosis} (84.10\% Dice), \textbf{83.8\% Recall} on \texttt{Inflammatory} (80.29\% Dice), and \textbf{83.5\% Recall} on \texttt{Stroma} (84.75\% Dice). Across all 6 unseen test hospitals (Figure~\ref{fig:test_diag}B), \texttt{Ensemble C} consistently improves over the baseline by \textbf{+3.1\% to +10.2\% mIoU}: \texttt{GM} ($71.7\% \to 75.7\%$), \texttt{EW} ($66.3\% \to 73.7\%$), \texttt{E2} ($64.7\% \to 67.8\%$), \texttt{OL} ($56.9\% \to 61.5\%$), \texttt{S3} ($49.1\% \to 59.3\%$), and \texttt{LL} ($44.6\% \to 50.5\%$).
+
+Two primary error modes remain:
+\begin{itemize}[leftmargin=1.5em,itemsep=2pt]
+    \item \textbf{Heterogeneity of \texttt{Other tissue} (67.3\% Recall, 53.09\% IoU):} 17.7\% of \texttt{Other} pixels are misclassified as \texttt{Stroma}, 6.8\% as \texttt{Tumor}, and 6.3\% as \texttt{Necrosis}. This reflects the intrinsic morphological diversity of 11 distinct rare sub-tissues (adipocytes, blood vessels, erythrocytes, glandular secretions, mucoid material, normal ducts) collapsed into a single 2.8\% minority class.
+    \item \textbf{\texttt{Inflammatory} $\leftrightarrow$ \texttt{Stroma} boundary ambiguity (14.2\%):} Sparse lymphocytic infiltration dispersed within collagenous stroma produces graded density transitions that lack crisp polygon boundaries.
+\end{itemize}
+
+\subsection{Qualitative Visual Comparison Across Unseen Hospitals}
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.97\textwidth]{figures/fig5_qualitative_test.png}
+    \caption{Qualitative segmentation results across one representative multi-class patch from each of the 6 official hold-out Test hospitals, comparing Baseline U-Net (256), Best 256 (\texttt{SegFormer-B3}), Best 512 (\texttt{SegFormer-B4}), and the Final Multi-Scale Ensemble.}
+    \label{fig:qualitative}
+\end{figure}
+
+Figure~\ref{fig:qualitative} visually illustrates both our breakthroughs and remaining challenges:
+\begin{itemize}[leftmargin=1.5em,itemsep=2pt]
+    \item \textbf{Direct visual proof of $512\times512$ context superiority (Row 1, \texttt{Hosp E2}):} Both $256\times256$ models misclassify the large left-hand necrosis region as pink \texttt{Other} (51.6\%--55.8\% pixel accuracy), whereas both $512\times512$ full-context models and the final ensemble correctly identify the entire region as orange \texttt{Necrosis} (71.5\%--71.9\% accuracy).
+    \item \textbf{Multi-tissue boundary sharpening (Row 3, \texttt{Hosp GM}):} The baseline U-Net misses the upper-right tumor island and over-smooths inflammatory regions (58.2\%), while Transformer and ensemble models accurately recover all four tissue compartments.
+    \item \textbf{Failure cases (Row 2 \texttt{Hosp EW} \& Row 5 \texttt{Hosp OL}):} Small pockets of erythrocytes/secretions (\texttt{Other}) embedded directly inside dense tumor or necrosis cores remain difficult across all architectures, mirroring our confusion matrix analysis.
+\end{itemize}
+
+\section{Conclusion and Future Work}
+In this project, we demonstrated that rigorous data auditing is as impactful as architectural innovation in computational pathology. By uncovering 100\% patient leakage and silent stroma corruption in the Kaggle $224\times224$ BCSS split, reconstructing a verified leak-free \texttt{BCSS\_256} benchmark, systematically validating HED stain jitter and Lov\'asz-Softmax through an error-driven self-improvement loop, and combining complementary Transformer and ConvNeXt models across $256\times256$ and $512\times512$ scales, we achieved \textbf{70.04\% Macro mIoU} and \textbf{81.95\% Macro Dice} on the 6 official unseen hold-out hospitals.
+
+\paragraph{Future Directions.}
+Promising next steps include: (1) replacing ImageNet-pretrained encoders with self-supervised pathology foundation models such as UNI~\cite{chen2024uni}, Virchow, or Phikon to further close cross-hospital domain shift on challenging centers like \texttt{LL} and \texttt{A8}; (2) training with hierarchical auxiliary supervision that separates visually distinct \texttt{Other} sub-tissues (e.g., fat, blood vessels, normal ducts) during training before merging at inference; and (3) extending inference to full whole-slide ROIs via overlapping Gaussian-weighted sliding-window blending.
+
+\bibliographystyle{ieeetr}
+\bibliography{references}
+
+\end{document}

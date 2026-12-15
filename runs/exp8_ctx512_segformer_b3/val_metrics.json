@@ -1,0 +1,382 @@
+{
+  "mIoU": 0.63095,
+  "mDice": 0.77034,
+  "fwIoU": 0.68744,
+  "pixel_acc": 0.81185,
+  "per_class_iou": {
+    "tumor": 0.78483,
+    "stroma": 0.62946,
+    "inflammatory": 0.5929,
+    "necrosis": 0.62901,
+    "other_tissue": 0.51855
+  },
+  "per_class_dice": {
+    "tumor": 0.87944,
+    "stroma": 0.7726,
+    "inflammatory": 0.74443,
+    "necrosis": 0.77226,
+    "other_tissue": 0.68295
+  },
+  "per_class_precision": {
+    "tumor": 0.87267,
+    "stroma": 0.79645,
+    "inflammatory": 0.75291,
+    "necrosis": 0.73669,
+    "other_tissue": 0.59181
+  },
+  "per_class_recall": {
+    "tumor": 0.88633,
+    "stroma": 0.75014,
+    "inflammatory": 0.73613,
+    "necrosis": 0.81145,
+    "other_tissue": 0.80728
+  },
+  "confusion_matrix": [
+    [
+      77761870,
+      7748155,
+      907403,
+      1124251,
+      193398
+    ],
+    [
+      8989190,
+      55685210,
+      5022440,
+      2582090,
+      1954110
+    ],
+    [
+      329866,
+      4653346,
+      18725409,
+      1586524,
+      142340
+    ],
+    [
+      1905728,
+      1184571,
+      148344,
+      14908790,
+      225572
+    ],
+    [
+      121695,
+      645804,
+      67167,
+      35946,
+      3646885
+    ]
+  ],
+  "per_hospital": {
+    "A1": {
+      "mIoU": 0.69331,
+      "mDice": 0.80814,
+      "fwIoU": 0.77884,
+      "pixel_acc": 0.87379,
+      "per_class_iou": {
+        "tumor": 0.85157,
+        "stroma": 0.67324,
+        "inflammatory": 0.69125,
+        "necrosis": 0.83108,
+        "other_tissue": 0.41943
+      },
+      "per_class_dice": {
+        "tumor": 0.91984,
+        "stroma": 0.80471,
+        "inflammatory": 0.81744,
+        "necrosis": 0.90775,
+        "other_tissue": 0.59098
+      },
+      "per_class_precision": {
+        "tumor": 0.9339,
+        "stroma": 0.85271,
+        "inflammatory": 0.73428,
+        "necrosis": 0.83725,
+        "other_tissue": 0.60563
+      },
+      "per_class_recall": {
+        "tumor": 0.90619,
+        "stroma": 0.76183,
+        "inflammatory": 0.92184,
+        "necrosis": 0.99121,
+        "other_tissue": 0.57703
+      },
+      "confusion_matrix": [
+        [
+          8257779,
+          720268,
+          22669,
+          110882,
+          1061
+        ],
+        [
+          550264,
+          4919942,
+          407385,
+          539266,
+          41193
+        ],
+        [
+          427,
+          97473,
+          1193347,
+          3272,
+          3
+        ],
+        [
+          16826,
+          4156,
+          1793,
+          3419138,
+          7546
+        ],
+        [
+          16935,
+          27902,
+          0,
+          11224,
+          76481
+        ]
+      ]
+    },
+    "A8": {
+      "mIoU": 0.34814,
+      "mDice": 0.4859,
+      "fwIoU": 0.53651,
+      "pixel_acc": 0.69456,
+      "per_class_iou": {
+        "tumor": 0.6217,
+        "stroma": 0.50626,
+        "inflammatory": 0.33272,
+        "necrosis": 0.1386,
+        "other_tissue": 0.14143
+      },
+      "per_class_dice": {
+        "tumor": 0.76672,
+        "stroma": 0.67221,
+        "inflammatory": 0.49931,
+        "necrosis": 0.24345,
+        "other_tissue": 0.24781
+      },
+      "per_class_precision": {
+        "tumor": 0.68042,
+        "stroma": 0.82611,
+        "inflammatory": 0.43345,
+        "necrosis": 0.21895,
+        "other_tissue": 0.41997
+      },
+      "per_class_recall": {
+        "tumor": 0.87809,
+        "stroma": 0.56664,
+        "inflammatory": 0.58876,
+        "necrosis": 0.27412,
+        "other_tissue": 0.17576
+      },
+      "confusion_matrix": [
+        [
+          13302992,
+          1298263,
+          149902,
+          398621,
+          124
+        ],
+        [
+          5473974,
+          9303641,
+          1050718,
+          561352,
+          29257
+        ],
+        [
+          226562,
+          350621,
+          923734,
+          66275,
+          1743
+        ],
+        [
+          493447,
+          276949,
+          2245,
+          291776,
+          0
+        ],
+        [
+          54051,
+          32524,
+          4538,
+          14569,
+          22535
+        ]
+      ]
+    },
+    "AN": {
+      "mIoU": 0.61947,
+      "mDice": 0.74607,
+      "fwIoU": 0.73128,
+      "pixel_acc": 0.83786,
+      "per_class_iou": {
+        "tumor": 0.82924,
+        "stroma": 0.64595,
+        "inflammatory": 0.64756,
+        "necrosis": 0.70304,
+        "other_tissue": 0.27154
+      },
+      "per_class_dice": {
+        "tumor": 0.90665,
+        "stroma": 0.7849,
+        "inflammatory": 0.78608,
+        "necrosis": 0.82563,
+        "other_tissue": 0.4271
+      },
+      "per_class_precision": {
+        "tumor": 0.92013,
+        "stroma": 0.81168,
+        "inflammatory": 0.72936,
+        "necrosis": 0.81222,
+        "other_tissue": 0.29009
+      },
+      "per_class_recall": {
+        "tumor": 0.89356,
+        "stroma": 0.75982,
+        "inflammatory": 0.85236,
+        "necrosis": 0.8395,
+        "other_tissue": 0.80942
+      },
+      "confusion_matrix": [
+        [
+          26000179,
+          2224031,
+          419277,
+          320870,
+          132827
+        ],
+        [
+          1970528,
+          16682732,
+          1648031,
+          1003427,
+          651342
+        ],
+        [
+          13885,
+          927276,
+          5617807,
+          0,
+          31902
+        ],
+        [
+          272172,
+          649843,
+          0,
+          5766756,
+          180529
+        ],
+        [
+          327,
+          69363,
+          17225,
+          8970,
+          407235
+        ]
+      ]
+    },
+    "C8": {
+      "mIoU": 0.65647,
+      "mDice": 0.78931,
+      "fwIoU": 0.70673,
+      "pixel_acc": 0.82365,
+      "per_class_iou": {
+        "tumor": 0.82443,
+        "stroma": 0.67055,
+        "inflammatory": 0.59716,
+        "necrosis": 0.58526,
+        "other_tissue": 0.60496
+      },
+      "per_class_dice": {
+        "tumor": 0.90377,
+        "stroma": 0.80279,
+        "inflammatory": 0.74778,
+        "necrosis": 0.73837,
+        "other_tissue": 0.75386
+      },
+      "per_class_precision": {
+        "tumor": 0.93046,
+        "stroma": 0.76639,
+        "inflammatory": 0.81945,
+        "necrosis": 0.7034,
+        "other_tissue": 0.68595
+      },
+      "per_class_recall": {
+        "tumor": 0.87856,
+        "stroma": 0.84282,
+        "inflammatory": 0.68763,
+        "necrosis": 0.777,
+        "other_tissue": 0.8367
+      },
+      "confusion_matrix": [
+        [
+          30200920,
+          3505593,
+          315555,
+          293878,
+          59386
+        ],
+        [
+          994424,
+          24778895,
+          1916306,
+          478045,
+          1232318
+        ],
+        [
+          88992,
+          3277976,
+          10990521,
+          1516977,
+          108692
+        ],
+        [
+          1123283,
+          253623,
+          144306,
+          5431120,
+          37497
+        ],
+        [
+          50382,
+          516015,
+          45404,
+          1183,
+          3140634
+        ]
+      ]
+    }
+  },
+  "slide_miou_mean": 0.49178,
+  "slide_miou_std": 0.15242,
+  "per_slide_miou": {
+    "TCGA-A1-A0SK-DX1_xmin45749_ymin25055_MPP-0": 0.46474,
+    "TCGA-A1-A0SP-DX1_xmin6798_ymin53719_MPP-0": 0.70364,
+    "TCGA-A8-A07C-DX1_xmin23538_ymin17397_MPP-0": 0.28268,
+    "TCGA-A8-A07O-DX1_xmin11777_ymin16227_MPP-0": 0.21504,
+    "TCGA-A8-A08R-DX1_xmin14220_ymin13782_MPP-0": 0.28121,
+    "TCGA-A8-A09X-DX1_xmin55379_ymin38394_MPP-0": 0.40001,
+    "TCGA-AN-A0AL-DX1_xmin15698_ymin29806_MPP-0": 0.50843,
+    "TCGA-AN-A0AR-DX1_xmin8468_ymin21166_MPP-0": 0.66727,
+    "TCGA-AN-A0AT-DX1_xmin31171_ymin35756_MPP-0": 0.59953,
+    "TCGA-AN-A0G0-DX1_xmin32741_ymin14546_MPP-0": 0.46154,
+    "TCGA-AN-A0XU-DX1_xmin26118_ymin18441_MPP-0": 0.55155,
+    "TCGA-C8-A12V-DX1_xmin11056_ymin54401_MPP-0": 0.46604,
+    "TCGA-C8-A131-DX1_xmin43049_ymin10894_MPP-0": 0.33469,
+    "TCGA-C8-A1HJ-DX1_xmin46412_ymin17174_MPP-0": 0.66483,
+    "TCGA-C8-A26X-DX1_xmin8990_ymin27544_MPP-0": 0.63177,
+    "TCGA-C8-A26Y-DX1_xmin29748_ymin36769_MPP-0": 0.71543,
+    "TCGA-C8-A27B-DX1_xmin52632_ymin11349_MPP-0": 0.56188,
+    "TCGA-C8-A3M7-DX1_xmin41677_ymin66930_MPP-0": 0.34178
+  },
+  "loss": 0.5297,
+  "best_epoch": 10,
+  "total_train_time_s": 1487.6
+}
