@@ -149,10 +149,11 @@ MAN = [
      lambda: [f"diagonal %: {', '.join(f'{100*DR['s16_confusion_EnsC']['row_normalised_percent'][i][i]:.1f}' for i in range(5))}",
               "largest off-diagonal: inflammatory→stroma 14.2%"]),
     ("s17/s17_qualitative_B", "s17",
-     "NOT AVAILABLE — placeholder figure",
-     "TODO placeholder: B qualitative panel cannot be drawn (predictions and checkpoints are not stored).",
-     lambda: ["requires: best.pt checkpoints (gitignored), data/BCSS_256 test tiles, ensemble_eval.py prediction export",
-              "needs 3 cases x (Image | GT | U-Net Exp1 | SegFormer Exp9 | Ensemble C)"]),
+     "B runs/{exp1,exp9,exp10,exp11,exp6,exp5}/best.pt + BCSS_512/val_512 (+ val_mask_512), B's 2x2 crop / LUT_5CLS / >0-valid test filter (script slides_v2/scripts/figs_s17_B.py)",
+     "3 test cases (hospitals E2, EW, GM; B's selection rule = richest tile with valid_ratio>=0.85): Image | GT (5-class) | U-Net Exp1 | SegFormer Exp9 | Ensemble C.",
+     lambda: [" | ".join(f"{c['institute']} {c['patient_id']} acc U-Net/SegFormer/EnsC {c['acc_unet_exp1']:.1f}/{c['acc_segformer_exp9']:.1f}/{c['acc_ensemble_C']:.1f}%" for c in DR["s17_qualitative_B"]["cases"]),
+              "Ensemble C = 0.30 Exp10 + 0.25 Exp9 + 0.20 Exp11 + 0.125 Exp6 + 0.125 Exp5, TTA=1",
+              "same tiles as B's report/figures/fig5_qualitative_test.png (E2, EW, GM rows)"]),
     ("s17/s17_qualitative_A_worst", "s17",
      "A outputs/slides/preds/* (3 worst cases of SegFormer-B2 on S1 OOF) + BCSS_512 images/masks, re-rendered with '*' header",
      "3 worst cases of the best arm: Image | GT (L5) | U-Net R34* | SegFormer-B2 | Phikon-Dec.",
@@ -266,7 +267,10 @@ nums_by_fig = [
     ("s16_per_hospital", [f"Hosp {h}: Exp1 {v['exp1']:.2f} → Ens C {v['ensC']:.2f} (Δ {v['ensC']-v['exp1']:+.2f})" for h, v in DR["s16_per_hospital"]["hospitals"].items()]),
     ("s16_confusion_EnsC", ["row-normalised confusion (diagonal = recall %): " +
                             ", ".join(f"{n} {DR['s16_confusion_EnsC']['row_normalised_percent'][i][i]:.1f}" for i, n in enumerate(["tumor", "stroma", "inflam", "necrosis", "other"]))]),
-    ("s17_qualitative_B", ["TODO — requires stored predictions (see manifest)"]),
+    ("s17_qualitative_B", [f"{c['institute']} {c['patient_id']}: tile valid {c['valid_ratio']*100:.0f}%, acc U-Net Exp1 {c['acc_unet_exp1']:.1f}% / SegFormer Exp9 {c['acc_segformer_exp9']:.1f}% / Ensemble C {c['acc_ensemble_C']:.1f}%"
+                           for c in DR["s17_qualitative_B"]["cases"]] +
+                          ["Ensemble C weights 0.30/0.25/0.20/0.125/0.125, TTA=1",
+                           "3 tiles selected by B's make_qualitative_comparison.py rule; first 3 hospitals E2, EW, GM"]),
     ("s17_qualitative_A_worst", [f"{c['case']}: CORE mIoU {c['case_core_miou']:.3f}" for c in DR["s17_qualitative_A_worst"]["cases"]] +
                                  ["*U-Net trained with weighted CE+Dice (tumour IoU 0.208)"]),
     ("s18_label_lesson", ["21-class mIoU 0.2638 → 13 learnable classes 0.3653 → corrected 5-group 0.6404",

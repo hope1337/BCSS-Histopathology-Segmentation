@@ -288,30 +288,9 @@ def s16_confusion() -> None:
     print("s16_confusion_EnsC ok")
 
 
-# ================================================================ s17_qualitative_B (TODO placeholder)
-def s17_b() -> None:
-    fig, axes = plt.subplots(3, 5, figsize=(12.1, 5.2))
-    headers = ["Image", "GT", "U-Net Exp1", "SegFormer Exp9", "Ensemble C"]
-    for r in range(3):
-        for c in range(5):
-            ax = axes[r, c]
-            ax.set_xticks([]); ax.set_yticks([])
-            ax.set_facecolor("#F2F2F2")
-            for sp in ax.spines.values():
-                sp.set_visible(False)
-            if r == 0:
-                ax.set_xlabel(headers[c], fontsize=14)
-    axes[1, 2].text(0.5, 0.72, "TODO — predictions not stored", ha="center", va="center", fontsize=14,
-                    transform=axes[1, 2].transAxes, color="#B23A1E")
-    fig.text(0.5, 0.50, "Needs: 3 test cases x (Image | GT | U-Net Exp1 | SegFormer Exp9 | Ensemble C)\n"
-                        "= best.pt checkpoints (gitignored) + data/BCSS_256 test tiles + ensemble_eval.py\n"
-                        "with prediction export; nothing of this is stored in BCSS-Histopathology-Segmentation",
-             ha="center", va="center", fontsize=14)
-    fig.subplots_adjust(left=0.02, right=0.98, top=0.97, bottom=0.10, wspace=0.06, hspace=0.10)
-    files = V.save(fig, "s17/s17_qualitative_B")
-    INFO["s17_qualitative_B"] = {"files": files, "status": "TODO — predictions not stored",
-                                 "requires": "best.pt checkpoints (runs/*/best.pt, gitignored), data/BCSS_256 test tiles, ensemble_eval.py prediction export for Exp1, Exp9, Ensemble C"}
-    print("s17_qualitative_B TODO placeholder written")
+# ================================================================ s17_qualitative_B
+# NOTE: rendered by scripts/figs_s17_B.py (needs B's checkpoints + a GPU forward pass; kept as its
+# own script so this CPU-only results script stays independent of the checkpoints).
 
 
 # ================================================================ s17_qualitative_A_worst (re-rendered from A preds, headers with *)
@@ -529,8 +508,10 @@ def ap_s15_s1() -> None:
 
 if __name__ == "__main__":
     s13_bar(); s13_context(); s14_bars(); s14_forest(); s15_harmonised(); s16_hosp(); s16_confusion()
-    s17_b(); s17_a(); s18()
+    s17_a(); s18()
     ap_site_heatmap(); ap_official_s2(); ap_b_ablation(); ap_size_vs_miou(); ap_s15_s1(); ap_pilot()
     out = TAB / "figure_data_results.json"
-    out.write_text(json.dumps(INFO, indent=1, default=str))
+    prev = json.loads(out.read_text()) if out.exists() else {}
+    prev.update(INFO)
+    out.write_text(json.dumps(prev, indent=1, default=str))
     print("wrote", out)

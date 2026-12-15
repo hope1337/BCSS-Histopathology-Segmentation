@@ -102,7 +102,11 @@ Compiled by `slides_v2/scripts/make_docs.py`; every value is read from the artef
 - row-normalised confusion (diagonal = recall %): tumor 90.5, stroma 83.5, inflam 83.8, necrosis 90.5, other 67.3
 
 ### s17_qualitative_B
-- TODO — requires stored predictions (see manifest)
+- E2 TCGA-E2-A1LI: tile valid 100%, acc U-Net Exp1 55.8% / SegFormer Exp9 71.8% / Ensemble C 71.9%
+- EW TCGA-EW-A6SB: tile valid 100%, acc U-Net Exp1 39.4% / SegFormer Exp9 39.2% / Ensemble C 39.1%
+- GM TCGA-GM-A2DH: tile valid 94%, acc U-Net Exp1 58.2% / SegFormer Exp9 69.7% / Ensemble C 66.1%
+- Ensemble C weights 0.30/0.25/0.20/0.125/0.125, TTA=1
+- 3 tiles selected by B's make_qualitative_comparison.py rule; first 3 hospitals E2, EW, GM
 
 ### s17_qualitative_A_worst
 - TCGA-A8-A07O: CORE mIoU 0.120
