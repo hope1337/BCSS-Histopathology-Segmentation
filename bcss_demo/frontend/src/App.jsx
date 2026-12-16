@@ -218,10 +218,10 @@ export default function App() {
           <div className="hero-main">
             <div>
               <div className="hero-eyebrow">BCSS official test set · 45 cases · 6 unseen hospitals</div>
-              <h1>Nhìn thấy model nhận diện mô ung thư như thế nào</h1>
+              <h1>Interactive segmentation demo</h1>
               <p className="hero-lead">
-                Chọn một patch H&amp;E từ official test set, chọn model của một trong hai workstream, rồi đối chiếu
-                Input, Ground Truth, Prediction và Error Map cùng các metrics được tính trực tiếp trên ảnh đó.
+                Chọn một patch H&amp;E từ official test set và một model, rồi đối chiếu Input, Ground Truth,
+                Prediction và Error Map cùng các metrics tính trực tiếp trên ảnh đó.
               </p>
             </div>
             <div className="hero-stats">
