@@ -62,7 +62,7 @@ export default function SegmentationViewer({ result, loading, model, sample }) {
           <div className="eyebrow">Step 03 · Segmentation visualization</div>
           <h2>Ground Truth, Model Prediction &amp; Error Map</h2>
           <p className="card-sub">
-            Bốn góc nhìn đồng bộ trên cùng một patch 512 × 512. Panel Overlay cho phép bật / tắt mask và đường biên để đối chiếu với mô học thật.
+            Four synchronized views of the same 512 × 512 patch. The Overlay panel lets you toggle the mask and boundary to compare against the real histology.
           </p>
         </div>
         <div className="viewer-head-right">
@@ -83,17 +83,17 @@ export default function SegmentationViewer({ result, loading, model, sample }) {
           <SkeletonPanel label="Overlay / Error Map" icon={<IconLayers size={16} />} />
         </div>
       ) : !result ? (
-        <div className="empty-state">Chưa có kết quả inference.</div>
+        <div className="empty-state">No inference result yet.</div>
       ) : (
         <>
           <div className={`viewer-grid ${loading ? 'is-loading' : ''}`}>
             <div className="panel">
               <div className="panel-head">
                 <span className="panel-title"><IconImage size={16} /> Input Image</span>
-                <span className="panel-badge">H&amp;E gốc</span>
+                <span className="panel-badge">Original H&amp;E</span>
               </div>
               <ImageStack base={images.input} alt="Input H&E patch" />
-              <div className="panel-foot">Ảnh mô học H&amp;E ban đầu từ BCSS_512 · {sample?.institute ? `site ${sample.institute}` : ''}</div>
+              <div className="panel-foot">Original H&amp;E histology image from BCSS_512 · {sample?.institute ? `site ${sample.institute}` : ''}</div>
             </div>
 
             <div className="panel">
@@ -107,7 +107,7 @@ export default function SegmentationViewer({ result, loading, model, sample }) {
                 layers={[{ src: images.gt, opacity: 0.84, key: 'gt' }]}
                 alt="Ground truth mask"
               />
-              <div className="panel-foot">Màu annotation phủ trên H&amp;E; vùng ignore (code 0, 7, 15) để trong suốt.</div>
+              <div className="panel-foot">Annotation colors overlaid on H&amp;E; ignored regions (codes 0, 7, 15) are transparent.</div>
             </div>
 
             <div className="panel">
@@ -123,15 +123,15 @@ export default function SegmentationViewer({ result, loading, model, sample }) {
               />
               <div className="panel-foot">
                 {isWorkstreamA
-                  ? 'Mask dự đoán phủ trên H&E; màu xám = lớp “undetermined” (void), tính là FN khi chấm điểm.'
-                  : 'Mask dự đoán (argmax 5 lớp) phủ trên H&E đã làm mờ để dễ đối chiếu.'}
+                  ? 'Predicted mask over H&E; gray = “undetermined” (void) class, counted as FN in scoring.'
+                  : 'Predicted mask (5-class argmax) over a dimmed H&E for easier comparison.'}
               </div>
             </div>
 
             <div className="panel panel-interactive">
               <div className="panel-head">
                 <span className="panel-title"><IconLayers size={16} /> Overlay / Error Map</span>
-                <div className="seg-control" role="tablist" aria-label="Chế độ xem panel overlay">
+                <div className="seg-control" role="tablist" aria-label="Overlay panel view mode">
                   <button
                     type="button"
                     role="tab"
@@ -167,7 +167,7 @@ export default function SegmentationViewer({ result, loading, model, sample }) {
                     <Toggle checked={overlayOn} onChange={setOverlayOn} label="Prediction overlay" />
                     <Toggle checked={boundaryOn} onChange={setBoundaryOn} label="Boundary" />
                     <div className={`opacity-control ${!overlayOn ? 'disabled' : ''}`}>
-                      <span className="opacity-label">Độ mờ</span>
+                      <span className="opacity-label">Opacity</span>
                       <input
                         type="range"
                         min="15"
@@ -175,7 +175,7 @@ export default function SegmentationViewer({ result, loading, model, sample }) {
                         value={Math.round(opacity * 100)}
                         onChange={(e) => setOpacity(Number(e.target.value) / 100)}
                         disabled={!overlayOn}
-                        aria-label="Độ mờ overlay"
+                        aria-label="Overlay opacity"
                       />
                       <span className="opacity-val mono">{Math.round(opacity * 100)}%</span>
                     </div>
@@ -183,11 +183,11 @@ export default function SegmentationViewer({ result, loading, model, sample }) {
                   <div className="panel-foot overlay-foot">
                     {overlayOn
                       ? boundaryOn
-                        ? 'Đang xem mask dự đoán + đường biên trên ảnh H&E thật.'
-                        : 'Bật Boundary để kiểm tra đường biên dự đoán trên ảnh H&E.'
+                        ? 'Showing the predicted mask + boundary on the real H&E image.'
+                        : 'Turn on Boundary to inspect the predicted boundary on the H&E image.'
                       : boundaryOn
-                        ? 'Mask đã tắt: chỉ còn đường biên dự đoán trên ảnh H&E gốc.'
-                        : 'Mask đã tắt: đang xem ảnh H&E gốc. Bật Boundary để xem đường biên.'}
+                        ? 'Mask is off: only the predicted boundary is shown on the original H&E.'
+                        : 'Mask is off: showing the original H&E. Turn on Boundary to see the boundary.'}
                   </div>
                 </>
               ) : (
@@ -199,18 +199,18 @@ export default function SegmentationViewer({ result, loading, model, sample }) {
                     layers={[{ src: images.error, opacity: 1, key: 'error' }]}
                   />
                   <div className="error-summary">
-                    <span className="error-chip"><IconAlert size={14} /> {fmtPct(metrics?.error_rate, 1)} pixel khác GT</span>
-                    <span className="error-legend"><i /> Vùng vàng: prediction ≠ ground truth</span>
+                    <span className="error-chip"><IconAlert size={14} /> {fmtPct(metrics?.error_rate, 1)} pixels differ from GT</span>
+                    <span className="error-legend"><i /> Yellow regions: prediction ≠ ground truth</span>
                   </div>
                   <div className="panel-foot overlay-foot">
-                    Error Map tô vàng các pixel ({isWorkstreamA ? 'kể cả dự đoán void' : 'trong vùng GT hợp lệ'}) bị dự đoán sai.
+                    Error Map highlights in yellow the pixels ({isWorkstreamA ? 'including void predictions' : 'within the valid GT region'}) that were predicted incorrectly.
                   </div>
                 </>
               )}
             </div>
           </div>
           {loading && (
-            <div className="viewer-refreshing"><span className="spinner small" /> Đang chạy inference...</div>
+            <div className="viewer-refreshing"><span className="spinner small" /> Running inference...</div>
           )}
         </>
       )}

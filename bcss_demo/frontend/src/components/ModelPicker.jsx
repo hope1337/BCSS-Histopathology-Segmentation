@@ -14,7 +14,7 @@ export default function ModelPicker({ tabMeta, modelMap, selectedModel, onSelect
     <section className="card picker-card" id="model-section">
       <div className="card-head">
         <div>
-          <div className="eyebrow">Step 02 · Chọn model</div>
+          <div className="eyebrow">Step 02 · Choose model</div>
           <h2>
             {tabMeta.name} <span className="repo-pill mono">{tabMeta.repo}</span>
           </h2>
@@ -47,7 +47,7 @@ export default function ModelPicker({ tabMeta, modelMap, selectedModel, onSelect
                   {m.role_detail}
                 </span>
                 {active && (
-                  <span className="selected-check" aria-label="Đang chọn">
+                  <span className="selected-check" aria-label="Selected">
                     <IconCheck size={14} />
                   </span>
                 )}
@@ -75,7 +75,7 @@ export default function ModelPicker({ tabMeta, modelMap, selectedModel, onSelect
         })}
       </div>
       <div className="picker-note">
-        Số mIoU / mDice trên thẻ là kết quả tham chiếu trên toàn bộ official test set. Phần metrics bên dưới được tính lại trực tiếp cho riêng ảnh đang chọn.
+        The mIoU / mDice on each card is the reference result on the full official test set. The metrics below are recomputed live for the selected image only.
       </div>
     </section>
   )

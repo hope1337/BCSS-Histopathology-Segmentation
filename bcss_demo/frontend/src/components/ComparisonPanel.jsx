@@ -43,8 +43,8 @@ function CompareColumn({ res, mode, sideLabel }) {
       />
       <div className="compare-col-foot">
         {mode === 'error'
-          ? `Error map: ${fmtPct(m.error_rate, 1)} pixel khác GT`
-          : 'Ảnh H&E + mask dự đoán (55%) + đường biên'}
+          ? `Error map: ${fmtPct(m.error_rate, 1)} pixels differ from GT`
+          : 'H&E + predicted mask (55%) + boundary'}
       </div>
     </div>
   )
@@ -104,12 +104,12 @@ export default function ComparisonPanel({
       <div className="card-head">
         <div>
           <div className="eyebrow">Step 05 · Model comparison</div>
-          <h2>So sánh hai model trên cùng một ảnh</h2>
+          <h2>Compare two models on the same image</h2>
           <p className="card-sub">
-            Cùng sample, cùng ground truth, chạy inference thật cho cả hai model. Δ = Model B − Model A.
+            Same sample, same ground truth, live inference for both models. Δ = Model B − Model A.
           </p>
         </div>
-        <div className="seg-control" role="tablist" aria-label="Chế độ so sánh">
+        <div className="seg-control" role="tablist" aria-label="Comparison mode">
           <button type="button" role="tab" aria-selected={mode === 'pred'} className={mode === 'pred' ? 'active' : ''} onClick={() => setMode('pred')}>
             Prediction
           </button>
@@ -120,7 +120,7 @@ export default function ComparisonPanel({
       </div>
 
       <div className="preset-row">
-        <span className="preset-label">Gợi ý so sánh:</span>
+        <span className="preset-label">Suggested comparisons:</span>
         {meta.presets.map((p) => {
           const active = a === p.a && b === p.b
           return (
@@ -180,7 +180,7 @@ export default function ComparisonPanel({
           <CompareColumn res={resB} mode={mode} sideLabel="Model B" />
         </div>
         {loading && (
-          <div className="compare-loading"><span className="spinner small" /> Đang chạy inference cho cả hai model...</div>
+          <div className="compare-loading"><span className="spinner small" /> Running inference for both models...</div>
         )}
       </div>
 
@@ -188,7 +188,7 @@ export default function ComparisonPanel({
         <>
           <div className="compare-table-grid">
             <div className="table-card">
-              <div className="table-title">Tổng quan · ảnh hiện tại</div>
+              <div className="table-title">Overview · current image</div>
               <div className="table-scroll">
                 <table className="data-table compare-table">
                   <thead>
@@ -208,7 +208,7 @@ export default function ComparisonPanel({
                         r.kind === 'time' ? data.delta.inference_ms > 0 : (r.key === 'miou' ? data.delta.miou < 0 : r.key === 'mdice' ? data.delta.mdice < 0 : data.delta.pixel_acc < 0)
                       return (
                         <tr key={r.key}>
-                          <td>{r.label}{r.kind === 'time' && <span className="th-note">thấp hơn = tốt hơn</span>}</td>
+                          <td>{r.label}{r.kind === 'time' && <span className="th-note">lower is better</span>}</td>
                           <td className={`num strong ${win.a}`}>{r.fmt(r.a)}</td>
                           <td className={`num strong ${win.b}`}>{r.fmt(r.b)}</td>
                           <td className={`num delta ${deltaGood ? 'delta-good' : ''} ${deltaBad ? 'delta-bad' : ''}`}>{r.delta}</td>
@@ -221,7 +221,7 @@ export default function ComparisonPanel({
             </div>
 
             <div className="table-card">
-              <div className="table-title">Per-class IoU · ảnh hiện tại</div>
+              <div className="table-title">Per-class IoU · current image</div>
               <div className="table-scroll">
                 <table className="data-table compare-table">
                   <thead>
@@ -264,8 +264,8 @@ export default function ComparisonPanel({
           <div className="compare-note">
             <IconInfo size={15} />
             <span>
-              Hai model có thể khác nhau về label space gốc (Workstream A 20 lớp vs Workstream B 5 lớp) nhưng đều được quy về cùng bản đồ 5 lớp để so sánh.
-              Thời gian inference là thời gian đo thực tế cho một lần chạy trên patch này, không gồm thời gian nạp model.
+              The two models may differ in their native label space (Workstream A: 20 classes, Workstream B: 5 classes), but both are mapped to the same 5-class map for comparison.
+              Inference time is measured for one run on this patch and excludes model loading time.
             </span>
           </div>
         </>
@@ -274,7 +274,7 @@ export default function ComparisonPanel({
       {!ma && !mb && loading && (
         <div className="compare-empty-loading">
           <span className="spinner" />
-          <span>Đang chạy hai model trên ảnh {sample ? `#${sample.institute}` : ''}...</span>
+          <span>Running both models on image {sample ? `#${sample.institute}` : ''}...</span>
         </div>
       )}
     </section>
