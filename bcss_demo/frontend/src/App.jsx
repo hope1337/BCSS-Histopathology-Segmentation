@@ -25,9 +25,9 @@ function postJSON(url, body) {
 
 function BootScreen({ health, meta, samples, slow, bootError }) {
   const steps = [
-    { label: 'Kết nối FastAPI backend', done: !!meta && !!samples, active: !meta || !samples },
-    { label: 'Nạp checkpoint Workstream A + B', done: health.ready, active: !!meta && !!samples && !health.ready && health.status !== 'error' },
-    { label: 'Warm-up CUDA & sẵn sàng inference', done: health.ready, active: false },
+    { label: 'Connect to FastAPI backend', done: !!meta && !!samples, active: !meta || !samples },
+    { label: 'Load Workstream A + B checkpoints', done: health.ready, active: !!meta && !!samples && !health.ready && health.status !== 'error' },
+    { label: 'Warm up CUDA and get ready for inference', done: health.ready, active: false },
   ]
   const isError = health.status === 'error' || !!bootError
   return (
@@ -35,9 +35,9 @@ function BootScreen({ health, meta, samples, slow, bootError }) {
       <div className="boot-card">
         <div className="boot-logo"><IconFlask size={30} /></div>
         <div className="boot-eyebrow">BCSS Segmentation Studio</div>
-        <h1>Đang chuẩn bị phòng demo</h1>
+        <h1>Preparing the demo</h1>
         <p className="boot-sub">
-          Hệ thống đang nạp checkpoint thật của cả hai workstream và warm-up GPU. Lần khởi động đầu tiên mất khoảng 20 giây.
+          The system is loading the real checkpoints of both workstreams and warming up the GPU. The first start takes about 20 seconds.
         </p>
         <div className="boot-steps">
           {steps.map((s, i) => (
@@ -53,14 +53,14 @@ function BootScreen({ health, meta, samples, slow, bootError }) {
           <div className="boot-error">
             <IconAlert size={16} />
             <div>
-              <b>Không khởi động được backend.</b>
-              <div>{bootError || health.error || 'Kiểm tra cửa sổ chạy FastAPI.'}</div>
+              <b>The backend could not start.</b>
+              <div>{bootError || health.error || 'Check the window running FastAPI.'}</div>
             </div>
           </div>
         )}
         {!isError && slow && (
           <div className="boot-slow">
-            Đang mất nhiều thời gian hơn dự kiến. Hãy chắc chắn backend đang chạy bằng <code>start_demo.bat</code> hoặc
+            This is taking longer than expected. Make sure the backend is running via <code>start_demo.bat</code> or
             <code> uvicorn app:app --port 8000</code>.
           </div>
         )}
@@ -96,7 +96,7 @@ export default function App() {
         setSamples(s)
       })
       .catch((e) => {
-        if (alive) setBootError(`Không gọi được API: ${e.message}`)
+        if (alive) setBootError(`Could not call the API: ${e.message}`)
       })
     return () => { alive = false }
   }, [])
@@ -112,7 +112,7 @@ export default function App() {
         setHealth(h)
         if (h.ready) return
       } catch (e) {
-        if (!stop && first) setBootError(`Không kết nối được backend: ${e.message}`)
+        if (!stop && first) setBootError(`Could not connect to the backend: ${e.message}`)
       }
       first = false
       if (!stop) timer = setTimeout(poll, 700)
@@ -189,7 +189,7 @@ export default function App() {
         meta={meta}
         samples={samples}
         slow={false}
-        bootError={samples?.error || 'demo_samples.json chưa có dữ liệu. Hãy chạy prepare_samples.py.'}
+        bootError={samples?.error || 'demo_samples.json has no data. Run prepare_samples.py.'}
       />
     )
   }
@@ -220,8 +220,8 @@ export default function App() {
               <div className="hero-eyebrow">BCSS official test set · 45 cases · 6 unseen hospitals</div>
               <h1>Interactive segmentation demo</h1>
               <p className="hero-lead">
-                Chọn một patch H&amp;E từ official test set và một model, rồi đối chiếu Input, Ground Truth,
-                Prediction và Error Map cùng các metrics tính trực tiếp trên ảnh đó.
+                Pick an H&amp;E patch from the official test set and a model, then compare Input, Ground Truth,
+                Prediction and Error Map, with metrics computed live on that image.
               </p>
             </div>
             <div className="hero-stats">
@@ -232,7 +232,7 @@ export default function App() {
             </div>
           </div>
 
-          <div className="tab-row" role="tablist" aria-label="Chọn workstream">
+          <div className="tab-row" role="tablist" aria-label="Select workstream">
             {['A', 'B'].map((id) => {
               const t = meta.tabs[id]
               const active = tab === id
@@ -270,7 +270,7 @@ export default function App() {
         />
 
         {single.error && !freshSingle && (
-          <div className="error-box"><IconAlert size={16} /> Inference lỗi: {single.error}</div>
+          <div className="error-box"><IconAlert size={16} /> Inference error: {single.error}</div>
         )}
 
         <SegmentationViewer
@@ -301,10 +301,10 @@ export default function App() {
 
       <footer className="footer">
         <div>
-          <b>BCSS Segmentation Studio</b> · FastAPI backend + React/Vite frontend · inference thật trên checkpoint của cả hai workstream.
+          <b>BCSS Segmentation Studio</b> · FastAPI backend + React/Vite frontend · live inference on the checkpoints of both workstreams.
         </div>
         <div className="footer-sub">
-          Tham chiếu số liệu: BCSS_Combined_Study_Report.md · Test set: BCSS_512/val_512 (2,280 patch hợp lệ, 45 case, 6 site E2, EW, GM, LL, OL, S3).
+          Reference figures: BCSS_Combined_Study_Report.md · Test set: BCSS_512/val_512 (2,280 valid patches, 45 cases, 6 sites E2, EW, GM, LL, OL, S3).
         </div>
       </footer>
     </div>

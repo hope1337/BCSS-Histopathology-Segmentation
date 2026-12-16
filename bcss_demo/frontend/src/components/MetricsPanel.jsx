@@ -18,7 +18,7 @@ function ClassBars({ perClass }) {
   return (
     <div className="class-bars">
       <div className="bars-head">
-        <span>Per-class · ảnh hiện tại</span>
+        <span>Per-class · current image</span>
         <div className="bars-legend">
           <span><i style={{ background: '#0f766e' }} /> IoU</span>
           <span><i style={{ background: '#6366f1' }} /> Dice</span>
@@ -46,7 +46,7 @@ function ClassBars({ perClass }) {
                 </div>
               </div>
             ) : (
-              <div className="bar-absent">Không có lớp này trong ground truth của ảnh</div>
+              <div className="bar-absent">This class is not in the ground truth of this image</div>
             )}
           </div>
         )
@@ -81,9 +81,9 @@ export default function MetricsPanel({ result, loading, model }) {
       <div className="card-head">
         <div>
           <div className="eyebrow">Step 04 · Performance metrics</div>
-          <h2>Đánh giá trên chính ảnh đang chọn</h2>
+          <h2>Evaluation on the selected image</h2>
           <p className="card-sub">
-            Các chỉ số dưới đây được tính trực tiếp từ prediction của ảnh này. Macro average trên các lớp có xuất hiện trong ground truth của patch.
+            The metrics below are computed directly from this image's prediction. Macro average over the classes present in the patch's ground truth.
           </p>
         </div>
         {model && (
@@ -96,35 +96,35 @@ export default function MetricsPanel({ result, loading, model }) {
       {!m && loading ? (
         <MetricsSkeleton />
       ) : !m ? (
-        <div className="empty-state">Chưa có metrics.</div>
+        <div className="empty-state">No metrics yet.</div>
       ) : (
         <>
           <div className="stat-grid">
             <StatCard
               label="Mean IoU"
               value={fmtPct(m.miou, 2)}
-              sub={`Macro trên ${m.n_present_classes}/5 lớp có trong ảnh`}
+              sub={`Macro over ${m.n_present_classes}/5 classes in image`}
               tone="teal"
               icon={<IconChart size={18} />}
             />
             <StatCard
               label="Mean Dice"
               value={fmtPct(m.mdice, 2)}
-              sub="Trung bình Dice theo lớp"
+              sub="Mean Dice over classes"
               tone="indigo"
               icon={<IconSpark size={17} />}
             />
             <StatCard
               label="Pixel Accuracy"
               value={fmtPct(m.pixel_acc, 2)}
-              sub={`${m.valid_px.toLocaleString('vi-VN')} pixel hợp lệ`}
+              sub={`${m.valid_px.toLocaleString('en-US')} valid pixels`}
               tone="emerald"
               icon={<IconChart size={18} />}
             />
             <StatCard
               label="Inference Time"
               value={fmtMs(result.inference_ms)}
-              sub="Đo thực tế cho ảnh này · GPU"
+              sub="Measured for this image · GPU"
               tone="amber"
               icon={<IconClock size={18} />}
             />
@@ -133,16 +133,16 @@ export default function MetricsPanel({ result, loading, model }) {
           <div className="metrics-note">
             <IconInfo size={15} />
             <span>
-              Đây là kết quả per-image, không phải điểm tổng hợp của test set.
+              This is a per-image result, not the aggregate test-set score.
               {model?.workstream === 'A' && m.void_pct > 0.0001 && (
-                <> Dự đoán lớp “undetermined” chiếm <b>{fmtPct(m.void_pct / 100, 2)}</b> pixel và được tính là false negative.</>
+                <> Predictions of the “undetermined” class make up <b>{fmtPct(m.void_pct / 100, 2)}</b> of pixels and count as false negatives.</>
               )}
             </span>
           </div>
 
           <div className="metrics-grid">
             <div className="table-card">
-              <div className="table-title">Per-class metrics · ảnh hiện tại</div>
+              <div className="table-title">Per-class metrics · current image</div>
               <div className="table-scroll">
                 <table className="data-table">
                   <thead>
@@ -165,7 +165,6 @@ export default function MetricsPanel({ result, loading, model }) {
                             <span className="class-cell">
                               <i className="class-dot" style={{ background: c.color }} />
                               <span>{c.label}</span>
-                              <span className="class-vi">{c.vi}</span>
                             </span>
                           </td>
                           <td className="num strong">{present ? fmtPct(row.iou, 1) : '-'}</td>
@@ -180,7 +179,7 @@ export default function MetricsPanel({ result, loading, model }) {
                 </table>
               </div>
               {m.n_present_classes < 5 && (
-                <div className="table-foot">Lớp “-” không xuất hiện trong GT của patch này nên không được đưa vào macro average.</div>
+                <div className="table-foot">A class shown as “-” is absent from this patch's GT and is excluded from the macro average.</div>
               )}
             </div>
 
@@ -191,7 +190,7 @@ export default function MetricsPanel({ result, loading, model }) {
 
           {m.top_confusions?.length > 0 && (
             <div className="confusion-strip">
-              <div className="confusion-title"><IconInfo size={15} /> Nhầm lẫn nổi bật trên ảnh này (% tổng pixel hợp lệ)</div>
+              <div className="confusion-title"><IconInfo size={15} /> Top confusions on this image (% of valid pixels)</div>
               <div className="confusion-chips">
                 {m.top_confusions.slice(0, 4).map((c, i) => (
                   <span className="confusion-chip" key={i}>
@@ -208,7 +207,7 @@ export default function MetricsPanel({ result, loading, model }) {
       {ref && (
         <div className="reference-box">
           <div className="reference-head">
-            <span className="ref-tag">Reference · toàn bộ test set</span>
+            <span className="ref-tag">Reference · full test set</span>
             <span className="ref-scope">{ref.scope} · {ref.protocol}</span>
           </div>
           <div className="reference-main">
@@ -230,7 +229,7 @@ export default function MetricsPanel({ result, loading, model }) {
             </div>
           </div>
           <div className="reference-note">
-            Khối này là số công bố của model trên toàn bộ official test set, đặt riêng để đối chiếu và không dùng làm kết quả của ảnh đang xem.
+            This block shows the model's published score on the full official test set. It is shown for reference and is not the result for the image being viewed.
           </div>
         </div>
       )}

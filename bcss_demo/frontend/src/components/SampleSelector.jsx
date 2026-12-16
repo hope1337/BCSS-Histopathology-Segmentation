@@ -6,7 +6,7 @@ function TissueBar({ pcts }) {
   const segments = CLASS_META.map((c) => ({ ...c, value: pcts?.[c.key] || 0 })).filter((s) => s.value > 0.0005)
   if (!segments.length) return null
   return (
-    <div className="tissue-bar" aria-label="Tỷ lệ mô trong ground truth">
+    <div className="tissue-bar" aria-label="Tissue share in ground truth">
       {segments.map((s) => (
         <div
           key={s.key}
@@ -46,10 +46,10 @@ export default function SampleSelector({ data, index, onChange }) {
     <section className="card selector-card" id="sample-section">
       <div className="card-head">
         <div>
-          <div className="eyebrow">Step 01 · Dữ liệu test</div>
-          <h2>Chọn ảnh từ official test set</h2>
+          <div className="eyebrow">Step 01 · Test data</div>
+          <h2>Choose an image from the official test set</h2>
           <p className="card-sub">
-            {goodCount} mẫu tốt xếp phía trên (xanh), {hardCount} mẫu khó xếp ở cuối (cam). Kéo thanh trượt để xem từng patch.
+            {goodCount} good samples first (green), {hardCount} hard samples last (orange). Drag the slider to browse patches.
           </p>
         </div>
         <div className="sample-counter">
@@ -68,11 +68,11 @@ export default function SampleSelector({ data, index, onChange }) {
                 : `Good example ${String((sample?.good_index || index + 1)).padStart(2, '0')}`}
             </span>
             {sample?.tissue_tag && <span className="chip chip-soft">{sample.tissue_tag}</span>}
-            <span className="slider-hint">Official test · 6 bệnh viện chưa thấy khi huấn luyện</span>
+            <span className="slider-hint">Official test · 6 hospitals unseen during training</span>
           </div>
 
           <div className="slider-row">
-            <button type="button" className="icon-btn" onClick={() => go(index - 1)} disabled={index <= 0} aria-label="Mẫu trước">
+            <button type="button" className="icon-btn" onClick={() => go(index - 1)} disabled={index <= 0} aria-label="Previous sample">
               <IconChevron dir="left" />
             </button>
             <div className="range-wrap" style={{ '--good-pct': `${goodPct}%` }}>
@@ -87,11 +87,11 @@ export default function SampleSelector({ data, index, onChange }) {
                 step="1"
                 value={index}
                 onChange={(e) => onChange(Number(e.target.value))}
-                aria-label="Chọn sample test"
+                aria-label="Select test sample"
                 className="range-input"
               />
             </div>
-            <button type="button" className="icon-btn" onClick={() => go(index + 1)} disabled={index >= total - 1} aria-label="Mẫu sau">
+            <button type="button" className="icon-btn" onClick={() => go(index + 1)} disabled={index >= total - 1} aria-label="Next sample">
               <IconChevron dir="right" />
             </button>
           </div>
@@ -105,8 +105,8 @@ export default function SampleSelector({ data, index, onChange }) {
           </div>
 
           <div className="slider-actions">
-            <button type="button" className="link-btn" onClick={() => go(0)}>Mẫu tốt đầu tiên</button>
-            <button type="button" className="link-btn hard-link" onClick={() => go(hardStartIndex)}>Tới {hardCount} mẫu khó</button>
+            <button type="button" className="link-btn" onClick={() => go(0)}>First good sample</button>
+            <button type="button" className="link-btn hard-link" onClick={() => go(hardStartIndex)}>Jump to {hardCount} hard samples</button>
             {sample?.reason && <span className="sample-reason">{sample.reason}</span>}
           </div>
         </div>
@@ -114,7 +114,7 @@ export default function SampleSelector({ data, index, onChange }) {
         <div className="sample-info-panel">
           <div className="info-grid">
             <div className="info-item">
-              <span className="info-k">Bệnh viện / site</span>
+              <span className="info-k">Hospital / site</span>
               <span className="info-v mono">{sample?.institute || '-'}</span>
             </div>
             <div className="info-item">
@@ -122,7 +122,7 @@ export default function SampleSelector({ data, index, onChange }) {
               <span className="info-v mono small" title={sample?.slide_id}>{sample?.slide_id || '-'}</span>
             </div>
             <div className="info-item">
-              <span className="info-k">Vùng mô hợp lệ</span>
+              <span className="info-k">Valid tissue area</span>
               <span className="info-v">{sample ? fmtPct(sample.valid_ratio, 1) : '-'}</span>
             </div>
             <div className="info-item">
@@ -133,7 +133,7 @@ export default function SampleSelector({ data, index, onChange }) {
 
           <div className="tissue-block">
             <div className="tissue-head">
-              <span className="info-k">Thành phần ground truth</span>
+              <span className="info-k">Ground-truth composition</span>
               <span className="tissue-dominant">
                 {tissueSummary[0] ? `${tissueSummary[0].label} ${fmtPct(tissueSummary[0].value, 0)}` : ''}
               </span>

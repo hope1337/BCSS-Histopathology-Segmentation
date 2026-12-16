@@ -1,9 +1,9 @@
 export const CLASS_META = [
-  { key: 'tumor', label: 'Tumor', vi: 'Ung thư', color: '#dc2626', soft: '#fee2e2' },
-  { key: 'stroma', label: 'Stroma', vi: 'Mô đệm', color: '#10b981', soft: '#d1fae5' },
-  { key: 'inflammatory', label: 'Inflammatory', vi: 'Viêm', color: '#2563eb', soft: '#dbeafe' },
-  { key: 'necrosis', label: 'Necrosis', vi: 'Hoại tử', color: '#f59e0b', soft: '#fef3c7' },
-  { key: 'other', label: 'Other', vi: 'Khác', color: '#ec4899', soft: '#fce7f3' },
+  { key: 'tumor', label: 'Tumor', color: '#dc2626', soft: '#fee2e2' },
+  { key: 'stroma', label: 'Stroma', color: '#10b981', soft: '#d1fae5' },
+  { key: 'inflammatory', label: 'Inflammatory', color: '#2563eb', soft: '#dbeafe' },
+  { key: 'necrosis', label: 'Necrosis', color: '#f59e0b', soft: '#fef3c7' },
+  { key: 'other', label: 'Other', color: '#ec4899', soft: '#fce7f3' },
 ]
 
 export const VOID_META = { color: '#6b7280', label: 'Undetermined (void)' }

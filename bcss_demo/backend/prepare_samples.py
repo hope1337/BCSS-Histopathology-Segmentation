@@ -143,7 +143,7 @@ def main():
         ordered = sorted(((k, r["gt_pcts"].get(k, 0.0)) for k in CLASS_KEYS), key=lambda kv: -kv[1])
         tag = tissue_tag(r["gt_pcts"])
         reason = (
-            f"Ensemble C đạt {r['ens']*100:.1f}% mIoU trên patch này; "
+            f"Ensemble C reaches {r['ens']*100:.1f}% mIoU on this patch; "
             f"{CLASS_LABELS[ordered[0][0]]} {ordered[0][1]*100:.0f}%"
             + (f", {CLASS_LABELS[ordered[1][0]]} {ordered[1][1]*100:.0f}%." if ordered[1][1] >= 0.05 else ".")
         )
@@ -171,9 +171,9 @@ def main():
         ordered = sorted(((k, r["gt_pcts"].get(k, 0.0)) for k in CLASS_KEYS), key=lambda kv: -kv[1])
         tag = tissue_tag(r["gt_pcts"])
         reason = (
-            f"Ca khó: Ensemble C chỉ đạt {r['ens']*100:.1f}% mIoU; "
+            f"Hard case: Ensemble C reaches only {r['ens']*100:.1f}% mIoU; "
             f"{CLASS_LABELS[ordered[0][0]]} {ordered[0][1]*100:.0f}%"
-            + (f" và {CLASS_LABELS[ordered[1][0]]} {ordered[1][1]*100:.0f}% dễ bị nhầm." if ordered[1][1] >= 0.05 else ".")
+            + (f" and {CLASS_LABELS[ordered[1][0]]} {ordered[1][1]*100:.0f}% are easily confused." if ordered[1][1] >= 0.05 else ".")
         )
         out.append({
             "id": f"s{len(out)+1:02d}",
