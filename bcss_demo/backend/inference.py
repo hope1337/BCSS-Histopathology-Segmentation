@@ -18,26 +18,25 @@ import torch
 import torch.nn.functional as F
 from PIL import Image
 
-from model_defs import build_a_model, build_b_model
+from model_defs import build_b_model
 
 DEMO_ROOT = Path(__file__).resolve().parents[2]
 
 
 def _resolve_archive_root() -> Path:
-    """Works both for archive/bcss_demo and archive/BCSS-Histopathology-Segmentation/bcss_demo."""
+    """Find the folder that contains BCSS_512 (env BCSS_ARCHIVE_ROOT, repo root, or its parent)."""
     candidates = []
     env_root = os.environ.get("BCSS_ARCHIVE_ROOT")
     if env_root:
         candidates.append(Path(env_root))
     candidates.extend([DEMO_ROOT, DEMO_ROOT.parent])
     for cand in candidates:
-        if (cand / "BCSS_512").exists() and (cand / "bcss_study").exists():
+        if (cand / "BCSS_512").exists():
             return cand
     return DEMO_ROOT
 
 
 ROOT = _resolve_archive_root()
-A_RUNS = ROOT / "bcss_study" / "outputs" / "v2" / "runs"
 B_REPO = ROOT / "BCSS-Histopathology-Segmentation"
 if not (B_REPO / "runs").exists() and (ROOT / "runs").exists() and (ROOT / "src").exists():
     B_REPO = ROOT
@@ -62,43 +61,14 @@ CLASS_COLORS = {
     2: (37, 99, 235),     # Inflammatory
     3: (245, 158, 11),    # Necrosis
     4: (236, 72, 153),    # Other tissue
-    5: (107, 114, 128),   # Void / undetermined prediction (WS-A only)
 }
 ERROR_COLOR = (255, 214, 10)
 BOUNDARY_COLOR = (255, 255, 255)
 IGNORE = 255
 
-# Raw BCSS code -> 5-class map (Workstream B label convention, ignore = 255)
+# Raw BCSS code -> 5-class map (Amgad convention, ignore = 255)
 LUT_5CLS = np.array(
     [255, 0, 1, 2, 3, 4, 4, 255, 4, 4, 2, 2, 4, 4, 4, 255, 4, 4, 4, 0, 0, 4],
-    dtype=np.uint8,
-)
-
-# Workstream A 20-class index -> Workstream B 5-class map.
-# 255 means the fully-ignored tradeoff class (undetermined -> ignore in GT, counted as FN).
-A_20_TO_5 = np.array(
-    [
-        0,  # tumor
-        1,  # stroma
-        2,  # lymphocytic_infiltrate
-        3,  # necrosis_or_debris
-        4,  # glandular_secretions
-        4,  # blood
-        4,  # metaplasia_NOS
-        4,  # fat
-        2,  # plasma_cells
-        2,  # other_immune_infiltrate
-        4,  # mucoid_material
-        4,  # normal_acinus_or_duct
-        4,  # lymphatics
-        5,  # undetermined  (void prediction -> FN for the GT class)
-        4,  # nerve
-        4,  # skin_adnexa
-        4,  # blood_vessel
-        0,  # angioinvasion
-        0,  # dcis
-        4,  # other
-    ],
     dtype=np.uint8,
 )
 
@@ -109,70 +79,12 @@ IMAGENET_STD = np.array([0.229, 0.224, 0.225], dtype=np.float32)
 # Model catalogue
 # ---------------------------------------------------------------------------
 MODELS = {
-    "unet_r34_a": {
-        "id": "unet_r34_a",
-        "name": "U-Net R34",
-        "label_short": "U-Net R34",
-        "workstream": "A",
-        "role": "Baseline",
-        "role_detail": "Baseline · Workstream A",
-        "description": "U-Net + ResNet34 encoder, fully fine-tuned. The controlled baseline of Workstream A (weighted CE + Dice, 384 crops, 2,500 steps).",
-        "params_m": 24.44,
-        "context": "512 x 512",
-        "reference": {
-            "miou": 0.1683,
-            "mdice": 0.2550,
-            "std_miou": 0.076,
-            "per_class_iou": {"tumor": 0.183, "stroma": 0.463, "inflammatory": 0.038, "necrosis": 0.083, "other": 0.074},
-            "scope": "Official test, S2, 3-seed mean (demo checkpoint: seed 0)",
-            "protocol": "Scored in the harmonised 5-class map on 2,280 patches",
-        },
-    },
-    "segformer_b2": {
-        "id": "segformer_b2",
-        "name": "SegFormer-B2",
-        "label_short": "SegFormer-B2",
-        "workstream": "A",
-        "role": "Best model · Workstream A",
-        "role_detail": "Best model · Workstream A",
-        "description": "SegFormer MiT-B2 fully fine-tuned on 20 classes (1,500 steps, 384 crops). Best arm of Workstream A under cross-site and official evaluation.",
-        "params_m": 27.36,
-        "context": "512 x 512",
-        "reference": {
-            "miou": 0.6222,
-            "mdice": 0.7613,
-            "std_miou": 0.025,
-            "per_class_iou": {"tumor": 0.735, "stroma": 0.681, "inflammatory": 0.638, "necrosis": 0.627, "other": 0.431},
-            "scope": "Official test, S2, 3-seed mean (demo checkpoint: seed 0)",
-            "protocol": "Scored in the harmonised 5-class map on 2,280 patches",
-        },
-    },
-    "pfm_adapter": {
-        "id": "pfm_adapter",
-        "name": "PFM-Adapter",
-        "label_short": "PFM-Adapter",
-        "workstream": "A",
-        "role": "Foundation model adaptation",
-        "role_detail": "Foundation model adaptation · Workstream A",
-        "description": "Frozen Phikon ViT-B/16 pathology foundation model with a trainable CNN adapter branch and progressive decoder (only 6.45 M trainable params).",
-        "params_m": 92.84,
-        "context": "512 x 512",
-        "reference": {
-            "miou": 0.3280,
-            "mdice": 0.4460,
-            "std_miou": 0.068,
-            "per_class_iou": {"tumor": 0.570, "stroma": 0.573, "inflammatory": 0.034, "necrosis": 0.181, "other": 0.283},
-            "scope": "Official test, S2, 3-seed mean (demo checkpoint: seed 0)",
-            "protocol": "Scored in the harmonised 5-class map on 2,280 patches",
-        },
-    },
     "unet_r34_b": {
         "id": "unet_r34_b",
         "name": "U-Net R34",
         "label_short": "U-Net R34",
-        "workstream": "B",
         "role": "Baseline",
-        "role_detail": "Baseline · Workstream B",
+        "role_detail": "Baseline",
         "description": "U-Net + ResNet34 baseline (Exp 1: plain CE + D4 flips, 256 context, 24.4 M params) on the leak-free BCSS_256 benchmark.",
         "params_m": 24.44,
         "context": "256 tiles",
@@ -189,9 +101,8 @@ MODELS = {
         "id": "segformer_b3",
         "name": "SegFormer MiT-B3",
         "label_short": "SegFormer MiT-B3",
-        "workstream": "B",
-        "role": "Best single model · Workstream B",
-        "role_detail": "Best single model · Workstream B",
+        "role": "Best single model",
+        "role_detail": "Best single model",
         "description": "SegFormer MiT-B3 @ 512 context with weighted CE + Batch Dice + Lovasz-Softmax, EMA and HED stain jitter (Exp 9: 44.6 M params).",
         "params_m": 44.6,
         "context": "512 context",
@@ -208,9 +119,8 @@ MODELS = {
         "id": "ensemble_c",
         "name": "Ensemble C",
         "label_short": "Ensemble C",
-        "workstream": "B",
-        "role": "Best overall · Workstream B",
-        "role_detail": "Best overall result · Workstream B",
+        "role": "Best overall",
+        "role_detail": "Best overall result",
         "description": "Five-model, multi-scale ensemble (256 + 512): SegFormer-B4, SegFormer-B3 + Lovasz, UPerNet ConvNeXt-B + Lovasz, SegFormer-B3 @256 and U-Net++ ConvNeXt-S @256. Probability averaging.",
         "params_m": 284.9,
         "context": "256 + 512",
@@ -224,7 +134,7 @@ MODELS = {
         },
     },
 }
-MODEL_ORDER = ["unet_r34_a", "segformer_b2", "pfm_adapter", "unet_r34_b", "segformer_b3", "ensemble_c"]
+MODEL_ORDER = ["unet_r34_b", "segformer_b3", "ensemble_c"]
 
 ENSEMBLE_C_SPEC = [
     ("exp10_ctx512_segformer_b4", 0.30, 512, "segformer", "mit_b4"),
@@ -261,7 +171,7 @@ def load_image(filename: str) -> np.ndarray:
 # Metrics
 # ---------------------------------------------------------------------------
 def compute_metrics(gt5: np.ndarray, pred5: np.ndarray) -> dict:
-    """Per-image 5-class IoU/Dice with a void column for WS-A 'undetermined' predictions."""
+    """Per-image 5-class IoU/Dice (the confusion matrix keeps a spare void column that stays empty)."""
     valid = gt5 != IGNORE
     n_valid = int(valid.sum())
     if n_valid == 0:
@@ -401,19 +311,7 @@ class ModelManager:
             return
         t0 = time.perf_counter()
         if verbose:
-            print("[demo] Loading Workstream A checkpoints...", flush=True)
-        for key, arm, run in [
-            ("a_unet", "unet_r34", "T0.2_unet_r34_S2f0_s0"),
-            ("a_segformer", "segformer_b2", "T0.2_segformer_b2_S2f0_s0"),
-            ("a_pfm", "pfm_adapter", "T0.2_pfm_adapter_S2f0_s0"),
-        ]:
-            ck = self._load_ckpt(A_RUNS / run / "final.pt")
-            model = build_a_model(arm, 20)
-            model.load_state_dict(ck["model"], strict=True)
-            self._add(key, model)
-
-        if verbose:
-            print("[demo] Loading Workstream B checkpoints...", flush=True)
+            print("[demo] Loading checkpoints...", flush=True)
         b_specs = [
             ("b_unet", "exp1_baseline_unet_r34_ce", "unet", "resnet34"),
             ("b_exp9", "exp9_ctx512_segformer_b3_lovasz", "segformer", "mit_b3"),
@@ -435,24 +333,12 @@ class ModelManager:
 
     # -- low-level forward helpers (batch capable) --------------------------
     @torch.inference_mode()
-    def _fwd_a_logits(self, key: str, x: torch.Tensor) -> torch.Tensor:
-        with torch.amp.autocast("cuda", dtype=self.amp_dtype, enabled=self.device.type == "cuda"):
-            return self._models[key](x)
-
-    @torch.inference_mode()
     def fwd_b_logits(self, key: str, x: torch.Tensor) -> torch.Tensor:
         with torch.amp.autocast("cuda", dtype=self.amp_dtype, enabled=self.device.type == "cuda"):
             out = self._models[key](x)
             if out.shape[-2:] != x.shape[-2:]:
                 out = F.interpolate(out, size=x.shape[-2:], mode="bilinear", align_corners=False)
             return out
-
-    def a_mask(self, key: str, x: torch.Tensor) -> np.ndarray:
-        logits = self._fwd_a_logits(key, x).float()
-        if logits.shape[-2:] != x.shape[-2:]:
-            logits = F.interpolate(logits, size=x.shape[-2:], mode="bilinear", align_corners=False)
-        idx20 = logits.argmax(1).cpu().numpy()
-        return A_20_TO_5[idx20]
 
     def b_256_probs(self, key: str, tiles: torch.Tensor) -> torch.Tensor:
         """tiles: (B*4, 3, 256, 256) -> probabilities (B, 5, 256, 256, 4) before folding."""
@@ -500,12 +386,6 @@ class ModelManager:
 
     def predict_batch(self, model_id: str, x: torch.Tensor) -> np.ndarray:
         """Return uint8 predicted 5-class mask(s) (B, 512, 512) for one model id."""
-        if model_id == "unet_r34_a":
-            return self.a_mask("a_unet", x)
-        if model_id == "segformer_b2":
-            return self.a_mask("a_segformer", x)
-        if model_id == "pfm_adapter":
-            return self.a_mask("a_pfm", x)
         if model_id == "unet_r34_b":
             tiles = self.make_tiles(x)
             prob = F.softmax(self.fwd_b_logits("b_unet", tiles).float(), dim=1)

@@ -9,26 +9,29 @@ function roleTone(model) {
   return 'slate'
 }
 
-export default function ModelPicker({ tabMeta, modelMap, selectedModel, onSelect }) {
+const CHIPS = ['5-class native', '0% patient leakage', 'Official 6-hospital test']
+
+export default function ModelPicker({ models, modelMap, selectedModel, onSelect }) {
   return (
     <section className="card picker-card" id="model-section">
       <div className="card-head">
         <div>
-          <div className="eyebrow">Step 02 · Choose model</div>
-          <h2>
-            {tabMeta.name} <span className="repo-pill mono">{tabMeta.repo}</span>
-          </h2>
-          <p className="card-sub">{tabMeta.description}</p>
+          <div className="eyebrow">Stage 2 · Choose model</div>
+          <h2>Leak-free 5-class benchmark</h2>
+          <p className="card-sub">
+            Hospital-level split on BCSS_256 (Tumor, Stroma, Inflammatory, Necrosis, Other), with systematic
+            ablation of loss, context, augmentation and ensembling.
+          </p>
         </div>
         <div className="chip-row">
-          {tabMeta.chips.map((c) => (
+          {CHIPS.map((c) => (
             <span className="chip" key={c}>{c}</span>
           ))}
         </div>
       </div>
 
       <div className="model-grid">
-        {tabMeta.models.map((mid) => {
+        {models.map((mid) => {
           const m = modelMap[mid]
           if (!m) return null
           const active = selectedModel === mid

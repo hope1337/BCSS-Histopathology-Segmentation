@@ -85,7 +85,6 @@ def _public_model(mid: str) -> dict:
         "id": m["id"],
         "name": m["name"],
         "label_short": m["label_short"],
-        "workstream": m["workstream"],
         "role": m["role"],
         "role_detail": m["role_detail"],
         "description": m["description"],
@@ -109,44 +108,14 @@ def health():
 
 @app.get("/api/models")
 def models():
-    tabs = {
-        "A": {
-            "id": "A",
-            "name": "Workstream A",
-            "headline": "Frozen PFM vs full fine-tuning",
-            "repo": "bcss_study",
-            "tagline": "20-class protocol on BCSS_512 with cross-site evaluation",
-            "description": (
-                "Pre-registered 20-class study on BCSS_512 (12 CORE classes) with cross-site 5-fold CV "
-                "and official S2 evaluation. Demo scores use the harmonised 5-class map from the combined report."
-            ),
-            "chips": ["20-class protocol", "Cross-site CV", "3 seeds on official test"],
-            "models": ["unet_r34_a", "segformer_b2", "pfm_adapter"],
-        },
-        "B": {
-            "id": "B",
-            "name": "Workstream B",
-            "headline": "Leak-free 5-class benchmark",
-            "repo": "BCSS-Histopathology-Segmentation",
-            "tagline": "Hospital-level split, ablation and multi-scale ensembling",
-            "description": (
-                "Hospital-level split on BCSS_256 (5 classes: Tumor, Stroma, Inflammatory, Necrosis, Other), "
-                "systematic ablation of loss, context, augmentation and ensembling."
-            ),
-            "chips": ["5-class native", "0% patient leakage", "Official 6-hospital test"],
-            "models": ["unet_r34_b", "segformer_b3", "ensemble_c"],
-        },
-    }
     return {
         "models": [_public_model(mid) for mid in MODEL_ORDER],
         "model_map": {mid: _public_model(mid) for mid in MODEL_ORDER},
-        "tabs": tabs,
         "classes": [{"key": k, "label": {"tumor": "Tumor", "stroma": "Stroma", "inflammatory": "Inflammatory", "necrosis": "Necrosis", "other": "Other"}[k]} for k in CLASS_KEYS],
         "presets": [
-            {"label": "U-Net R34 (B) vs SegFormer-B2", "a": "unet_r34_b", "b": "segformer_b2"},
-            {"label": "SegFormer-B2 vs PFM-Adapter", "a": "segformer_b2", "b": "pfm_adapter"},
-            {"label": "U-Net R34 (B) vs Ensemble C", "a": "unet_r34_b", "b": "ensemble_c"},
-            {"label": "U-Net R34 (A) vs SegFormer-B2", "a": "unet_r34_a", "b": "segformer_b2"},
+            {"label": "U-Net R34 vs SegFormer MiT-B3", "a": "unet_r34_b", "b": "segformer_b3"},
+            {"label": "U-Net R34 vs Ensemble C", "a": "unet_r34_b", "b": "ensemble_c"},
+            {"label": "SegFormer MiT-B3 vs Ensemble C", "a": "segformer_b3", "b": "ensemble_c"},
         ],
     }
 
@@ -177,6 +146,32 @@ def sample_image(sample_id: str):
     if not path.exists():
         raise HTTPException(status_code=404, detail="Image missing on disk")
     return FileResponse(path, media_type="image/png", headers={"Cache-Control": "public, max-age=86400"})
+
+
+thumb_cache: dict[str, bytes] = {}
+
+
+@app.get("/api/samples/{sample_id}/thumb")
+def sample_thumb(sample_id: str):
+    """Small JPEG for the image grid (the full 512 px PNG is only used for the preview)."""
+    with cache_lock:
+        data = thumb_cache.get(sample_id)
+    if data is None:
+        try:
+            s = get_sample(sample_id)
+        except KeyError:
+            raise HTTPException(status_code=404, detail="Unknown sample")
+        path = VAL_IMG / s["filename"]
+        if not path.exists():
+            raise HTTPException(status_code=404, detail="Image missing on disk")
+        from io import BytesIO
+        from PIL import Image
+        buf = BytesIO()
+        Image.open(path).convert("RGB").resize((200, 200), Image.LANCZOS).save(buf, format="JPEG", quality=82)
+        data = buf.getvalue()
+        with cache_lock:
+            thumb_cache[sample_id] = data
+    return Response(content=data, media_type="image/jpeg", headers={"Cache-Control": "public, max-age=86400"})
 
 
 @app.get("/api/samples/{sample_id}/gt.png")

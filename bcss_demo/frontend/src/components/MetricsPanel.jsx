@@ -80,7 +80,7 @@ export default function MetricsPanel({ result, loading, model }) {
     <section className="card metrics-card" id="metrics-section">
       <div className="card-head">
         <div>
-          <div className="eyebrow">Step 04 · Performance metrics</div>
+          <div className="eyebrow">Stage 3 · Performance metrics</div>
           <h2>Evaluation on the selected image</h2>
           <p className="card-sub">
             The metrics below are computed directly from this image's prediction. Macro average over the classes present in the patch's ground truth.
@@ -88,7 +88,7 @@ export default function MetricsPanel({ result, loading, model }) {
         </div>
         {model && (
           <span className="pill pill-model">
-            {model.name} <span className="pill-ws">WS-{model.workstream}</span>
+            {model.name}
           </span>
         )}
       </div>
@@ -134,9 +134,6 @@ export default function MetricsPanel({ result, loading, model }) {
             <IconInfo size={15} />
             <span>
               This is a per-image result, not the aggregate test-set score.
-              {model?.workstream === 'A' && m.void_pct > 0.0001 && (
-                <> Predictions of the “undetermined” class make up <b>{fmtPct(m.void_pct / 100, 2)}</b> of pixels and count as false negatives.</>
-              )}
             </span>
           </div>
 

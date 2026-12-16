@@ -1,6 +1,6 @@
 """Select the 50 demo samples (45 good + 5 hard) from the full test evaluation.
 
-Ranking metric: per-image mIoU of Ensemble C (best overall Workstream B model).
+Ranking metric: per-image mIoU of Ensemble C (best overall model).
 Selection is stratified so good examples cover all 6 hospitals and all tissue classes,
 then sorted by score. The 5 worst informative patches are placed at the end.
 """

@@ -1,6 +1,6 @@
 import { useState } from 'react'
 import ImageStack from './ImageStack.jsx'
-import { CLASS_META, VOID_META, fmtPct } from '../constants.js'
+import { CLASS_META, fmtPct } from '../constants.js'
 import { IconImage, IconMask, IconLayers, IconAlert, IconSpark } from '../icons.jsx'
 
 function Toggle({ checked, onChange, label, disabled }) {
@@ -13,7 +13,7 @@ function Toggle({ checked, onChange, label, disabled }) {
   )
 }
 
-function Legend({ showVoid }) {
+function Legend() {
   return (
     <div className="legend">
       {CLASS_META.map((c) => (
@@ -22,12 +22,6 @@ function Legend({ showVoid }) {
           {c.label}
         </span>
       ))}
-      {showVoid && (
-        <span className="legend-item legend-void">
-          <i className="legend-dot" style={{ background: VOID_META.color }} />
-          {VOID_META.label}
-        </span>
-      )}
     </div>
   )
 }
@@ -53,13 +47,12 @@ export default function SegmentationViewer({ result, loading, model, sample }) {
 
   const metrics = result?.metrics
   const images = result?.images
-  const isWorkstreamA = model?.workstream === 'A'
 
   return (
     <section className="card viewer-card" id="viewer-section">
       <div className="card-head viewer-head">
         <div>
-          <div className="eyebrow">Step 03 · Segmentation visualization</div>
+          <div className="eyebrow">Stage 3 · Segmentation visualization</div>
           <h2>Ground Truth, Model Prediction &amp; Error Map</h2>
           <p className="card-sub">
             Four synchronized views of the same 512 × 512 patch. The Overlay panel lets you toggle the mask and boundary to compare against the real histology.
@@ -68,10 +61,10 @@ export default function SegmentationViewer({ result, loading, model, sample }) {
         <div className="viewer-head-right">
           {model && (
             <span className="pill pill-model">
-              {model.name} <span className="pill-ws">WS-{model.workstream}</span>
+              {model.name}
             </span>
           )}
-          <Legend showVoid={isWorkstreamA} />
+          <Legend />
         </div>
       </div>
 
@@ -122,9 +115,7 @@ export default function SegmentationViewer({ result, loading, model, sample }) {
                 alt="Predicted mask"
               />
               <div className="panel-foot">
-                {isWorkstreamA
-                  ? 'Predicted mask over H&E; gray = “undetermined” (void) class, counted as FN in scoring.'
-                  : 'Predicted mask (5-class argmax) over a dimmed H&E for easier comparison.'}
+                Predicted mask (5-class argmax) over a dimmed H&E for easier comparison.
               </div>
             </div>
 
@@ -203,7 +194,7 @@ export default function SegmentationViewer({ result, loading, model, sample }) {
                     <span className="error-legend"><i /> Yellow regions: prediction ≠ ground truth</span>
                   </div>
                   <div className="panel-foot overlay-foot">
-                    Error Map highlights in yellow the pixels ({isWorkstreamA ? 'including void predictions' : 'within the valid GT region'}) that were predicted incorrectly.
+                    Error Map highlights in yellow the pixels within the valid GT region that were predicted incorrectly.
                   </div>
                 </>
               )}
