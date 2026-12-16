@@ -148,6 +148,32 @@ def sample_image(sample_id: str):
     return FileResponse(path, media_type="image/png", headers={"Cache-Control": "public, max-age=86400"})
 
 
+thumb_cache: dict[str, bytes] = {}
+
+
+@app.get("/api/samples/{sample_id}/thumb")
+def sample_thumb(sample_id: str):
+    """Small JPEG for the image grid (the full 512 px PNG is only used for the preview)."""
+    with cache_lock:
+        data = thumb_cache.get(sample_id)
+    if data is None:
+        try:
+            s = get_sample(sample_id)
+        except KeyError:
+            raise HTTPException(status_code=404, detail="Unknown sample")
+        path = VAL_IMG / s["filename"]
+        if not path.exists():
+            raise HTTPException(status_code=404, detail="Image missing on disk")
+        from io import BytesIO
+        from PIL import Image
+        buf = BytesIO()
+        Image.open(path).convert("RGB").resize((200, 200), Image.LANCZOS).save(buf, format="JPEG", quality=82)
+        data = buf.getvalue()
+        with cache_lock:
+            thumb_cache[sample_id] = data
+    return Response(content=data, media_type="image/jpeg", headers={"Cache-Control": "public, max-age=86400"})
+
+
 @app.get("/api/samples/{sample_id}/gt.png")
 def sample_gt_layer(sample_id: str):
     try:

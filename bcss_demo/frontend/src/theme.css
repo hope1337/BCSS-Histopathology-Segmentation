@@ -209,3 +209,63 @@ button:focus-visible, select:focus-visible, input:focus-visible {
 .app { min-height: 100vh; display: flex; flex-direction: column; }
 .page { flex: 1 0 auto; width: 100%; box-sizing: border-box; margin-left: auto; margin-right: auto; }
 .footer { margin: auto 0 0; max-width: none; width: 100%; box-sizing: border-box; padding-left: 32px; padding-right: 32px; }
+
+/* ------------------------------------------------------------ stage 1: thumbnail grid + preview */
+/* the card is one grid so the preview can start at the same line as the description text */
+.selector-card { display: grid; grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr); column-gap: 28px; align-items: start; }
+.selector-card > .card-head { grid-column: 1; grid-row: 1; margin-bottom: 4px; }
+.picker-layout { display: contents; }
+.picker-left { grid-column: 1; grid-row: 2; }
+.picker-right { grid-column: 2; grid-row: 2; }
+.picker-left .card-sub { margin: 0 0 10px; }
+.picker-left { min-width: 0; }
+.group-head { display: flex; align-items: center; gap: 8px; margin: 2px 0 8px; }
+.group-head:not(:first-child) { margin-top: 18px; }
+.group-title { display: inline-flex; align-items: center; gap: 5px; font-size: 12px; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; }
+.group-title.good { color: #0f766e; }
+.group-title.hard { color: #b45309; }
+.group-count { font-size: 11.5px; font-weight: 700; color: var(--muted); background: #f1f3f5; border-radius: 10px; padding: 1px 8px; }
+.group-note { font-size: 12px; color: var(--muted-2); }
+
+.thumb-grid { display: grid; grid-template-columns: repeat(10, minmax(0, 1fr)); gap: 6px; }
+.thumb {
+  position: relative; padding: 0; aspect-ratio: 1; overflow: hidden; cursor: pointer;
+  border: 2px solid transparent; border-radius: 8px; background: #e5e7eb;
+  box-shadow: 0 0 0 1px var(--line); transition: transform .12s, box-shadow .12s;
+}
+.thumb img { display: block; width: 100%; height: 100%; object-fit: cover; }
+.thumb:hover { transform: translateY(-1px); box-shadow: 0 0 0 1px var(--line-2), 0 3px 8px rgba(17, 24, 39, .14); }
+.thumb.hard { box-shadow: 0 0 0 1px #f3c98b; }
+.thumb.selected { border-color: var(--accent); box-shadow: 0 0 0 3px rgba(11, 95, 165, .22); }
+.thumb.hard.selected { border-color: #d97706; box-shadow: 0 0 0 3px rgba(217, 119, 6, .25); }
+.thumb:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.thumb-num {
+  position: absolute; left: 3px; bottom: 3px; font-size: 10px; font-weight: 700; line-height: 1;
+  padding: 3px 5px; border-radius: 4px; color: #fff; background: rgba(17, 24, 39, .66);
+  font-variant-numeric: tabular-nums;
+}
+.thumb.selected .thumb-num { background: var(--accent); }
+.thumb.hard.selected .thumb-num { background: #d97706; }
+
+.picker-right { margin-top: 0; position: sticky; top: 12px; display: flex; flex-direction: column; gap: 12px; min-width: 0; }
+.preview-head { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+.preview-nav { margin-left: auto; display: inline-flex; align-items: center; gap: 6px; }
+.preview-count { font-size: 12.5px; font-weight: 700; color: var(--ink-2); font-variant-numeric: tabular-nums; min-width: 56px; text-align: center; }
+.icon-btn.sm { width: 28px; height: 28px; }
+.preview-frame {
+  width: 100%; max-width: 360px; aspect-ratio: 1; border-radius: 10px; overflow: hidden;
+  background: #e5e7eb; border: 1px solid var(--line); align-self: center;
+}
+.preview-frame img { display: block; width: 100%; height: 100%; object-fit: cover; }
+.picker-right .info-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px 16px; }
+.picker-right .info-item.wide { grid-column: 1 / -1; }
+.picker-right .info-v.small { font-size: 12px; word-break: break-all; }
+.picker-right .sample-reason { margin: 0; font-size: 12.5px; color: var(--muted); line-height: 1.5; }
+
+@media (max-width: 760px) {
+  .thumb-grid { grid-template-columns: repeat(5, minmax(0, 1fr)); }
+}
+@media (max-width: 1100px) {
+  .selector-card { grid-template-columns: minmax(0, 1fr); }
+  .picker-right { grid-column: 1; grid-row: 3; position: static; margin-top: 16px; }
+}

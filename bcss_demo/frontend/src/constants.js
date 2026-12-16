@@ -27,10 +27,10 @@ export function fmtMs(ms) {
 }
 
 export function shortFilename(fn) {
-  if (!fn) return ''
+  if (!fn) return { slide: '', coords: '', mpp: '' }
   const base = fn.replace(/\.png$/, '')
   const m = base.match(/^(TCGA-[A-Z0-9]+-[A-Z0-9]+-[^_]+)_xmin(\d+)_ymin(\d+)_MPP-([^_]+)_(\d+)_(\d+)_size512$/)
-  if (!m) return base
+  if (!m) return { slide: base, coords: '', mpp: '' }
   return {
     slide: m[1],
     coords: `x${m[2]} · y${m[3]} · (${m[5]}, ${m[6]})`,
