@@ -1,9 +1,12 @@
-import { useEffect, useMemo, useRef, useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import SampleSelector from './components/SampleSelector.jsx'
 import ModelPicker from './components/ModelPicker.jsx'
 import SegmentationViewer from './components/SegmentationViewer.jsx'
 import MetricsPanel from './components/MetricsPanel.jsx'
 import ComparisonPanel from './components/ComparisonPanel.jsx'
+import Stepper from './components/Stepper.jsx'
+import StageNav from './components/StageNav.jsx'
+import SelectionBar from './components/SelectionBar.jsx'
 import { IconAlert, IconCpu, IconFlask } from './icons.jsx'
 
 async function getJSON(url, opts) {
@@ -77,6 +80,8 @@ export default function App() {
   const [slow, setSlow] = useState(false)
 
   const [selectedModel, setSelectedModel] = useState('ensemble_c')
+  const [stage, setStage] = useState(1)
+  const [reached, setReached] = useState(1)
   const [sampleIdx, setSampleIdx] = useState(0)
 
   const [single, setSingle] = useState({ status: 'idle', data: null, error: null })
@@ -126,7 +131,7 @@ export default function App() {
   const modelMap = meta?.model_map || {}
 
   useEffect(() => {
-    if (!health.ready || !meta || !sample) return
+    if (stage !== 3 || !health.ready || !meta || !sample) return
     const seq = ++singleSeq.current
     setSingle((prev) => {
       const keep = prev.data && prev.data.sample_id === sample.id && prev.data.model_id === selectedModel ? prev.data : null
@@ -139,10 +144,10 @@ export default function App() {
       .catch((e) => {
         if (seq === singleSeq.current) setSingle((prev) => ({ ...prev, status: 'error', error: e.message }))
       })
-  }, [health.ready, meta, sample?.id, selectedModel])
+  }, [stage, health.ready, meta, sample?.id, selectedModel])
 
   useEffect(() => {
-    if (!health.ready || !meta || !sample) return
+    if (stage !== 4 || !health.ready || !meta || !sample) return
     const seq = ++compareSeq.current
     setCompare((prev) => {
       const keep =
@@ -158,7 +163,7 @@ export default function App() {
       .catch((e) => {
         if (seq === compareSeq.current) setCompare((prev) => ({ ...prev, status: 'error', error: e.message }))
       })
-  }, [health.ready, meta, sample?.id, pair.a, pair.b])
+  }, [stage, health.ready, meta, sample?.id, pair.a, pair.b])
 
   const freshSingle =
     single.data && sample && single.data.sample_id === sample.id && single.data.model_id === selectedModel ? single.data : null
@@ -169,6 +174,13 @@ export default function App() {
 
   const singleLoading = single.status === 'loading' || (!freshSingle && !single.error && !!sample && health.ready)
   const compareLoading = compare.status === 'loading' || (!freshCompare && !compare.error && !!sample && health.ready)
+
+  const goStage = (n) => {
+    setStage(n)
+    setReached((r) => Math.max(r, n))
+    window.scrollTo({ top: 0, behavior: 'smooth' })
+  }
+  const modelIds = meta ? meta.models.map((m) => m.id) : []
 
   if (!health.ready || !meta || !samples) {
     return <BootScreen health={health} meta={meta} samples={samples} slow={slow} bootError={bootError} />
@@ -207,63 +219,93 @@ export default function App() {
             </div>
           </div>
 
-          <div className="hero-main">
-            <div>
-              <div className="hero-eyebrow">BCSS official test set · 45 cases · 6 unseen hospitals</div>
-              <h1>Interactive segmentation demo</h1>
-              <p className="hero-lead">
-                Pick an H&amp;E patch from the official test set and a model, then compare Input, Ground Truth,
-                Prediction and Error Map, with metrics computed live on that image.
-              </p>
-            </div>
-            <div className="hero-stats">
-              <div><b>3</b><span>models</span></div>
-              <div><b>50</b><span>demo samples</span></div>
-              <div><b>5</b><span>tissue classes</span></div>
-            </div>
-          </div>
-
+          <Stepper stage={stage} reached={reached} onGo={goStage} />
         </div>
       </header>
 
       <main className="page">
-        <SampleSelector data={samples} index={sampleIdx} onChange={setSampleIdx} />
-
-        <ModelPicker
-          models={meta.models.map((m) => m.id)}
-          modelMap={modelMap}
-          selectedModel={selectedModel}
-          onSelect={setSelectedModel}
-        />
-
-        {single.error && !freshSingle && (
-          <div className="error-box"><IconAlert size={16} /> Inference error: {single.error}</div>
+        {stage > 1 && (
+          <SelectionBar
+            sample={sample}
+            sampleIndex={sampleIdx}
+            total={sampleList.length}
+            models={modelIds}
+            modelMap={modelMap}
+            selectedModel={selectedModel}
+            onModel={setSelectedModel}
+            onSample={setSampleIdx}
+            onEditImage={() => goStage(1)}
+            onEditModel={() => goStage(2)}
+            quick={stage === 3}
+            showModel={stage !== 4}
+          />
         )}
 
-        <SegmentationViewer
-          result={freshSingle}
-          loading={singleLoading}
-          model={freshSingle?.model || modelMap[selectedModel]}
-          sample={sample}
-        />
+        {stage === 1 && (
+          <>
+            <SampleSelector data={samples} index={sampleIdx} onChange={setSampleIdx} />
+            <StageNav onNext={() => goStage(2)} nextLabel="Next: choose model" />
+          </>
+        )}
 
-        <MetricsPanel
-          result={freshSingle}
-          loading={singleLoading}
-          model={freshSingle?.model || modelMap[selectedModel]}
-        />
+        {stage === 2 && (
+          <>
+            <ModelPicker
+              models={modelIds}
+              modelMap={modelMap}
+              selectedModel={selectedModel}
+              onSelect={setSelectedModel}
+            />
+            <StageNav
+              onBack={() => goStage(1)}
+              backLabel="Back: choose image"
+              onNext={() => goStage(3)}
+              nextLabel="Run segmentation"
+            />
+          </>
+        )}
 
-        <ComparisonPanel
-          meta={meta}
-          sample={sample}
-          a={pair.a}
-          b={pair.b}
-          setA={(v) => setPair((p) => ({ ...p, a: v }))}
-          setB={(v) => setPair((p) => ({ ...p, b: v }))}
-          data={freshCompare}
-          loading={compareLoading}
-          error={compare.error}
-        />
+        {stage === 3 && (
+          <>
+            {single.error && !freshSingle && (
+              <div className="error-box"><IconAlert size={16} /> Inference error: {single.error}</div>
+            )}
+            <SegmentationViewer
+              result={freshSingle}
+              loading={singleLoading}
+              model={freshSingle?.model || modelMap[selectedModel]}
+              sample={sample}
+            />
+            <MetricsPanel
+              result={freshSingle}
+              loading={singleLoading}
+              model={freshSingle?.model || modelMap[selectedModel]}
+            />
+            <StageNav
+              onBack={() => goStage(2)}
+              backLabel="Back: choose model"
+              onNext={() => goStage(4)}
+              nextLabel="Next: compare models"
+            />
+          </>
+        )}
+
+        {stage === 4 && (
+          <>
+            <ComparisonPanel
+              meta={meta}
+              sample={sample}
+              a={pair.a}
+              b={pair.b}
+              setA={(v) => setPair((p) => ({ ...p, a: v }))}
+              setB={(v) => setPair((p) => ({ ...p, b: v }))}
+              data={freshCompare}
+              loading={compareLoading}
+              error={compare.error}
+            />
+            <StageNav onBack={() => goStage(3)} backLabel="Back: results" />
+          </>
+        )}
       </main>
 
       <footer className="footer">

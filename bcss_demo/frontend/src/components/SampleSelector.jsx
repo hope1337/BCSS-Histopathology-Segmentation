@@ -46,7 +46,7 @@ export default function SampleSelector({ data, index, onChange }) {
     <section className="card selector-card" id="sample-section">
       <div className="card-head">
         <div>
-          <div className="eyebrow">Step 01 · Test data</div>
+          <div className="eyebrow">Stage 1 · Choose image</div>
           <h2>Choose an image from the official test set</h2>
           <p className="card-sub">
             {goodCount} good samples first (green), {hardCount} hard samples last (orange). Drag the slider to browse patches.

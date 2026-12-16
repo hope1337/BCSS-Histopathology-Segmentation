@@ -102,7 +102,7 @@ export default function ComparisonPanel({
     <section className="card compare-card" id="compare-section">
       <div className="card-head">
         <div>
-          <div className="eyebrow">Step 05 · Model comparison</div>
+          <div className="eyebrow">Stage 4 · Model comparison</div>
           <h2>Compare two models on the same image</h2>
           <p className="card-sub">
             Same sample, same ground truth, live inference for both models. Δ = Model B − Model A.

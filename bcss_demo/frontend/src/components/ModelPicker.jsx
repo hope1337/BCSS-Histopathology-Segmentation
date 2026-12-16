@@ -16,7 +16,7 @@ export default function ModelPicker({ models, modelMap, selectedModel, onSelect 
     <section className="card picker-card" id="model-section">
       <div className="card-head">
         <div>
-          <div className="eyebrow">Step 02 · Choose model</div>
+          <div className="eyebrow">Stage 2 · Choose model</div>
           <h2>Leak-free 5-class benchmark</h2>
           <p className="card-sub">
             Hospital-level split on BCSS_256 (Tumor, Stroma, Inflammatory, Necrosis, Other), with systematic

@@ -80,7 +80,7 @@ export default function MetricsPanel({ result, loading, model }) {
     <section className="card metrics-card" id="metrics-section">
       <div className="card-head">
         <div>
-          <div className="eyebrow">Step 04 · Performance metrics</div>
+          <div className="eyebrow">Stage 3 · Performance metrics</div>
           <h2>Evaluation on the selected image</h2>
           <p className="card-sub">
             The metrics below are computed directly from this image's prediction. Macro average over the classes present in the patch's ground truth.
