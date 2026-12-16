@@ -68,12 +68,7 @@ def main():
         tiles = mm.make_tiles(x)
 
         preds = {}
-        # Workstream A (20-class -> harmonised 5-class with void=5)
-        preds["unet_r34_a"] = mm.a_mask("a_unet", x)
-        preds["segformer_b2"] = mm.a_mask("a_segformer", x)
-        preds["pfm_adapter"] = mm.a_mask("a_pfm", x)
-
-        # Workstream B 256-context models
+        # 256-context models
         prob_unet = F.softmax(mm.fwd_b_logits("b_unet", tiles).float(), dim=1)
         preds["unet_r34_b"] = mm.fold_tiles(prob_unet).argmax(1).to(torch.uint8).cpu().numpy()
         prob_exp6 = F.softmax(mm.fwd_b_logits("b_exp6", tiles).float(), dim=1)
@@ -123,9 +118,6 @@ def main():
     print(f"\nDone {n_batches} batches ({len(per_image)} patches) in {elapsed:.1f}s\n")
 
     expected = {
-        "unet_r34_a": 0.1296,
-        "segformer_b2": 0.6393,
-        "pfm_adapter": 0.3642,
         "unet_r34_b": 0.6553,
         "segformer_b3": 0.6909,
         "ensemble_c": 0.7004,

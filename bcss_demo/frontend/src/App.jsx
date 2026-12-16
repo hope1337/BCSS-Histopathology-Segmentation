@@ -26,7 +26,7 @@ function postJSON(url, body) {
 function BootScreen({ health, meta, samples, slow, bootError }) {
   const steps = [
     { label: 'Connect to FastAPI backend', done: !!meta && !!samples, active: !meta || !samples },
-    { label: 'Load Workstream A + B checkpoints', done: health.ready, active: !!meta && !!samples && !health.ready && health.status !== 'error' },
+    { label: 'Load model checkpoints', done: health.ready, active: !!meta && !!samples && !health.ready && health.status !== 'error' },
     { label: 'Warm up CUDA and get ready for inference', done: health.ready, active: false },
   ]
   const isError = health.status === 'error' || !!bootError
@@ -37,7 +37,7 @@ function BootScreen({ health, meta, samples, slow, bootError }) {
         <div className="boot-eyebrow">BCSS Segmentation Studio</div>
         <h1>Preparing the demo</h1>
         <p className="boot-sub">
-          The system is loading the real checkpoints of both workstreams and warming up the GPU. The first start takes about 20 seconds.
+          The system is loading the real model checkpoints and warming up the GPU. The first start takes about 20 seconds.
         </p>
         <div className="boot-steps">
           {steps.map((s, i) => (
@@ -76,8 +76,7 @@ export default function App() {
   const [bootError, setBootError] = useState(null)
   const [slow, setSlow] = useState(false)
 
-  const [tab, setTab] = useState('A')
-  const [selectedByTab, setSelectedByTab] = useState({ A: 'segformer_b2', B: 'ensemble_c' })
+  const [selectedModel, setSelectedModel] = useState('ensemble_c')
   const [sampleIdx, setSampleIdx] = useState(0)
 
   const [single, setSingle] = useState({ status: 'idle', data: null, error: null })
@@ -124,7 +123,6 @@ export default function App() {
 
   const sampleList = samples?.samples || []
   const sample = sampleList[sampleIdx] || null
-  const selectedModel = selectedByTab[tab]
   const modelMap = meta?.model_map || {}
 
   useEffect(() => {
@@ -171,12 +169,6 @@ export default function App() {
 
   const singleLoading = single.status === 'loading' || (!freshSingle && !single.error && !!sample && health.ready)
   const compareLoading = compare.status === 'loading' || (!freshCompare && !compare.error && !!sample && health.ready)
-
-  const tabMeta = meta?.tabs?.[tab]
-  const tabModelsText = useMemo(() => {
-    if (!meta || !tabMeta) return ''
-    return tabMeta.models.map((mid) => meta.model_map[mid].name).join(' · ')
-  }, [meta, tabMeta])
 
   if (!health.ready || !meta || !samples) {
     return <BootScreen health={health} meta={meta} samples={samples} slow={slow} bootError={bootError} />
@@ -225,37 +217,12 @@ export default function App() {
               </p>
             </div>
             <div className="hero-stats">
-              <div><b>2</b><span>workstreams</span></div>
-              <div><b>6</b><span>model variants</span></div>
+              <div><b>3</b><span>models</span></div>
               <div><b>50</b><span>demo samples</span></div>
               <div><b>5</b><span>tissue classes</span></div>
             </div>
           </div>
 
-          <div className="tab-row" role="tablist" aria-label="Select workstream">
-            {['A', 'B'].map((id) => {
-              const t = meta.tabs[id]
-              const active = tab === id
-              return (
-                <button
-                  key={id}
-                  type="button"
-                  role="tab"
-                  aria-selected={active}
-                  className={`tab-card ${active ? 'active' : ''}`}
-                  onClick={() => setTab(id)}
-                >
-                  <div className="tab-card-top">
-                    <span className="tab-id">Workstream {id}</span>
-                    <span className="tab-repo mono">{t.repo}</span>
-                  </div>
-                  <div className="tab-title">{t.headline || t.name}</div>
-                  <div className="tab-tagline">{t.tagline}</div>
-                  <div className="tab-models">{t.models.map((mid) => meta.model_map[mid].name).join(' · ')}</div>
-                </button>
-              )
-            })}
-          </div>
         </div>
       </header>
 
@@ -263,10 +230,10 @@ export default function App() {
         <SampleSelector data={samples} index={sampleIdx} onChange={setSampleIdx} />
 
         <ModelPicker
-          tabMeta={tabMeta}
+          models={meta.models.map((m) => m.id)}
           modelMap={modelMap}
           selectedModel={selectedModel}
-          onSelect={(mid) => setSelectedByTab((prev) => ({ ...prev, [tab]: mid }))}
+          onSelect={setSelectedModel}
         />
 
         {single.error && !freshSingle && (
@@ -301,7 +268,7 @@ export default function App() {
 
       <footer className="footer">
         <div>
-          <b>BCSS Segmentation Studio</b> · FastAPI backend + React/Vite frontend · live inference on the checkpoints of both workstreams.
+          <b>BCSS Segmentation Studio</b> · FastAPI backend + React/Vite frontend · live inference on the demo checkpoints.
         </div>
         <div className="footer-sub">
           Reference figures: BCSS_Combined_Study_Report.md · Test set: BCSS_512/val_512 (2,280 valid patches, 45 cases, 6 sites E2, EW, GM, LL, OL, S3).

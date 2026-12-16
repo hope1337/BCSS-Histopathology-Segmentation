@@ -6,7 +6,6 @@ export const CLASS_META = [
   { key: 'other', label: 'Other', color: '#ec4899', soft: '#fce7f3' },
 ]
 
-export const VOID_META = { color: '#6b7280', label: 'Undetermined (void)' }
 
 export const CLASS_COLOR = Object.fromEntries(CLASS_META.map((c) => [c.key, c.color]))
 
@@ -39,6 +38,3 @@ export function shortFilename(fn) {
   }
 }
 
-export function workstreamLabel(ws) {
-  return ws === 'A' ? 'Workstream A' : 'Workstream B'
-}

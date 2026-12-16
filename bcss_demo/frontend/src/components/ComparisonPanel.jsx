@@ -73,8 +73,7 @@ export default function ComparisonPanel({
 }) {
   const [mode, setMode] = useState('pred')
   const modelMap = meta.model_map
-  const tabs = meta.tabs
-  const options = (tabId) => tabs[tabId].models
+  const options = meta.models.map((m) => m.id)
 
   const resA = data?.a
   const resB = data?.b
@@ -140,32 +139,18 @@ export default function ComparisonPanel({
         <div className="select-block">
           <label htmlFor="compare-a">Model A</label>
           <select id="compare-a" value={a} onChange={(e) => setA(e.target.value)}>
-            <optgroup label="Workstream A · bcss_study">
-              {options('A').map((mid) => (
-                <option key={mid} value={mid}>{modelMap[mid].name} · {modelMap[mid].role_detail}</option>
-              ))}
-            </optgroup>
-            <optgroup label="Workstream B · BCSS-256">
-              {options('B').map((mid) => (
-                <option key={mid} value={mid}>{modelMap[mid].name} · {modelMap[mid].role_detail}</option>
-              ))}
-            </optgroup>
+            {options.map((mid) => (
+              <option key={mid} value={mid}>{modelMap[mid].name} · {modelMap[mid].role_detail}</option>
+            ))}
           </select>
         </div>
         <div className="vs-badge">VS</div>
         <div className="select-block">
           <label htmlFor="compare-b">Model B</label>
           <select id="compare-b" value={b} onChange={(e) => setB(e.target.value)}>
-            <optgroup label="Workstream A · bcss_study">
-              {options('A').map((mid) => (
-                <option key={mid} value={mid}>{modelMap[mid].name} · {modelMap[mid].role_detail}</option>
-              ))}
-            </optgroup>
-            <optgroup label="Workstream B · BCSS-256">
-              {options('B').map((mid) => (
-                <option key={mid} value={mid}>{modelMap[mid].name} · {modelMap[mid].role_detail}</option>
-              ))}
-            </optgroup>
+            {options.map((mid) => (
+              <option key={mid} value={mid}>{modelMap[mid].name} · {modelMap[mid].role_detail}</option>
+            ))}
           </select>
         </div>
       </div>
@@ -194,8 +179,8 @@ export default function ComparisonPanel({
                   <thead>
                     <tr>
                       <th>Metric</th>
-                      <th className="num">{resA.model.name} <span className="th-ws">WS-{resA.model.workstream}</span></th>
-                      <th className="num">{resB.model.name} <span className="th-ws">WS-{resB.model.workstream}</span></th>
+                      <th className="num">{resA.model.name}</th>
+                      <th className="num">{resB.model.name}</th>
                       <th className="num">Δ (B - A)</th>
                     </tr>
                   </thead>
@@ -264,7 +249,7 @@ export default function ComparisonPanel({
           <div className="compare-note">
             <IconInfo size={15} />
             <span>
-              The two models may differ in their native label space (Workstream A: 20 classes, Workstream B: 5 classes), but both are mapped to the same 5-class map for comparison.
+              Both models are scored on the same 5-class map.
               Inference time is measured for one run on this patch and excludes model loading time.
             </span>
           </div>
