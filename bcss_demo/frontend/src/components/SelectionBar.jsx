@@ -36,6 +36,7 @@ export default function SelectionBar({ sample, sampleIndex, total, models, model
                 type="button"
                 className={selectedModel === mid ? 'on' : ''}
                 aria-pressed={selectedModel === mid}
+                title={modelMap[mid]?.role_detail ? `${modelMap[mid].name} · ${modelMap[mid].role_detail}` : modelMap[mid]?.name}
                 onClick={() => onModel(mid)}
               >
                 {modelMap[mid]?.name}

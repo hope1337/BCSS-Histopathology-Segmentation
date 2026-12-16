@@ -52,7 +52,7 @@ export default function SegmentationViewer({ result, loading, model, sample }) {
     <section className="card viewer-card" id="viewer-section">
       <div className="card-head viewer-head">
         <div>
-          <div className="eyebrow">Stage 3 · Segmentation visualization</div>
+          <div className="eyebrow">Stage 2 · Segmentation visualization</div>
           <h2>Ground Truth, Model Prediction &amp; Error Map</h2>
           <p className="card-sub">
             Four synchronized views of the same 512 × 512 patch. The Overlay panel lets you toggle the mask and boundary to compare against the real histology.

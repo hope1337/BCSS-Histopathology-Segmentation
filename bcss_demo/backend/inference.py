@@ -23,8 +23,8 @@ from model_defs import build_b_model
 DEMO_ROOT = Path(__file__).resolve().parents[2]
 
 
-def _resolve_archive_root() -> Path:
-    """Find the folder that contains BCSS_512 (env BCSS_ARCHIVE_ROOT, repo root, or its parent)."""
+def _resolve_bcss512_dir() -> tuple[Path, Path]:
+    """Find (archive_root, bcss_512_dir) supporting both <root>/BCSS_512 and <root>/data/BCSS_512."""
     candidates = []
     env_root = os.environ.get("BCSS_ARCHIVE_ROOT")
     if env_root:
@@ -32,17 +32,19 @@ def _resolve_archive_root() -> Path:
     candidates.extend([DEMO_ROOT, DEMO_ROOT.parent])
     for cand in candidates:
         if (cand / "BCSS_512").exists():
-            return cand
-    return DEMO_ROOT
+            return cand, cand / "BCSS_512"
+        if (cand / "data" / "BCSS_512").exists():
+            return cand, cand / "data" / "BCSS_512"
+    return DEMO_ROOT, DEMO_ROOT / "BCSS_512"
 
 
-ROOT = _resolve_archive_root()
+ROOT, BCSS_512_DIR = _resolve_bcss512_dir()
 B_REPO = ROOT / "BCSS-Histopathology-Segmentation"
 if not (B_REPO / "runs").exists() and (ROOT / "runs").exists() and (ROOT / "src").exists():
     B_REPO = ROOT
 B_RUNS = B_REPO / "runs"
-VAL_IMG = ROOT / "BCSS_512" / "val_512"
-VAL_MASK = ROOT / "BCSS_512" / "val_mask_512"
+VAL_IMG = BCSS_512_DIR / "val_512"
+VAL_MASK = BCSS_512_DIR / "val_mask_512"
 DATA_DIR = Path(__file__).resolve().parent / "data"
 DATA_DIR.mkdir(exist_ok=True)
 SAMPLES_JSON = DATA_DIR / "demo_samples.json"
@@ -84,7 +86,7 @@ MODELS = {
         "name": "U-Net R34",
         "label_short": "U-Net R34",
         "role": "Baseline",
-        "role_detail": "Baseline",
+        "role_detail": "Baseline (256)",
         "description": "U-Net + ResNet34 baseline (Exp 1: plain CE + D4 flips, 256 context, 24.4 M params) on the leak-free BCSS_256 benchmark.",
         "params_m": 24.44,
         "context": "256 tiles",
@@ -97,12 +99,66 @@ MODELS = {
             "protocol": "Native 5-class BCSS_256 pipeline, 8,455 tiles",
         },
     },
+    "deeplabv3p_r50d": {
+        "id": "deeplabv3p_r50d",
+        "name": "DeepLabV3+ R50d",
+        "label_short": "DeepLabV3+",
+        "role": "ASPP CNN",
+        "role_detail": "ASPP CNN (256)",
+        "description": "DeepLabV3+ with ResNet50d encoder (Exp 4: WCE + Batch Dice, HED stain jitter, 256 context, 26.7 M params).",
+        "params_m": 26.7,
+        "context": "256 tiles",
+        "reference": {
+            "miou": 0.6549,
+            "mdice": 0.7865,
+            "std_miou": None,
+            "per_class_iou": {"tumor": 0.794, "stroma": 0.702, "inflammatory": 0.613, "necrosis": 0.681, "other": 0.483},
+            "scope": "Official 6-hospital test, single model (Exp 4)",
+            "protocol": "Native 5-class BCSS_256 pipeline, 8,455 tiles",
+        },
+    },
+    "unetpp_convnext_s": {
+        "id": "unetpp_convnext_s",
+        "name": "U-Net++ ConvNeXt-S",
+        "label_short": "U-Net++",
+        "role": "Modern CNN (256)",
+        "role_detail": "Modern CNN (256)",
+        "description": "U-Net++ with ConvNeXt-Small backbone (Exp 5: WCE + Batch Dice, EMA, HED stain jitter, 256 context, 56.0 M params).",
+        "params_m": 56.0,
+        "context": "256 tiles",
+        "reference": {
+            "miou": 0.6692,
+            "mdice": 0.7971,
+            "std_miou": None,
+            "per_class_iou": {"tumor": 0.820, "stroma": 0.716, "inflammatory": 0.633, "necrosis": 0.675, "other": 0.502},
+            "scope": "Official 6-hospital test, single model (Exp 5)",
+            "protocol": "Native 5-class BCSS_256 pipeline, 8,455 tiles",
+        },
+    },
+    "upernet_convnext_b": {
+        "id": "upernet_convnext_b",
+        "name": "UPerNet ConvNeXt-B",
+        "label_short": "UPerNet",
+        "role": "Best CNN (512)",
+        "role_detail": "Best CNN (512)",
+        "description": "UPerNet + ConvNeXt-Base @ 512 context with WCE + Batch Dice + Lovasz-Softmax, EMA and HED stain jitter (Exp 11: 97.7 M params, best Other IoU).",
+        "params_m": 97.7,
+        "context": "512 context",
+        "reference": {
+            "miou": 0.6902,
+            "mdice": 0.8127,
+            "std_miou": None,
+            "per_class_iou": {"tumor": 0.828, "stroma": 0.727, "inflammatory": 0.651, "necrosis": 0.713, "other": 0.532},
+            "scope": "Official 6-hospital test, single model (Exp 11)",
+            "protocol": "Native 5-class BCSS_256 pipeline, 8,455 tiles",
+        },
+    },
     "segformer_b3": {
         "id": "segformer_b3",
         "name": "SegFormer MiT-B3",
         "label_short": "SegFormer MiT-B3",
         "role": "Best single model",
-        "role_detail": "Best single model",
+        "role_detail": "Best single (512)",
         "description": "SegFormer MiT-B3 @ 512 context with weighted CE + Batch Dice + Lovasz-Softmax, EMA and HED stain jitter (Exp 9: 44.6 M params).",
         "params_m": 44.6,
         "context": "512 context",
@@ -120,7 +176,7 @@ MODELS = {
         "name": "Ensemble C",
         "label_short": "Ensemble C",
         "role": "Best overall",
-        "role_detail": "Best overall result",
+        "role_detail": "Best overall (256+512)",
         "description": "Five-model, multi-scale ensemble (256 + 512): SegFormer-B4, SegFormer-B3 + Lovasz, UPerNet ConvNeXt-B + Lovasz, SegFormer-B3 @256 and U-Net++ ConvNeXt-S @256. Probability averaging.",
         "params_m": 284.9,
         "context": "256 + 512",
@@ -134,7 +190,14 @@ MODELS = {
         },
     },
 }
-MODEL_ORDER = ["unet_r34_b", "segformer_b3", "ensemble_c"]
+MODEL_ORDER = [
+    "unet_r34_b",
+    "deeplabv3p_r50d",
+    "unetpp_convnext_s",
+    "upernet_convnext_b",
+    "segformer_b3",
+    "ensemble_c",
+]
 
 ENSEMBLE_C_SPEC = [
     ("exp10_ctx512_segformer_b4", 0.30, 512, "segformer", "mit_b4"),
@@ -314,6 +377,7 @@ class ModelManager:
             print("[demo] Loading checkpoints...", flush=True)
         b_specs = [
             ("b_unet", "exp1_baseline_unet_r34_ce", "unet", "resnet34"),
+            ("b_exp4", "exp4_deeplabv3p_r50d", "deeplabv3plus", "tu-resnet50d"),
             ("b_exp9", "exp9_ctx512_segformer_b3_lovasz", "segformer", "mit_b3"),
             ("b_exp10", "exp10_ctx512_segformer_b4", "segformer", "mit_b4"),
             ("b_exp11", "exp11_ctx512_upernet_convnext_b_lovasz", "upernet", "tu-convnext_base.fb_in22k_ft_in1k"),
@@ -390,6 +454,17 @@ class ModelManager:
             tiles = self.make_tiles(x)
             prob = F.softmax(self.fwd_b_logits("b_unet", tiles).float(), dim=1)
             return prob_to_mask(self.fold_tiles(prob))
+        if model_id == "deeplabv3p_r50d":
+            tiles = self.make_tiles(x)
+            prob = F.softmax(self.fwd_b_logits("b_exp4", tiles).float(), dim=1)
+            return prob_to_mask(self.fold_tiles(prob))
+        if model_id == "unetpp_convnext_s":
+            tiles = self.make_tiles(x)
+            prob = F.softmax(self.fwd_b_logits("b_exp5", tiles).float(), dim=1)
+            return prob_to_mask(self.fold_tiles(prob))
+        if model_id == "upernet_convnext_b":
+            prob = F.softmax(self.fwd_b_logits("b_exp11", x).float(), dim=1)
+            return prob_to_mask(prob)
         if model_id == "segformer_b3":
             prob = F.softmax(self.fwd_b_logits("b_exp9", x).float(), dim=1)
             return prob_to_mask(prob)

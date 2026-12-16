@@ -1,6 +1,6 @@
 import { useMemo, useState } from 'react'
 import ImageStack from './ImageStack.jsx'
-import { CLASS_META, fmtDeltaPct, fmtMs, fmtPct } from '../constants.js'
+import { CLASS_META, fmtDeltaPct, fmtPct } from '../constants.js'
 import { IconAlert, IconInfo, IconTrophy } from '../icons.jsx'
 
 function CompareColumn({ res, mode, sideLabel }) {
@@ -32,7 +32,6 @@ function CompareColumn({ res, mode, sideLabel }) {
         <div className="compare-mini-metrics">
           <div><b>{fmtPct(m.miou, 1)}</b><span>mIoU</span></div>
           <div><b>{fmtPct(m.mdice, 1)}</b><span>mDice</span></div>
-          <div><b>{fmtMs(res.inference_ms)}</b><span>time</span></div>
         </div>
       </div>
       <ImageStack
@@ -86,23 +85,14 @@ export default function ComparisonPanel({
       { key: 'miou', label: 'Mean IoU', a: ma.miou, b: mb.miou, fmt: (v) => fmtPct(v, 2), delta: fmtDeltaPct(data.delta.miou), kind: 'higher' },
       { key: 'mdice', label: 'Mean Dice', a: ma.mdice, b: mb.mdice, fmt: (v) => fmtPct(v, 2), delta: fmtDeltaPct(data.delta.mdice), kind: 'higher' },
       { key: 'pix', label: 'Pixel Accuracy', a: ma.pixel_acc, b: mb.pixel_acc, fmt: (v) => fmtPct(v, 2), delta: fmtDeltaPct(data.delta.pixel_acc), kind: 'higher' },
-      {
-        key: 'time',
-        label: 'Inference time',
-        a: resA.inference_ms,
-        b: resB.inference_ms,
-        fmt: (v) => fmtMs(v),
-        delta: `${data.delta.inference_ms > 0 ? '+' : ''}${Math.round(data.delta.inference_ms)} ms`,
-        kind: 'time',
-      },
     ]
-  }, [ma, mb, resA, resB, data])
+  }, [ma, mb, data])
 
   return (
     <section className="card compare-card" id="compare-section">
       <div className="card-head">
         <div>
-          <div className="eyebrow">Stage 4 · Model comparison</div>
+          <div className="eyebrow">Stage 3 · Model comparison</div>
           <h2>Compare two models on the same image</h2>
           <p className="card-sub">
             Same sample, same ground truth, live inference for both models. Δ = Model B − Model A.
@@ -249,8 +239,7 @@ export default function ComparisonPanel({
           <div className="compare-note">
             <IconInfo size={15} />
             <span>
-              Both models are scored on the same 5-class map.
-              Inference time is measured for one run on this patch and excludes model loading time.
+              Both models are scored on the same 5-class ground-truth map.
             </span>
           </div>
         </>

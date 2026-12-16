@@ -10,12 +10,13 @@ venv/
 # Raw & generated datasets (multi-GB; regenerate via scripts/build_bcss_256.py)
 data/
 
-# Large model checkpoints (~2.5 GB)
+# Large model checkpoints & archives (~2.5 GB)
 *.pt
 *.pth
 *.ckpt
 *.onnx
 *.safetensors
+*.zip
 runs/exp0_sanity_overfit/
 
 # OS & IDE

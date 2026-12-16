@@ -1,6 +1,5 @@
 import { useEffect, useRef, useState } from 'react'
 import SampleSelector from './components/SampleSelector.jsx'
-import ModelPicker from './components/ModelPicker.jsx'
 import SegmentationViewer from './components/SegmentationViewer.jsx'
 import MetricsPanel from './components/MetricsPanel.jsx'
 import ComparisonPanel from './components/ComparisonPanel.jsx'
@@ -131,7 +130,7 @@ export default function App() {
   const modelMap = meta?.model_map || {}
 
   useEffect(() => {
-    if (stage !== 3 || !health.ready || !meta || !sample) return
+    if (stage !== 2 || !health.ready || !meta || !sample) return
     const seq = ++singleSeq.current
     setSingle((prev) => {
       const keep = prev.data && prev.data.sample_id === sample.id && prev.data.model_id === selectedModel ? prev.data : null
@@ -147,7 +146,7 @@ export default function App() {
   }, [stage, health.ready, meta, sample?.id, selectedModel])
 
   useEffect(() => {
-    if (stage !== 4 || !health.ready || !meta || !sample) return
+    if (stage !== 3 || !health.ready || !meta || !sample) return
     const seq = ++compareSeq.current
     setCompare((prev) => {
       const keep =
@@ -235,37 +234,19 @@ export default function App() {
             onModel={setSelectedModel}
             onSample={setSampleIdx}
             onEditImage={() => goStage(1)}
-            onEditModel={() => goStage(2)}
-            quick={stage === 3}
-            showModel={stage !== 4}
+            quick={true}
+            showModel={stage === 2}
           />
         )}
 
         {stage === 1 && (
           <>
             <SampleSelector data={samples} index={sampleIdx} onChange={setSampleIdx} />
-            <StageNav onNext={() => goStage(2)} nextLabel="Next: choose model" />
+            <StageNav onNext={() => goStage(2)} nextLabel="Run segmentation" />
           </>
         )}
 
         {stage === 2 && (
-          <>
-            <ModelPicker
-              models={modelIds}
-              modelMap={modelMap}
-              selectedModel={selectedModel}
-              onSelect={setSelectedModel}
-            />
-            <StageNav
-              onBack={() => goStage(1)}
-              backLabel="Back: choose image"
-              onNext={() => goStage(3)}
-              nextLabel="Run segmentation"
-            />
-          </>
-        )}
-
-        {stage === 3 && (
           <>
             {single.error && !freshSingle && (
               <div className="error-box"><IconAlert size={16} /> Inference error: {single.error}</div>
@@ -282,15 +263,15 @@ export default function App() {
               model={freshSingle?.model || modelMap[selectedModel]}
             />
             <StageNav
-              onBack={() => goStage(2)}
-              backLabel="Back: choose model"
-              onNext={() => goStage(4)}
+              onBack={() => goStage(1)}
+              backLabel="Back: choose image"
+              onNext={() => goStage(3)}
               nextLabel="Next: compare models"
             />
           </>
         )}
 
-        {stage === 4 && (
+        {stage === 3 && (
           <>
             <ComparisonPanel
               meta={meta}
@@ -303,7 +284,7 @@ export default function App() {
               loading={compareLoading}
               error={compare.error}
             />
-            <StageNav onBack={() => goStage(3)} backLabel="Back: results" />
+            <StageNav onBack={() => goStage(2)} backLabel="Back: results" />
           </>
         )}
       </main>

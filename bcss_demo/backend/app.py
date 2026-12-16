@@ -113,8 +113,10 @@ def models():
         "model_map": {mid: _public_model(mid) for mid in MODEL_ORDER},
         "classes": [{"key": k, "label": {"tumor": "Tumor", "stroma": "Stroma", "inflammatory": "Inflammatory", "necrosis": "Necrosis", "other": "Other"}[k]} for k in CLASS_KEYS],
         "presets": [
-            {"label": "U-Net R34 vs SegFormer MiT-B3", "a": "unet_r34_b", "b": "segformer_b3"},
             {"label": "U-Net R34 vs Ensemble C", "a": "unet_r34_b", "b": "ensemble_c"},
+            {"label": "U-Net R34 vs SegFormer MiT-B3", "a": "unet_r34_b", "b": "segformer_b3"},
+            {"label": "UPerNet ConvNeXt-B vs SegFormer MiT-B3", "a": "upernet_convnext_b", "b": "segformer_b3"},
+            {"label": "U-Net++ (256) vs UPerNet (512)", "a": "unetpp_convnext_s", "b": "upernet_convnext_b"},
             {"label": "SegFormer MiT-B3 vs Ensemble C", "a": "segformer_b3", "b": "ensemble_c"},
         ],
     }
